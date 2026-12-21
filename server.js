@@ -1,0 +1,369 @@
+import express from "express";
+import fs from "node:fs";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import { openStore } from "./lib/store.js";
+import { Worker } from "node:worker_threads";
+import { spawn } from "node:child_process";
+import { plan, settings, patch, catalog } from "./lib/plan.js";
+import { refine, allowed } from "./lib/provider.js";
+import { assets, readScript } from "./lib/import.js";
+import { speech, sampleEffect, effects } from "./lib/audio.js";
+import { stage } from "./lib/art.js";
+import { diagnose } from "./doctor.js";
+import { z } from "zod";
+const port = Number(process.env.STUDIO_PORT || 4173),
+  host = "127.0.0.1:" + port,
+  app = express();
+fs.mkdirSync("data/assets", { recursive: true });
+const { db, save, checkpoint } = openStore("data/studio.db", catalog);
+const jobs = new Map(
+  db
+    .prepare("SELECT body FROM jobs")
+    .all()
+    .map((r) => {
+      let j = JSON.parse(r.body);
+      return [j.id, j];
+    }),
+);
+const root = (j) => "data/" + j.id,
+  out = (j) => root(j) + "/" + j.rev;
+let queue = [],
+  busy = false,
+  permissions = new Map(),
+  active,
+  flag;
+function enqueue(j) {
+  if (queue.length >= 10 && !jobs.has(j.id)) throw Error("Hàng đợi đã đầy.");
+  j.status = "queued";
+  j.progress = { percent: 0 };
+  j.error = "";
+  save(j);
+  jobs.set(j.id, j);
+  queue.push(j);
+  setImmediate(pump);
+}
+function running(j) {
+  return ["queued", "running"].includes(j.status);
+}
+async function pump() {
+  if (busy || !queue.length) return;
+  busy = true;
+  let j = queue.shift();
+  active = j;
+  flag = new SharedArrayBuffer(4);
+  try {
+    j.status = "running";
+    j.progress.stage = "Lập phân cảnh";
+    save(j);
+    let dir = root(j);
+    fs.mkdirSync(out(j), { recursive: true });
+    let p = permissions.get(j.id);
+    if (p) {
+      await refine(
+        j.board,
+        p,
+        dir,
+        () => permissions.get(j.id) === p && j.status === "running",
+        (ledger) => {
+          j.usage = ledger;
+          save(j);
+        },
+      );
+      permissions.delete(j.id);
+    }
+    if (j.status === "cancelled") return;
+    fs.writeFileSync(
+      out(j) + "/storyboard.json",
+      JSON.stringify({ options: j.o, board: j.board }, null, 2),
+    );
+    save(j);
+    let info = await new Promise((resolve, reject) => {
+      let worker = new Worker(new URL("./worker.js", import.meta.url), {
+        workerData: { o: j.o, board: j.board, dir, out: out(j), flag },
+      });
+      worker.on("message", (m) => {
+        if (m.info) resolve(m.info);
+        else if (m.error) reject(Error(m.error));
+        else {
+          j.progress = m.progress;
+          if (m.progress.key) checkpoint(j, m.progress);
+        }
+      });
+      worker.on("error", reject);
+      worker.on("exit", () => reject(Error("Tiến trình dựng dừng đột ngột.")));
+    });
+    if (j.status !== "cancelled") {
+      j.status = "done";
+      j.progress.percent = 100;
+      j.history.unshift({ rev: j.rev, ...info });
+    }
+  } catch (e) {
+    if (j.status !== "cancelled") {
+      j.status = "error";
+      j.error = e.message.slice(0, 400);
+    }
+  } finally {
+    save(j);
+    permissions.delete(j.id);
+    active = null;
+    busy = false;
+    setImmediate(pump);
+  }
+}
+app.use((req, res, next) => {
+  if (
+    req.headers.host !== host ||
+    (req.headers.origin && req.headers.origin !== "http://" + host) ||
+    (req.method === "POST" && req.headers["x-studio"] !== "1")
+  )
+    return res.sendStatus(403);
+  res.set({
+    "Content-Security-Policy":
+      "default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-store",
+  });
+  next();
+});
+app.use(express.json({ limit: "2mb" }), express.static("web"));
+app.get("/api/config", (req, res) =>
+  res.json({
+    catalog,
+    effects: Object.keys(effects),
+    images: fs
+      .readdirSync("data/assets")
+      .filter((x) => /^[a-f0-9]{64}\.png$/.test(x))
+      .map((x) => x.slice(0, -4)),
+    key: !!process.env.OPENAI_API_KEY,
+    examples: fs
+      .readdirSync("fixtures/scripts")
+      .map((x) => fs.readFileSync("fixtures/scripts/" + x, "utf8")),
+  }),
+);
+app.get("/api/doctor", (req, res) => res.json(diagnose()));
+app.post("/api/import", express.raw({ limit: "6mb" }), async (req, res) => {
+  let type = req.query.type;
+  res.json(
+    ["zip", "png"].includes(type)
+      ? { ids: await assets(req.body, type) }
+      : { script: await readScript(req.body, type) },
+  );
+});
+app.get("/image/:id", (req, res) => {
+  if (!/^[a-f0-9]{64}$/.test(req.params.id)) return res.sendStatus(404);
+  res.sendFile(path.resolve("data/assets", req.params.id + ".png"));
+});
+app.post("/api/voice", (req, res) =>
+  res
+    .type("wav")
+    .send(
+      speech(
+        "vi".includes(req.body.voice) || req.body.voice?.startsWith("vi")
+          ? "Xin chào, chúng ta cùng kể chuyện."
+          : "Welcome to the studio.",
+        z.enum(catalog.voice.slice(1)).parse(req.body.voice),
+        50,
+        z.number().min(100).max(240).parse(req.body.rate),
+      ),
+    ),
+);
+app.get("/api/effect/:id", (req, res) =>
+  Object.hasOwn(effects, req.params.id)
+    ? res.type("wav").send(sampleEffect(req.params.id))
+    : res.sendStatus(404),
+);
+app.get("/thumb", (req, res) => {
+  let { style, place, prop, action, frame, recipe, role } = req.query;
+  let screen = stage(384, 216),
+    s = {
+      text: "",
+      place: catalog.place.includes(place)
+        ? place
+        : style === "educational"
+          ? "lesson"
+          : style === "modern_life"
+            ? "street"
+            : "yard",
+      action: catalog.action.includes(action) ? action : "wave",
+      prop: catalog.prop.includes(prop) ? prop : "",
+      focus: "a",
+      speaker: "a",
+    };
+  let t = ((Number(frame) || 6) % 24) / 24;
+  if (prop && s.prop) {
+    screen.canvas.getContext("2d").fillStyle = "#fff6db";
+    screen.canvas.getContext("2d").fillRect(0, 0, 960, 540);
+    screen.object(s.prop, 480, 270, 7);
+  } else
+    screen.draw(
+      s,
+      [{ role: role || "woman", id: "a", recipe: Number(recipe) || 3 }],
+      t,
+      t * 2,
+      action === "talk" ? Math.floor(t * 24) % 7 : 0,
+      "",
+      style,
+    );
+  res.type("png").send(screen.canvas.toBuffer("image/png"));
+});
+function job(req) {
+  let j = jobs.get(req.params.id);
+  if (!j) throw Error("Không tìm thấy dự án.");
+  return j;
+}
+app.get("/api/jobs", (req, res) =>
+  res.json(
+    [...jobs.values()]
+      .reverse()
+      .map(({ id, o, status, history, date }) => ({
+        id,
+        title: o.title,
+        status,
+        last: history[0],
+        date,
+      })),
+  ),
+);
+app.get("/api/jobs/:id", (req, res) => {
+  let j = job(req),
+    cache = root(j) + "/cache";
+  let bytes =
+    running(j) || !fs.existsSync(cache)
+      ? 0
+      : fs
+          .readdirSync(cache)
+          .reduce((n, f) => n + fs.statSync(cache + "/" + f).size, 0);
+  res.json({ ...j, cacheBytes: bytes });
+});
+app.get("/preview/:id/:index", (req, res) => {
+  let j = job(req),
+    n = req.params.index;
+  if (!/^\d{1,3}$/.test(n) || !running(j) || +n >= j.progress.index - 1)
+    return res.sendStatus(404);
+  res.sendFile(path.resolve(out(j), n + ".jpg"));
+});
+app.post("/api/off", (req, res) => {
+  permissions.clear();
+  res.json({ ok: true });
+});
+app.post("/api/jobs", (req, res) => {
+  let { options, payment, edits, order, recipes } = req.body,
+    o = settings.parse(options);
+  o.title = o.title.trim() || o.script.trim().slice(0, 42);
+  let j = {
+    id: randomUUID(),
+    rev: 1,
+    o,
+    board: plan(o),
+    date: new Date().toISOString(),
+    history: [],
+    usage: [],
+  };
+  if (edits) apply(j, edits, order, recipes);
+  if (payment?.mode === "ollama" || allowed(payment)) {
+    permissions.set(j.id, payment);
+    j.mode = payment.mode;
+    j.budget = payment.budget || 0;
+  } else if (payment && payment.mode !== "local")
+    throw Error("Thiếu khóa máy chủ, quyền, ngày giá hoặc ngân sách.");
+  enqueue(j);
+  res.json({ id: j.id });
+});
+function apply(j, edits, order, recipes) {
+  let b = j.board;
+  let changes = z.array(patch).length(b.shots.length).parse(edits);
+  let indexes = z
+    .array(z.number().int().nonnegative().lt(changes.length))
+    .length(changes.length)
+    .parse(order || changes.map((_, i) => i));
+  if (new Set(indexes).size !== changes.length) throw Error("Trùng cảnh.");
+  let people = recipes
+    ? z
+        .array(
+          z.object({
+            role: z.enum(["woman", "adult", "child", "elder"]),
+            recipe: z.number().int().min(0).max(16777215),
+          }),
+        )
+        .length(b.actors.length)
+        .parse(recipes)
+    : null;
+  b.shots = indexes.map((i) => ({ ...b.shots[i], ...changes[i] }));
+  if (people) b.actors.forEach((a, i) => Object.assign(a, people[i]));
+}
+app.post("/api/jobs/:id/:action", (req, res) => {
+  let j = job(req),
+    a = req.params.action;
+  if (a === "cancel" && running(j)) {
+    permissions.delete(j.id);
+    queue = queue.filter((x) => x !== j);
+    if (active === j) Atomics.store(new Int32Array(flag), 0, 1);
+    j.status = "cancelled";
+  } else if (a === "folder") {
+    spawn("explorer.exe", [path.resolve(root(j))], { windowsHide: true }).on(
+      "error",
+      () => {},
+    );
+  } else if (running(j) || active === j)
+    throw Error("Đợi tác vụ dừng trước khi sửa.");
+  else if (a === "retry" || a === "edit") {
+    let next = structuredClone(j);
+    if (a === "edit" && !req.body.options)
+      apply(next, req.body.edits, req.body.order, req.body.recipes);
+    if (req.body.options) {
+      next.o = settings.parse(req.body.options);
+      next.board = plan(next.o);
+    }
+    next.mode = "local";
+    next.rev++;
+    enqueue(next);
+    return res.json({ id: j.id });
+  } else if (a === "rename")
+    j.o.title = z.string().trim().min(1).max(100).parse(req.body.title);
+  else if (a === "clean") {
+    db.prepare("DELETE FROM cache_entries WHERE project=?").run(j.id);
+    fs.rmSync(root(j) + "/cache", { recursive: true, force: true });
+    for (let f of fs.readdirSync(root(j)))
+      if (/^ai-[a-f0-9]{64}\.json$/.test(f)) fs.unlinkSync(root(j) + "/" + f);
+    j.usage = [];
+  } else if (a === "delete") {
+    fs.rmSync(root(j), { recursive: true, force: true });
+    db.prepare("DELETE FROM jobs WHERE id=?").run(j.id);
+    jobs.delete(j.id);
+    return res.json({});
+  } else throw Error("Thao tác không hợp lệ.");
+  save(j);
+  res.json({ id: j.id });
+});
+app.get("/file/:id/:rev/:name", (req, res) => {
+  let j = job(req),
+    { rev, name } = req.params;
+  if (
+    !/^\d+$/.test(rev) ||
+    !j.history.some((x) => x.rev === +rev) ||
+    !/^(\d+\.jpg|film\.mp4|film\.srt|storyboard\.json|timeline\.json)$/.test(
+      name,
+    )
+  )
+    return res.sendStatus(404);
+  res.sendFile(path.resolve(root(j), rev, name));
+});
+app.use((e, req, res, next) =>
+  res
+    .status(400)
+    .json({
+      error:
+        e instanceof z.ZodError
+          ? "Thông số không hợp lệ. Kiểm tra kịch bản và các lựa chọn."
+          : e.message.slice(0, 280),
+    }),
+);
+app.listen(port, "127.0.0.1", () => {
+  console.log("http://" + host);
+  for (let j of jobs.values())
+    if (running(j)) {
+      j.board.warning.push("Khôi phục từ cache, dùng bộ quy tắc cục bộ.");
+      enqueue(j);
+    }
+});

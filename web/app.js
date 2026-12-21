@@ -1,0 +1,782 @@
+const $ = (q) => document.querySelector(q),
+  all = (q) => [...document.querySelectorAll(q)],
+  main = $("main");
+const esc = (x) =>
+  String(x ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+let timer,
+  alertTimer,
+  config,
+  enabled = false,
+  duplicate;
+function notify(m) {
+  $("aside").textContent = m;
+  $("aside").hidden = false;
+  clearTimeout(alertTimer);
+  alertTimer = setTimeout(() => ($("aside").hidden = true), 6200);
+}
+window.onunhandledrejection = (e) => notify(e.reason.message);
+async function api(path, data, raw = false) {
+  let r = await fetch(
+    "/api/" + path,
+    data === undefined
+      ? {}
+      : {
+          method: "POST",
+          headers: {
+            "X-Studio": "1",
+            "Content-Type": raw
+              ? "application/octet-stream"
+              : "application/json",
+          },
+          body: raw ? data : JSON.stringify(data),
+        },
+  );
+  if (!r.ok)
+    throw Error((await r.json()).error || "Không thể thực hiện thao tác.");
+  return r.json();
+}
+config = await api("config");
+const C = config.catalog,
+  labels = {
+    new: "Tạo video",
+    place: "Bối cảnh",
+    action: "Hành động",
+    mood: "Biểu cảm",
+    camera: "Máy quay",
+    prop: "Đạo cụ",
+    light: "Ánh sáng",
+    voice: "Giọng đọc",
+    transition: "Chuyển cảnh",
+    queued: "Chờ dựng",
+    running: "Đang dựng",
+    done: "Đã xong",
+    error: "Lỗi",
+    cancelled: "Đã hủy",
+    auto: "Tự động",
+    vi: "Tiếng Việt",
+    en: "English",
+    vietnamese_story: "Truyện Việt",
+    modern_life: "Đời sống",
+    educational: "Kiến thức",
+    minimal_stickman: "Người que",
+    fast: "Nhanh",
+    fine: "Chất lượng cao",
+    woman: "Nữ",
+    adult: "Nam",
+    elder: "Cao tuổi",
+    child: "Trẻ em",
+    yard: "Sân nhà",
+    garden: "Vườn",
+    park: "Công viên",
+    classroom: "Lớp học",
+    lesson: "Bài giảng",
+    walk: "Đi bộ",
+    run: "Chạy",
+    talk: "Nói",
+    wave: "Vẫy tay",
+    local: "Local · Quy tắc",
+    ollama: "Ollama trên máy",
+    hybrid: "Hybrid",
+    openai: "OpenAI",
+  };
+const name = (x) => labels[x] || x || "Không",
+  select = (k, opts, value, title = name(k)) =>
+    "<label>" +
+    title +
+    '<select name="' +
+    k +
+    '">' +
+    opts
+      .map(
+        (x) =>
+          '<option value="' +
+          esc(x) +
+          '" ' +
+          (String(x) === String(value) ? "selected" : "") +
+          ">" +
+          esc(name(x)) +
+          "</option>",
+      )
+      .join("") +
+    "</select></label>";
+const input = (k, v, title, type = "text", attrs = "") =>
+  "<label>" +
+  title +
+  '<input name="' +
+  k +
+  '" type="' +
+  type +
+  '" value="' +
+  esc(v) +
+  '" ' +
+  attrs +
+  "></label>";
+const check = (k, title, on = false) =>
+  '<label><input type="checkbox" name="' +
+  k +
+  '" ' +
+  (on ? "checked" : "") +
+  "> " +
+  title +
+  "</label>";
+const button = (id, title, cls = "") =>
+  '<button type="button" id="' +
+  id +
+  '" class="' +
+  cls +
+  '">' +
+  title +
+  "</button>";
+const on = (id, cb) => {
+  if ($("#" + id)) $("#" + id).onclick = cb;
+};
+const link = (path, label, cls = "") =>
+  '<a class="btn ' + cls + '" href="' + path + '">' + label + "</a>";
+const base = (id, r) => "/file/" + id + "/" + r + "/";
+const val = (k) => $('[name="' + k + '"]').value;
+function options() {
+  let o = Object.fromEntries(new FormData($("#create")));
+  for (let k of ["portrait", "voice", "music", "sfx", "subs"])
+    o[k] = $('[name="' + k + '"]').checked;
+  for (let k of ["height", "fps", "rate", "seed"]) o[k] = +o[k];
+  if (!o.image) delete o.image;
+  return o;
+}
+async function send(data, btn) {
+  btn.disabled = true;
+  try {
+    let j = await api("jobs", data);
+    location.hash = "job/" + j.id;
+  } finally {
+    btn.disabled = false;
+  }
+}
+function create() {
+  let o = duplicate || JSON.parse(localStorage.draft || "{}");
+  duplicate = null;
+  main.innerHTML =
+    '<h1>Tạo video mới</h1><div class="grid"><form id="create" class="panel">' +
+    input(
+      "title",
+      o.title,
+      "Tên dự án",
+      "text",
+      'maxlength="100" placeholder="Dùng câu đầu tiên của kịch bản"',
+    ) +
+    '<br><div class="row between"><strong>Kịch bản</strong><label class="btn">↑ Nhập tệp<input hidden id="file" type="file" accept=".md,.txt,.docx,.json"></label></div><div class="row">' +
+    select(
+      "sample",
+      [
+        "Chọn kịch bản mẫu",
+        "Một ngày 24 giờ",
+        "Alex ở công viên",
+        "Lớp học",
+        "Ông và An",
+      ],
+      "",
+      "",
+    ) +
+    '<small>TXT · MD · DOCX · JSON</small></div><textarea required class="wide" id="script" name="script" maxlength="30000" placeholder="Nhập lời kể và lời thoại. Ví dụ&#10;An bước ra sân.&#10;An: Chào ông ạ!">' +
+    esc(o.script) +
+    '</textarea><div class="row between"><small id="count"></small><small>Tự lưu trên trình duyệt</small></div></form><section class="panel" id="prefs"><h2>Phong cách</h2><div class="two">' +
+    C.style
+      .map(
+        (x, i) =>
+          '<label class="tile"><input type="radio" name="style" value="' +
+          x +
+          '" ' +
+          ((o.style || C.style[0]) === x ? "checked" : "") +
+          '><img src="/thumb?style=' +
+          x +
+          "&recipe=" +
+          (i + 1) +
+          '">' +
+          name(x) +
+          "</label>",
+      )
+      .join("") +
+    '</div><div class="two">' +
+    select("height", [1080, 720, 540], o.height, "Độ phân giải (p)") +
+    select("fps", [24, 30], o.fps, "Khung hình / giây") +
+    select("language", ["auto", "vi", "en"], o.language, "Ngôn ngữ") +
+    select("quality", ["fast", "fine"], o.quality, "Chế độ dựng") +
+    '</div><div class="row">' +
+    check("portrait", "Dọc 9:16", o.portrait) +
+    check("voice", "Giọng đọc", o.voice !== false) +
+    check("subs", "Phụ đề", o.subs !== false) +
+    check("music", "Nhạc", o.music) +
+    check("sfx", "Hiệu ứng", o.sfx !== false) +
+    '</div><details><summary>Giọng kể và hình ảnh</summary><div class="two">' +
+    select("narrator", C.voice, o.narrator, "Giọng kể") +
+    input("rate", o.rate || 155, "Từ / phút", "number", 'min="100" max="240"') +
+    input(
+      "seed",
+      o.seed || 0,
+      "Mã tạo nhân vật",
+      "number",
+      'min="0" max="9999"',
+    ) +
+    select("image", ["", ...config.images], o.image, "Ảnh minh họa") +
+    "</div>" +
+    button("test", "Nghe thử") +
+    '</details><div id="provider">' +
+    select(
+      "mode",
+      ["local", "ollama", ...(enabled ? ["hybrid", "openai"] : [])],
+      "local",
+      "Phân cảnh",
+    ) +
+    '<div id="cost"></div><small><a href="#settings">Quyền API và chẩn đoán →</a></small></div><br>' +
+    button("make", "▶　Tạo video", "primary wide") +
+    "</section></div>";
+  let form = $("#create"),
+    prefs = $("#prefs");
+  for (let e of prefs.querySelectorAll("input,select"))
+    if (!e.closest("#provider")) e.setAttribute("form", "create");
+  function draft() {
+    let o = options();
+    delete o.sample;
+    localStorage.draft = JSON.stringify(o);
+    $("#count").textContent =
+      (o.script.trim().match(/\S+/gu) || []).length +
+      " từ · " +
+      o.script.length +
+      " / 30.000 ký tự";
+  }
+  form.oninput = prefs.oninput = draft;
+  form.onsubmit = (e) => e.preventDefault();
+  draft();
+  $("[name=sample]").onchange = (e) => {
+    let n = e.target.selectedIndex;
+    if (n) {
+      $("#script").value = config.examples[n - 1];
+      draft();
+    }
+  };
+  $("#file").onchange = async (e) => {
+    let f = e.target.files[0];
+    if (!f) return;
+    if (f.size > 6000000) throw Error("Tệp vượt quá 6 MB.");
+    let type = f.name.split(".").pop().toLowerCase();
+    if (type === "json") {
+      let data = JSON.parse(await f.text());
+      if (!data.options?.script) throw Error("Thiếu kịch bản.");
+      if (
+        data.board?.shots &&
+        confirm("Khôi phục phân cảnh và dựng lại tại máy?")
+      ) {
+        let fields = [
+          "action",
+          "camera",
+          "mood",
+          "place",
+          "voice",
+          "prop",
+          "transition",
+          "light",
+          "extra",
+        ];
+        let order = data.board.shots.map((s, i) => s.sourceIndex ?? i);
+        let edits = data.board.shots.map((s) =>
+          Object.fromEntries(fields.map((k) => [k, s[k]])),
+        );
+        let sorted = [];
+        order.forEach((k, i) => {
+          if (Number.isInteger(k) && k >= 0 && k < 400) sorted[k] = edits[i];
+        });
+        await send(
+          {
+            options: data.options,
+            order,
+            edits: sorted,
+            recipes: data.board.actors,
+          },
+          $("#make"),
+        );
+        return;
+      }
+      duplicate = data.options;
+      create();
+      return;
+    }
+    $("#script").value = (await api("import?type=" + type, f, true)).script;
+    $("[name=title]").value = f.name.replace(/\.[^.]+$/, "");
+    draft();
+  };
+  on("test", async () => {
+    let v = val("narrator"),
+      r = await fetch("/api/voice", {
+        method: "POST",
+        headers: { "X-Studio": "1", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          voice: v === "auto" ? (val("language") === "en" ? "en-us" : "vi") : v,
+          rate: +val("rate"),
+        }),
+      });
+    if (!r.ok) throw Error("Không đọc được giọng này.");
+    let url = URL.createObjectURL(await r.blob()),
+      a = new Audio(url);
+    a.onended = () => URL.revokeObjectURL(url);
+    await a.play();
+  });
+  $("[name=mode]").onchange = () => {
+    let mode = val("mode");
+    $("#cost").innerHTML =
+      mode === "local"
+        ? ""
+        : input("model", "", "Model") +
+          (mode === "ollama"
+            ? "<small>127.0.0.1 · cổng 11434</small>"
+            : '<p class="warn">Gửi nội dung từng cảnh tới OpenAI. Ước tính theo giá bạn nhập, có thể khác hóa đơn.</p><div class="two">' +
+              [
+                ["input", "", "USD / 1M đầu vào"],
+                ["output", "", "USD / 1M đầu ra"],
+                ["budget", 0, "Ngân sách USD"],
+                ["max", 0, "Số lượt tối đa"],
+                ["tokens", 512, "Token đầu ra"],
+              ]
+                .map(([k, v, l]) =>
+                  input(k, v, l, "number", 'min="0" step="any"'),
+                )
+                .join("") +
+              input("date", "", "Ngày giá", "date") +
+              "</div>" +
+              check("allow", "Cho phép trả phí riêng lần dựng này"));
+  };
+  on("make", async (e) => {
+    if (!form.reportValidity()) return;
+    let mode = val("mode"),
+      payment = { mode };
+    if (mode !== "local") payment.model = val("model");
+    if (["hybrid", "openai"].includes(mode)) {
+      for (let k of ["input", "output", "budget", "max", "tokens"])
+        payment[k] = +val(k);
+      Object.assign(payment, {
+        enabled,
+        allow: $("[name=allow]").checked,
+        date: val("date"),
+      });
+      if (!payment.allow) throw Error("Chưa cấp quyền cho lần dựng này.");
+    }
+    await send({ options: options(), payment }, e.target);
+  });
+}
+async function projects() {
+  let list = await api("jobs");
+  main.innerHTML =
+    '<div class="row between"><h1>Dự án</h1>' +
+    link("#new", "＋ Tạo video mới", "primary") +
+    '</div><div class="row"><input id="search" placeholder="Tìm dự án">' +
+    select(
+      "status",
+      ["Tất cả", "queued", "running", "done", "cancelled", "error"],
+      "",
+      "",
+    ) +
+    '</div><div class="cards"></div>';
+  function filter() {
+    $(".cards").innerHTML =
+      list
+        .filter(
+          (x) =>
+            x.title.toLowerCase().includes($("#search").value.toLowerCase()) &&
+            (val("status") === "Tất cả" || val("status") === x.status),
+        )
+        .map(
+          (j) =>
+            '<a href="#job/' +
+            j.id +
+            '" class="panel">' +
+            (j.last ? '<img src="' + base(j.id, j.last.rev) + '0.jpg">' : "") +
+            esc(j.title) +
+            "<br><small>" +
+            name(j.status) +
+            " · " +
+            new Date(j.date).toLocaleDateString("vi") +
+            (j.last ? " · " + j.last.duration.toFixed(1) + " s" : "") +
+            "</small></a>",
+        )
+        .join("") || "<p>Chưa có dự án phù hợp.</p>";
+  }
+  $("#search").oninput = $("[name=status]").onchange = filter;
+  filter();
+}
+async function view(id) {
+  let path = "jobs/" + id,
+    j = await api(path);
+  if (location.hash !== "#job/" + id) return;
+  let busy = ["running", "queued"].includes(j.status),
+    p = j.progress,
+    h = j.history[0],
+    url = h ? base(id, h.rev) : "",
+    b = j.board;
+  let cost = j.usage.reduce((a, x) => a + x.cost, 0);
+  main.innerHTML =
+    '<div class="row between"><h1>' +
+    esc(j.o.title) +
+    "</h1>" +
+    link("#new", "＋ Video khác") +
+    '</div><div class="panel"><div class="row"><strong>' +
+    name(j.status) +
+    '</strong><span class="tag">Skia · CPU</span><span class="tag">' +
+    (j.o.voice ? "eSpeak NG" : "Tắt giọng") +
+    "</span>" +
+    button("folder", "Mở thư mục") +
+    "</div>" +
+    (busy
+      ? '<progress max="100" value="' +
+        p.percent +
+        '"></progress><div class="row between">' +
+        esc(p.stage) +
+        " " +
+        (p.index || 0) +
+        " / " +
+        b.shots.length +
+        " · " +
+        p.percent +
+        "% " +
+        (p.percent && p.elapsed
+          ? " · còn khoảng " +
+            Math.round((p.elapsed * (100 - p.percent)) / p.percent) +
+            " s"
+          : "") +
+        button("cancel", "Hủy") +
+        "</div>"
+      : '<div class="row">' +
+        button("retry", "Dựng lại") +
+        button("revise", "Sửa kịch bản") +
+        button("copy", "Nhân bản") +
+        button("rename", "Đổi tên") +
+        button(
+          "clean",
+          "Xóa cache (" +
+            (j.cacheBytes / 1e6).toFixed(1) +
+            " MB) và lịch sử API",
+        ) +
+        button("delete", "Xóa dự án", "danger") +
+        "</div>") +
+    (j.error ? '<p class="warn">' + esc(j.error) + "</p>" : "") +
+    (b.warning.length
+      ? "<details open><summary>Lưu ý</summary>" +
+        esc(b.warning.join(" ")) +
+        "</details>"
+      : "") +
+    (j.usage.length
+      ? "<details><summary>API · " +
+        j.usage.filter((x) => !x.cache).length +
+        " lượt · ước tính " +
+        cost.toFixed(6) +
+        " USD · còn " +
+        Math.max(0, (j.budget || 0) - cost).toFixed(6) +
+        " USD</summary><pre>" +
+        esc(JSON.stringify(j.usage, null, 2)) +
+        "</pre></details>"
+      : "") +
+    '</div><div id="result"></div><div id="board"></div>';
+  function result(r) {
+    let u = base(id, r.rev);
+    $("#result").innerHTML =
+      '<div class="panel"><div class="row between"><strong>' +
+      r.width +
+      " × " +
+      r.height +
+      " · " +
+      r.fps +
+      " fps · " +
+      r.duration.toFixed(2) +
+      " s · AAC · " +
+      (r.bytes / 1e6).toFixed(1) +
+      " MB</strong><small>Dựng " +
+      r.seconds.toFixed(1) +
+      " s · dùng lại " +
+      r.hits +
+      ' cảnh</small></div><video controls preload="metadata" poster="' +
+      u +
+      '0.jpg" src="' +
+      u +
+      'film.mp4"></video><div class="row">' +
+      [
+        ["film.mp4", "Lưu MP4"],
+        ["film.srt", "Phụ đề SRT"],
+        ["storyboard.json", "Phân cảnh JSON"],
+        ["timeline.json", "Timeline"],
+      ]
+        .map(
+          ([f, l]) =>
+            '<a class="btn" download href="' + u + f + '">' + l + "</a>",
+        )
+        .join("") +
+      select(
+        "revision",
+        j.history.map((x) => x.rev),
+        r.rev,
+        "Bản dựng",
+      ) +
+      "</div></div>";
+    $("[name=revision]").onchange = () =>
+      result(j.history.find((x) => x.rev === +val("revision")));
+  }
+  if (h && !busy) result(h);
+  async function action(a, data = {}) {
+    await api(path + "/" + a, data);
+    if (a === "delete") location.hash = "projects";
+    else view(id);
+  }
+  for (let a of ["folder", "cancel", "retry", "delete", "clean"])
+    on(a, () => {
+      if (
+        !["delete", "clean"].includes(a) ||
+        confirm("Xác nhận " + $("#" + a).textContent.toLowerCase() + "?")
+      )
+        return a === "folder" ? api(path + "/folder", {}) : action(a);
+    });
+  on("rename", () => {
+    let title = prompt("Tên dự án", j.o.title);
+    if (title) return action("rename", { title });
+  });
+  on("revise", () => {
+    let panel = document.createElement("div");
+    panel.className = "panel";
+    panel.innerHTML =
+      '<h2>Sửa kịch bản</h2><p>Phân cảnh sẽ được lập lại bằng quy tắc. Các bản xuất trước vẫn được giữ.</p><textarea class="wide" maxlength="30000"></textarea>' +
+      button("saveScript", "Tạo bản dựng mới", "primary");
+    panel.querySelector("textarea").value = j.o.script;
+    $("#result").replaceChildren(panel);
+    on("saveScript", () =>
+      action("edit", {
+        options: { ...j.o, script: panel.querySelector("textarea").value },
+      }),
+    );
+  });
+  on("copy", () => {
+    duplicate = j.o;
+    location.hash = "new";
+  });
+  if (busy) {
+    if (p.fpsMeasured)
+      $("#result").innerHTML =
+        "<p>" +
+        p.fpsMeasured +
+        " khung hình/s · dùng lại " +
+        p.hits +
+        " cảnh</p>";
+    if (p.index > 1)
+      $("#result").innerHTML +=
+        '<img style="max-width:520px" src="/preview/' +
+        id +
+        "/" +
+        (p.index - 2) +
+        '">';
+    timer = setTimeout(() => view(id), 700);
+    return;
+  }
+  let fields = [
+    "place",
+    "action",
+    "camera",
+    "prop",
+    "mood",
+    "light",
+    "voice",
+    "transition",
+  ];
+  $("#board").innerHTML =
+    "<h2>Phân cảnh · " +
+    b.shots.length +
+    "</h2><details><summary>Nhân vật</summary>" +
+    b.actors
+      .map(
+        (a) =>
+          '<div class="row actor"><img style="width:122px" src="/thumb?role=' +
+          a.role +
+          "&recipe=" +
+          a.recipe +
+          '"><strong>' +
+          esc(a.name) +
+          "</strong>" +
+          select("role", ["woman", "adult", "child", "elder"], a.role, "Dáng") +
+          input("recipe", a.recipe, "Mã ngoại hình", "number") +
+          "</div>",
+      )
+      .join("") +
+    '</details><section id="shots">' +
+    b.shots
+      .map(
+        (s, i) =>
+          '<div class="panel shot" data-i="' +
+          i +
+          '"><div>' +
+          (h && h.rev === j.rev
+            ? '<img loading="lazy" src="' + url + i + '.jpg">'
+            : "") +
+          '<br><div class="row"><button class="up">↑</button><button class="down">↓</button><small>Cảnh ' +
+          (i + 1) +
+          "</small></div></div><div><strong>" +
+          esc(b.actors.find((x) => x.id === s.speaker)?.name || "Lời kể") +
+          "</strong><p>" +
+          esc(s.text) +
+          '</p><div class="fields">' +
+          fields.map((k) => select(k, C[k] || ["cut", "fade"], s[k])).join("") +
+          input("extra", s.extra, "Thêm giây", "number", 'min="0" max="5"') +
+          "</div></div></div>",
+      )
+      .join("") +
+    "</section>" +
+    button("edit", "Lưu và dựng bản mới", "primary");
+  all(".actor").forEach(
+    (el) =>
+      (el.oninput = () => {
+        el.querySelector("img").src =
+          "/thumb?role=" +
+          el.querySelector("select").value +
+          "&recipe=" +
+          Number(el.querySelector("input").value);
+      }),
+  );
+  all(".shot").forEach((el) => {
+    el.querySelector(".up").onclick = () =>
+      el.previousElementSibling?.before(el);
+    el.querySelector(".down").onclick = () => el.nextElementSibling?.after(el);
+  });
+  on("edit", async (e) => {
+    let edits = [],
+      order = [];
+    for (let el of all(".shot")) {
+      let i = +el.dataset.i;
+      order.push(i);
+      edits[i] = Object.fromEntries(
+        [...el.querySelectorAll("select,input")].map((x) => [
+          x.name,
+          x.name === "extra" ? +x.value : x.value,
+        ]),
+      );
+    }
+    let recipes = all(".actor").map((el) => ({
+      role: el.querySelector("select").value,
+      recipe: +el.querySelector("input").value,
+    }));
+    e.target.disabled = true;
+    try {
+      await action("edit", { edits, order, recipes });
+    } finally {
+      e.target.disabled = false;
+    }
+  });
+}
+async function settings() {
+  main.innerHTML =
+    '<h1>Cài đặt</h1><div class="grid"><section class="panel"><h2>Phân cảnh</h2><p>Local chạy ngoại tuyến. Ollama chỉ kết nối máy này.</p>' +
+    check("enabled", "Cho phép OpenAI API", enabled) +
+    '<p class="warn">Tắt để chặn lượt gọi mới. Lượt đã gửi vẫn có thể tính phí. Mỗi lần tạo video cần cấp quyền riêng. Khóa OPENAI_API_KEY trên máy chủ ' +
+    (config.key ? "đã có." : "chưa có.") +
+    "</p>" +
+    button("stop", "Chặn mọi lượt API mới") +
+    '</section><section class="panel"><h2>Chẩn đoán</h2><pre id="doctor"></pre></section></div>';
+  async function toggle(v) {
+    enabled = v;
+    $("[name=enabled]").checked = v;
+    $("#mode").textContent = v ? "● API khả dụng" : "● Local";
+    if (!v) await api("off", {});
+  }
+  $("[name=enabled]").onchange = (e) => toggle(e.target.checked);
+  on("stop", () => toggle(false));
+  $("#doctor").textContent = JSON.stringify(await api("doctor"), null, 2);
+}
+function library() {
+  main.innerHTML =
+    '<h1>Thư viện</h1><div class="row">' +
+    select(
+      "kind",
+      ["Nhân vật", "Bối cảnh", "Đạo cụ", "Hành động", "Âm thanh", "Ảnh nhập"],
+      "",
+      "",
+    ) +
+    '<input id="search" placeholder="Tìm theo tên"><label class="btn">Nhập PNG / ZIP<input hidden type="file" id="pack" accept=".png,.zip"></label></div><p class="muted">Rig và âm thanh nguyên bản · Biểu tượng hệ thống Segoe UI Emoji · Ảnh nhập là lớp tĩnh</p><div class="cards"></div>';
+  function update() {
+    clearInterval(timer);
+    let k = $("[name=kind]").selectedIndex,
+      arr = [
+        Array.from(
+          { length: 16 },
+          (_, i) => ["adult", "child", "woman", "elder"][i % 4] + " " + (i + 1),
+        ),
+        C.place,
+        C.prop.slice(1),
+        C.action,
+        config.effects,
+        config.images,
+      ][k];
+    $(".cards").innerHTML = arr
+      .filter((x) =>
+        name(x).toLowerCase().includes($("#search").value.toLowerCase()),
+      )
+      .map(
+        (x) =>
+          '<div class="panel">' +
+          (k === 4
+            ? '<button data-sound="' + x + '">▶</button> '
+            : k === 5
+              ? '<img src="/image/' + x + '">'
+              : '<img loading="lazy" data-x="' +
+                x +
+                '" src="/thumb?' +
+                (k === 0
+                  ? "role=" + x.split(" ")[0] + "&recipe=" + x.split(" ")[1]
+                  : ["", "place", "prop", "action"][k] +
+                    "=" +
+                    encodeURIComponent(x)) +
+                '">') +
+          esc(name(x)) +
+          (k === 3 ? ' <button data-act="' + x + '">▶</button>' : "") +
+          "</div>",
+      )
+      .join("");
+    all("[data-sound]").forEach(
+      (el) =>
+        (el.onclick = () =>
+          new Audio("/api/effect/" + el.dataset.sound).play()),
+    );
+    all("[data-act]").forEach(
+      (el) =>
+        (el.onclick = () => {
+          clearInterval(timer);
+          let n = 0;
+          timer = setInterval(() => {
+            el.parentElement.querySelector("img").src =
+              "/thumb?action=" + el.dataset.act + "&frame=" + n++;
+            if (n === 24) clearInterval(timer);
+          }, 95);
+        }),
+    );
+  }
+  $("#search").oninput = $("[name=kind]").onchange = update;
+  update();
+  $("#pack").onchange = async (e) => {
+    let f = e.target.files[0];
+    if (!f) return;
+    await api("import?type=" + f.name.split(".").pop().toLowerCase(), f, true);
+    config = await api("config");
+    $("[name=kind]").selectedIndex = 5;
+    update();
+  };
+}
+function route() {
+  clearTimeout(timer);
+  let [page, id] = location.hash.slice(1).split("/");
+  page = page || "new";
+  all("nav a").forEach((a) =>
+    a.classList.toggle("active", a.hash === "#" + page),
+  );
+  scrollTo(0, 0);
+  if (page === "job" && /^[a-f0-9-]{36}$/.test(id)) return view(id);
+  if (page === "assets") return library();
+  if (page === "projects") return projects();
+  if (page === "settings") return settings();
+  create();
+}
+window.onhashchange = route;
+route();
