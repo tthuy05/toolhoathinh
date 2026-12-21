@@ -56,15 +56,33 @@ try {
       height: 540,
     },
   });
+  const waiting = await post("", {
+    options: {
+      style: process.argv.includes("--viet") ? "vietnamese_story" : "viet_v2",
+      script: "Bà cụ mỉm cười.",
+      height: 540,
+    },
+  });
+  await until(waiting.id, (j) => j.status === "queued");
   await until(id, (j) => j.progress.index === 2);
+  const preview = await fetch(new URL("/preview/" + id + "/0", url));
+  assert.equal(preview.status, 200);
+  assert.equal(preview.headers.get("content-type"), "image/jpeg");
+  assert.ok((await preview.arrayBuffer()).byteLength > 1000);
   await stop();
   await start();
   let j = await until(id, (j) => j.status === "done");
   assert.ok(j.history[0].hits >= 1);
+  const next = await until(waiting.id, (j) => j.status === "done");
+  assert.equal(next.history.length, 1);
+  assert.equal(next.usage.length, 0);
   await post("/" + id + "/retry", {});
   await post("/" + id + "/cancel", {});
   await until(id, (j) => j.status === "cancelled");
-  console.log("PASS restart, cache, cancel, origin", j.history[0]);
+  console.log(
+    "PASS mixed queue, preview, restart, cache, cancel, origin",
+    j.history[0],
+  );
 } finally {
   if (server?.exitCode === null) await stop();
   fs.rmSync(cwd, { recursive: true, force: true });

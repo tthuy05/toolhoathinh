@@ -33,3 +33,7 @@ Mốc trước đã xác minh origin/main (72caa13). Đã so khung đầu, giữ
 
 Mốc trước đã xác minh origin/main (d332ca3). Lưu các vai vắng mặt ngoài danh sách diễn viên từng tập. 29/29 test đạt. Chrome đã đổi giọng An, nhân bản tập không có An, xuất và nhập lại storyboard rồi nhân bản tập có An trở lại. Nhân vật và giọng miền Trung được giữ nguyên. Chạy lại tests/restart.js cho phong cách cũ thành công.
 
+## test mixed queue recovery and preview
+
+Mốc trước đã xác minh origin/main (7046622). Đã chạy tests/restart.js với cả hai thứ tự dự án V2 và cũ. Tải được ảnh JPEG xem trước trong lúc dựng. Sau khi ngắt máy chủ ở cảnh thứ hai, cả hai tác vụ hoàn tất, tác vụ đầu tái dùng một cảnh. Đã thử hủy và kiểm tra Origin.
+
