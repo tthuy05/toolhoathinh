@@ -50,6 +50,46 @@ try {
   await p.waitForSelector("#pack", { state: "attached" });
   assert.deepEqual(errors, []);
   console.log("V2 library PASS");
+  p.setDefaultTimeout(120000);
+  await p.click('nav a[href="#new"]:not(.logo)');
+  await p.selectOption("[name=sample]", { index: 5 });
+  assert.match(await p.inputValue("#script"), /bác nông dân/);
+  await p.selectOption("[name=height]", "540");
+  await p.screenshot({ path: "data/v2-create.png", fullPage: true });
+  await p.fill("#script", "An vẫy tay. Ông lão: “Chào An!”");
+  await p.click("#make");
+  await p.waitForSelector("video");
+  await p.locator("video").evaluate(async (v) => {
+    v.muted = true;
+    await v.play();
+  });
+  await p.waitForFunction(
+    () => document.querySelector("video").currentTime > 0.3,
+  );
+  await p.screenshot({ path: "data/v2-result.png" });
+  await p.locator(".shot [name=view]").first().selectOption("right");
+  await p.click("#edit");
+  await p.waitForFunction(
+    () => document.querySelector("[name=revision]")?.value === "2",
+  );
+  const j = await (
+    await p.request.get(
+      "http://127.0.0.1:4193/api/jobs/" + p.url().split("/").at(-1),
+    )
+  ).json();
+  assert.equal(j.history[0].hits, 1);
+  assert.equal(j.board.actors[0].character_id, "character/child");
+  assert.equal(j.usage.length, 0);
+  assert.equal(j.board.shots[0].view, "right");
+  for (let f of ["film.mp4", "storyboard.json", "film.srt", "timeline.json"]) {
+    let res = await p.request.get(
+      "http://127.0.0.1:4193/file/" + j.id + "/2/" + f,
+    );
+    assert.ok(res.ok());
+    assert.ok((await res.body()).length);
+  }
+  assert.deepEqual(errors, []);
+  console.log("V2 browser render, edit, cache, playback and exports PASS");
 } finally {
   await browser?.close();
   server.kill();

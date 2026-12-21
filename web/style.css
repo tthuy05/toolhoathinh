@@ -374,3 +374,15 @@ hr {
   font-size: 13px;
   padding: 5px 8px;
 }
+.tile:has(input[value="viet_v2"]) {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-size: 15px;
+}
+.tile:has(input[value="viet_v2"]) img {
+  width: 49%;
+  margin: 0;
+}

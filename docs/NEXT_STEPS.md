@@ -1,2 +1,2 @@
 # Tích hợp Việt 2D V2
-Nối planner với lib/v2/scene.js trong lib/render.js. Thêm chọn preset ở web/app.js, dựng thử từ giao diện và CLI.
+Kiểm tra hai MP4 bằng ffprobe và frame thực. Cân đối phụ đề dọc, khoảng cách viền khi zoom, cache và thử phục hồi job V2.

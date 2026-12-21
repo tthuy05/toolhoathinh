@@ -21,3 +21,7 @@ Mốc trước đã xác minh origin/main (99a3268). tests/motion.test.js đạt
 
 Mốc trước đã xác minh origin/main (a2652a0). Đã dựng và xem 30 layout, tests/scenes.test.js đạt. Tách riêng group chuyển động, parallax, vị trí bốn vai, vùng phụ đề.
 
+## connect viet storyboard planning and video export
+
+Mốc trước đã xác minh origin/main (9309ce2). Đã xuất clip dọc V2 34,96 s, 720×1280 H.264 AAC. tests/director.test.js đạt 3/3, Chrome tạo, phát, chỉnh góc, dùng lại 1/2 cảnh và tải 4 loại tệp. Local không gọi API.
+

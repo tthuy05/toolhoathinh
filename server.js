@@ -5,7 +5,9 @@ import { randomUUID } from "node:crypto";
 import { openStore } from "./lib/store.js";
 import { Worker } from "node:worker_threads";
 import { spawn } from "node:child_process";
-import { plan, settings, patch, catalog } from "./lib/plan.js";
+import { plan, settings, patch, catalog, vietPatch } from "./lib/plan.js";
+import { vietCatalog } from "./lib/v2/director.js";
+import { lockCast } from "./lib/v2/rig.js";
 import { refine, allowed } from "./lib/provider.js";
 import { assets, readScript } from "./lib/import.js";
 import { speech, sampleEffect, effects } from "./lib/audio.js";
@@ -138,6 +140,16 @@ app.get("/viet/:index/:view", (req, res) => {
 app.get("/api/config", (req, res) =>
   res.json({
     catalog,
+    vietCatalog: {
+      ...vietCatalog,
+      action: [...catalog.action, "shrug", "celebrate"],
+    },
+    vietIds: items.filter((x) => x.group === "Nhân vật").map((x) => x.id),
+    vietLabels: Object.fromEntries(
+      items
+        .filter((x) => ["Bối cảnh", "Đạo cụ", "Nhân vật"].includes(x.group))
+        .map((x) => [x.id, x.label]),
+    ),
     effects: Object.keys(effects),
     images: fs
       .readdirSync("data/assets")
@@ -146,6 +158,11 @@ app.get("/api/config", (req, res) =>
     key: !!process.env.OPENAI_API_KEY,
     examples: fs
       .readdirSync("fixtures/scripts")
+      .sort(
+        (a, b) =>
+          Number(a.startsWith("viet_v2")) - Number(b.startsWith("viet_v2")) ||
+          a.localeCompare(b),
+      )
       .map((x) => fs.readFileSync("fixtures/scripts/" + x, "utf8")),
   }),
 );
@@ -183,6 +200,10 @@ app.get("/api/effect/:id", (req, res) =>
 );
 app.get("/thumb", (req, res) => {
   let { style, place, prop, action, frame, recipe, role } = req.query;
+  if (style === "viet_v2")
+    return res
+      .type("image/svg+xml")
+      .send(svg("assets_v2/demos/village_yard_with_actors.svg"));
   let screen = stage(384, 216),
     s = {
       text: "",
@@ -266,7 +287,7 @@ app.post("/api/jobs", (req, res) => {
     history: [],
     usage: [],
   };
-  if (edits) apply(j, edits, order, recipes);
+  if (edits) apply(j, edits, order, recipes, true);
   if (payment?.mode === "ollama" || allowed(payment)) {
     permissions.set(j.id, payment);
     j.mode = payment.mode;
@@ -276,9 +297,12 @@ app.post("/api/jobs", (req, res) => {
   enqueue(j);
   res.json({ id: j.id });
 });
-function apply(j, edits, order, recipes) {
+function apply(j, edits, order, recipes, importing = false) {
   let b = j.board;
-  let changes = z.array(patch).length(b.shots.length).parse(edits);
+  let changes = z
+    .array(b.revision ? vietPatch : patch)
+    .length(b.shots.length)
+    .parse(edits);
   let indexes = z
     .array(z.number().int().nonnegative().lt(changes.length))
     .length(changes.length)
@@ -287,16 +311,34 @@ function apply(j, edits, order, recipes) {
   let people = recipes
     ? z
         .array(
-          z.object({
-            role: z.enum(["woman", "adult", "child", "elder"]),
-            recipe: z.number().int().min(0).max(16777215),
-          }),
+          b.revision
+            ? z.object({
+                character_id: z.enum(
+                  items.filter((x) => x.group === "Nhân vật").map((x) => x.id),
+                ),
+                voice_id: z.enum(catalog.voice.slice(1)),
+              })
+            : z.object({
+                role: z.enum(["woman", "adult", "child", "elder"]),
+                recipe: z.number().int().min(0).max(16777215),
+              }),
         )
         .length(b.actors.length)
         .parse(recipes)
     : null;
   b.shots = indexes.map((i) => ({ ...b.shots[i], ...changes[i] }));
-  if (people) b.actors.forEach((a, i) => Object.assign(a, people[i]));
+  if (people && b.revision) {
+    if (new Set(people.map((a) => a.character_id)).size !== people.length)
+      throw Error("Trùng nhân vật V2.");
+    for (const [i, a] of b.actors.entries()) {
+      if (!importing && a.character_id !== people[i].character_id)
+        throw Error("Nhân vật đã khóa.");
+      Object.assign(a, people[i]);
+    }
+    b.actors = lockCast(b.actors, b.lang, b.actors);
+  }
+  if (people && !b.revision)
+    b.actors.forEach((a, i) => Object.assign(a, people[i]));
 }
 app.post("/api/jobs/:id/:action", (req, res) => {
   let j = job(req),
@@ -319,7 +361,7 @@ app.post("/api/jobs/:id/:action", (req, res) => {
       apply(next, req.body.edits, req.body.order, req.body.recipes);
     if (req.body.options) {
       next.o = settings.parse(req.body.options);
-      next.board = plan(next.o);
+      next.board = plan(next.o, j.board.actors);
     }
     next.mode = "local";
     next.rev++;

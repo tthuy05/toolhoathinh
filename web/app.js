@@ -42,6 +42,16 @@ async function api(path, data, raw = false) {
 config = await api("config");
 const C = config.catalog,
   labels = {
+    ...config.vietLabels,
+    viet_v2: "Làng quê Việt · V2",
+    view: "Góc nhân vật",
+    diagramMode: "Sơ đồ",
+    front: "Chính diện",
+    right: "Sang phải",
+    left: "Sang trái",
+    back: "Quay lưng",
+    on: "Hiện",
+    off: "Ẩn",
     new: "Tạo video",
     place: "Bối cảnh",
     action: "Hành động",
@@ -176,6 +186,7 @@ function create() {
         "Alex ở công viên",
         "Lớp học",
         "Ông và An",
+        "Một ngày ở làng · V2",
       ],
       "",
       "",
@@ -183,17 +194,17 @@ function create() {
     '<small>TXT · MD · DOCX · JSON</small></div><textarea required class="wide" id="script" name="script" maxlength="30000" placeholder="Nhập lời kể và lời thoại. Ví dụ&#10;An bước ra sân.&#10;An: Chào ông ạ!">' +
     esc(o.script) +
     '</textarea><div class="row between"><small id="count"></small><small>Tự lưu trên trình duyệt</small></div></form><section class="panel" id="prefs"><h2>Phong cách</h2><div class="two">' +
-    C.style
+    ["viet_v2", ...C.style.filter((x) => x !== "viet_v2")]
       .map(
         (x, i) =>
           '<label class="tile"><input type="radio" name="style" value="' +
           x +
           '" ' +
-          ((o.style || C.style[0]) === x ? "checked" : "") +
+          ((o.style || "viet_v2") === x ? "checked" : "") +
           '><img src="/thumb?style=' +
           x +
           "&recipe=" +
-          (i + 1) +
+          (i || 1) +
           '">' +
           name(x) +
           "</label>",
@@ -254,6 +265,7 @@ function create() {
     let n = e.target.selectedIndex;
     if (n) {
       $("#script").value = config.examples[n - 1];
+      if (n === 5) $("[name=style][value=viet_v2]").checked = true;
       draft();
     }
   };
@@ -281,6 +293,8 @@ function create() {
           "extra",
         ];
         let order = data.board.shots.map((s, i) => s.sourceIndex ?? i);
+        if (data.options.style === "viet_v2")
+          fields.push("view", "diagramMode");
         let edits = data.board.shots.map((s) =>
           Object.fromEntries(fields.map((k) => [k, s[k]])),
         );
@@ -584,23 +598,40 @@ async function view(id) {
     "voice",
     "transition",
   ];
+  if (b.revision) fields.push("view", "diagramMode");
   $("#board").innerHTML =
     "<h2>Phân cảnh · " +
     b.shots.length +
     "</h2><details><summary>Nhân vật</summary>" +
     b.actors
-      .map(
-        (a) =>
-          '<div class="row actor"><img style="width:122px" src="/thumb?role=' +
-          a.role +
-          "&recipe=" +
-          a.recipe +
-          '"><strong>' +
-          esc(a.name) +
-          "</strong>" +
-          select("role", ["woman", "adult", "child", "elder"], a.role, "Dáng") +
-          input("recipe", a.recipe, "Mã ngoại hình", "number") +
-          "</div>",
+      .map((a) =>
+        b.revision
+          ? '<div class="row actor" data-id="' +
+            esc(a.character_id) +
+            '"><img style="width:110px" src="/viet/' +
+            config.vietIds.indexOf(a.character_id) +
+            '/0"><strong>' +
+            esc(a.name) +
+            "</strong><small>" +
+            esc(name(a.character_id)) +
+            " · Đã khóa</small>" +
+            select("voice_id", C.voice.slice(1), a.voice_id, "Giọng cố định") +
+            "</div>"
+          : '<div class="row actor"><img style="width:122px" src="/thumb?role=' +
+            a.role +
+            "&recipe=" +
+            a.recipe +
+            '"><strong>' +
+            esc(a.name) +
+            "</strong>" +
+            select(
+              "role",
+              ["woman", "adult", "child", "elder"],
+              a.role,
+              "Dáng",
+            ) +
+            input("recipe", a.recipe, "Mã ngoại hình", "number") +
+            "</div>",
       )
       .join("") +
     '</details><section id="shots">' +
@@ -620,23 +651,33 @@ async function view(id) {
           "</strong><p>" +
           esc(s.text) +
           '</p><div class="fields">' +
-          fields.map((k) => select(k, C[k] || ["cut", "fade"], s[k])).join("") +
+          fields
+            .map((k) =>
+              select(
+                k,
+                (b.revision && config.vietCatalog[k]) ||
+                  C[k] || ["cut", "fade"],
+                s[k],
+              ),
+            )
+            .join("") +
           input("extra", s.extra, "Thêm giây", "number", 'min="0" max="5"') +
           "</div></div></div>",
       )
       .join("") +
     "</section>" +
     button("edit", "Lưu và dựng bản mới", "primary");
-  all(".actor").forEach(
-    (el) =>
-      (el.oninput = () => {
-        el.querySelector("img").src =
-          "/thumb?role=" +
-          el.querySelector("select").value +
-          "&recipe=" +
-          Number(el.querySelector("input").value);
-      }),
-  );
+  if (!b.revision)
+    all(".actor").forEach(
+      (el) =>
+        (el.oninput = () => {
+          el.querySelector("img").src =
+            "/thumb?role=" +
+            el.querySelector("select").value +
+            "&recipe=" +
+            Number(el.querySelector("input").value);
+        }),
+    );
   all(".shot").forEach((el) => {
     el.querySelector(".up").onclick = () =>
       el.previousElementSibling?.before(el);
@@ -655,10 +696,17 @@ async function view(id) {
         ]),
       );
     }
-    let recipes = all(".actor").map((el) => ({
-      role: el.querySelector("select").value,
-      recipe: +el.querySelector("input").value,
-    }));
+    let recipes = all(".actor").map((el) =>
+      b.revision
+        ? {
+            character_id: el.dataset.id,
+            voice_id: el.querySelector("select").value,
+          }
+        : {
+            role: el.querySelector("select").value,
+            recipe: +el.querySelector("input").value,
+          },
+    );
     e.target.disabled = true;
     try {
       await action("edit", { edits, order, recipes });
