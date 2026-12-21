@@ -54,3 +54,7 @@ Mốc trước đã xác minh origin/main (68d5524). Cài 5 giọng từ mô hì
 
 Mốc trước đã xác minh origin/main (f924d99). Âm vị lấy từ chính lần chạy Piper hoặc từ sự kiện eSpeak. Cộng khoảng đệm 100 ms vào mốc theo mẫu PCM. V2 ưu tiên âm khép môi ngắn, trả biểu cảm lúc nghỉ và chỉ tác động lên nhân vật đang thoại. Bổ sung dữ liệu âm vị trong timeline. 36/36 bài kiểm thử đạt, gồm 24 và 30 fps cùng góc sau.
 
+## verify lip sync in rendered samples
+
+Mốc trước đã xác minh origin/main (9a012f1). MP4 720p mới dài 65,29 giây và 30,75 giây. Đã trích 8 khung cận mặt An và làm clip so sánh 16,08 giây từ hai bản ngang. Độ lệch lớn nhất trong phép đối chiếu PCM với âm thanh giải mã là 2 mẫu ở 22.050 Hz. Cache dùng lại 20/20 và 9/9 cảnh. Đã phát cả bản 1 và 2 của dự án mẫu trong Chrome, kiểm tra lại nghe thử và khôi phục storyboard.
+
