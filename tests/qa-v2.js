@@ -8,8 +8,12 @@ import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { blocking } from "../lib/v2/scene.js";
 import { scene } from "../lib/v2/pack.js";
 
+const piper = process.argv.includes("--piper");
 for (const portrait of [false, true]) {
-  const root = "data/samples/v2-" + (portrait ? "vertical" : "village");
+  const root =
+    "data/samples/v2-" +
+    (portrait ? "vertical" : "village") +
+    (piper ? "-piper" : "");
   const read = (name) =>
     JSON.parse(fs.readFileSync(root + "/" + name + ".json"));
   const { board, options } = read("storyboard"),
@@ -34,6 +38,18 @@ for (const portrait of [false, true]) {
     assert.equal(s.start, count);
     count += s.frames;
     const middle = Math.floor(s.frames / 2);
+    if (piper) {
+      assert.match(s.sound, /^vi-piper-[0-4]$/);
+      assert.equal(s.phonemeRate, 22050);
+      assert.ok(s.phonemes.length > 0);
+      assert.equal(s.visemes.length, s.frames);
+      assert.ok(!s.visemes[0] && !s.visemes.at(-1));
+      for (const [k, p] of s.phonemes.entries()) {
+        assert.ok(p.start < p.end && p.end <= (s.frames / 24) * s.phonemeRate);
+        if (k) assert.ok(p.start >= s.phonemes[k - 1].end);
+      }
+      assert.equal(s.visemes.some(Boolean), !!s.speaker);
+    }
     frames.push(s.start + middle);
     const positions = blocking(
       scene(s.place, portrait ? "9x16" : "16x9"),
@@ -62,10 +78,16 @@ for (const portrait of [false, true]) {
           s,
           f / (s.frames - 1),
           f / 24,
-          s.mouth[f],
+          s.visemes?.[f] ?? s.mouth[f],
           100,
         );
-        assert.equal(!!pose.mouth, !!(s.speaker === actor.id && s.mouth[f]));
+        if (s.visemes)
+          assert.equal(
+            pose.mouth || "",
+            s.speaker === actor.id && view !== "back" ? s.visemes[f] : "",
+          );
+        else
+          assert.equal(!!pose.mouth, !!(s.speaker === actor.id && s.mouth[f]));
       }
     }
   }

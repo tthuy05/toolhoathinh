@@ -1,2 +1,2 @@
 # Giọng Việt và khẩu hình V2
-Đồng bộ miệng theo âm vị trên V2, kiểm tra vai nói và các khoảng im lặng, dựng lại hai video mẫu.
+Đối chiếu ảnh và âm thanh từ MP4, đo độ lệch với WAV trước khi ghép và kiểm tra dựng lại sau khi khởi động máy chủ.

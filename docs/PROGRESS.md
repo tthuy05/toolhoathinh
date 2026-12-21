@@ -50,3 +50,7 @@ Mốc trước đã xác minh origin/main (7046622). Đã chạy tests/restart.j
 
 Mốc trước đã xác minh origin/main (68d5524). Cài 5 giọng từ mô hình Piper bằng npm.cmd run voices:install. Xác minh SHA-256, chạy CPU, lấy thời lượng âm vị theo từng lần tạo giọng và lưu cùng WAV. Hỗ trợ chọn giọng và nghe thử. 31/31 bài kiểm thử đạt, Chrome đã phát, chỉnh, nhân bản và nhập lại storyboard. npm audit không báo lỗi với gói chạy thực tế.
 
+## sync V2 lips with timed phonemes
+
+Mốc trước đã xác minh origin/main (f924d99). Âm vị lấy từ chính lần chạy Piper hoặc từ sự kiện eSpeak. Cộng khoảng đệm 100 ms vào mốc theo mẫu PCM. V2 ưu tiên âm khép môi ngắn, trả biểu cảm lúc nghỉ và chỉ tác động lên nhân vật đang thoại. Bổ sung dữ liệu âm vị trong timeline. 36/36 bài kiểm thử đạt, gồm 24 và 30 fps cùng góc sau.
+
