@@ -1,2 +1,2 @@
 # Tích hợp Việt 2D V2
-Tích hợp scene.json, placements và sơ đồ với lib/v2/motion.js, kiểm tra cả 30 layout.
+Nối planner với lib/v2/scene.js trong lib/render.js. Thêm chọn preset ở web/app.js, dựng thử từ giao diện và CLI.

@@ -17,3 +17,7 @@ Mốc trước đã xác minh origin/main (b83bfd4). tests/rig.test.js đạt 3/
 
 Mốc trước đã xác minh origin/main (99a3268). tests/motion.test.js đạt 3/3. Đã xem data/v2-poses.png, kiểm tra chân trụ, 12 tư thế, chuyển sách, thay khẩu hình theo người nói.
 
+## render layered viet scenes in both aspect ratios
+
+Mốc trước đã xác minh origin/main (a2652a0). Đã dựng và xem 30 layout, tests/scenes.test.js đạt. Tách riêng group chuyển động, parallax, vị trí bốn vai, vùng phụ đề.
+
