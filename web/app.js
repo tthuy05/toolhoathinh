@@ -43,6 +43,11 @@ config = await api("config");
 const C = config.catalog,
   labels = {
     ...config.vietLabels,
+    ...config.voiceLabels,
+    piper: "Piper · tự chia giọng theo vai",
+    espeak: "eSpeak NG · giọng cơ bản",
+    "vi-VN-x-south": "eSpeak · miền Nam",
+    "vi-VN-x-central": "eSpeak · miền Trung",
     viet_v2: "Làng quê Việt · V2",
     view: "Góc nhân vật",
     diagramMode: "Sơ đồ",
@@ -148,6 +153,45 @@ const link = (path, label, cls = "") =>
   '<a class="btn ' + cls + '" href="' + path + '">' + label + "</a>";
 const base = (id, r) => "/file/" + id + "/" + r + "/";
 const val = (k) => $('[name="' + k + '"]').value;
+function enginePicker(value) {
+  return (
+    select(
+      "tts",
+      config.piper || value === "piper" ? ["piper", "espeak"] : ["espeak"],
+      value,
+      "Bộ đọc tiếng Việt",
+    ) +
+    (config.piper
+      ? ""
+      : "<small>Cài 5 giọng Việt bằng <code>npm.cmd run voices:install</code> rồi tải lại trang.</small>")
+  );
+}
+let preview;
+async function listen(btn, options) {
+  const title = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Đang tạo giọng…";
+  try {
+    const r = await fetch("/api/voice", {
+      method: "POST",
+      headers: { "X-Studio": "1", "Content-Type": "application/json" },
+      body: JSON.stringify(options),
+    });
+    if (!r.ok)
+      throw Error((await r.json()).error || "Không đọc được giọng này.");
+    if (preview) {
+      preview.pause();
+      URL.revokeObjectURL(preview.src);
+    }
+    const url = URL.createObjectURL(await r.blob());
+    preview = new Audio(url);
+    preview.onended = () => URL.revokeObjectURL(url);
+    await preview.play();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = title;
+  }
+}
 function options() {
   let o = Object.fromEntries(new FormData($("#create")));
   for (let k of ["portrait", "voice", "music", "sfx", "subs"])
@@ -226,9 +270,17 @@ function create() {
     check("subs", "Phụ đề", o.subs !== false) +
     check("music", "Nhạc", o.music) +
     check("sfx", "Hiệu ứng", o.sfx !== false) +
-    '</div><details><summary>Giọng kể và hình ảnh</summary><div class="two">' +
+    "</div>" +
+    enginePicker(o.tts || (config.piper ? "piper" : "espeak")) +
+    '<details><summary>Giọng kể và hình ảnh</summary><div class="two">' +
     select("narrator", C.voice, o.narrator, "Giọng kể") +
-    input("rate", o.rate || 155, "Từ / phút", "number", 'min="100" max="240"') +
+    input(
+      "rate",
+      o.rate || 155,
+      "Tốc độ đọc",
+      "number",
+      'min="100" max="240"',
+    ) +
     input(
       "seed",
       o.seed || 0,
@@ -329,21 +381,20 @@ function create() {
     $("[name=title]").value = f.name.replace(/\.[^.]+$/, "");
     draft();
   };
-  on("test", async () => {
-    let v = val("narrator"),
-      r = await fetch("/api/voice", {
-        method: "POST",
-        headers: { "X-Studio": "1", "Content-Type": "application/json" },
-        body: JSON.stringify({
-          voice: v === "auto" ? (val("language") === "en" ? "en-us" : "vi") : v,
-          rate: +val("rate"),
-        }),
-      });
-    if (!r.ok) throw Error("Không đọc được giọng này.");
-    let url = URL.createObjectURL(await r.blob()),
-      a = new Audio(url);
-    a.onended = () => URL.revokeObjectURL(url);
-    await a.play();
+  on("test", async (event) => {
+    const v = val("narrator"),
+      text = val("script").trim().split(/\n/)[0].slice(0, 150);
+    const en =
+      val("language") === "en" ||
+      (val("language") === "auto" &&
+        text &&
+        !/[À-ỹ]/u.test(text.replace(/[^\p{L}]/gu, "")));
+    await listen(event.currentTarget, {
+      voice: v === "auto" ? (en ? "en-us" : "vi") : v,
+      tts: val("tts"),
+      rate: +val("rate"),
+      text,
+    });
   });
   $("[name=mode]").onchange = () => {
     let mode = val("mode");
@@ -445,7 +496,11 @@ async function view(id) {
     '</div><div class="panel"><div class="row"><strong>' +
     name(j.status) +
     '</strong><span class="tag">Skia · CPU</span><span class="tag">' +
-    (j.o.voice ? "eSpeak NG" : "Tắt giọng") +
+    (j.o.voice
+      ? j.o.tts === "piper" && b.lang === "vi"
+        ? "Piper · CPU"
+        : "Giọng cục bộ"
+      : "Tắt giọng") +
     "</span>" +
     button("folder", "Mở thư mục") +
     "</div>" +
@@ -610,7 +665,9 @@ async function view(id) {
   $("#board").innerHTML =
     "<h2>Phân cảnh · " +
     b.shots.length +
-    "</h2><details><summary>Nhân vật</summary>" +
+    "</h2>" +
+    enginePicker(j.o.tts || "espeak") +
+    "<details><summary>Nhân vật</summary>" +
     b.actors
       .map((a) =>
         b.revision
@@ -624,6 +681,7 @@ async function view(id) {
             esc(name(a.character_id)) +
             " · Đã khóa</small>" +
             select("voice_id", C.voice.slice(1), a.voice_id, "Giọng cố định") +
+            '<button class="hear" type="button">Nghe thử</button>' +
             "</div>"
           : '<div class="row actor"><img style="width:122px" src="/thumb?role=' +
             a.role +
@@ -675,6 +733,20 @@ async function view(id) {
       .join("") +
     "</section>" +
     button("edit", "Lưu và dựng bản mới", "primary");
+  if (b.revision)
+    all(".actor").forEach((el, i) => {
+      const a = b.actors[i],
+        btn = el.querySelector(".hear");
+      btn.onclick = () =>
+        listen(btn, {
+          voice: el.querySelector("select").value,
+          tts: val("tts"),
+          character: a.character_id,
+          pitch: a.voice_pitch,
+          rate: j.o.rate,
+          text: b.shots.find((s) => s.speaker === a.id)?.text,
+        });
+    });
   if (!b.revision)
     all(".actor").forEach(
       (el) =>
@@ -717,7 +789,7 @@ async function view(id) {
     );
     e.target.disabled = true;
     try {
-      await action("edit", { edits, order, recipes });
+      await action("edit", { edits, order, recipes, tts: val("tts") });
     } finally {
       e.target.disabled = false;
     }

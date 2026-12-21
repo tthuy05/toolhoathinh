@@ -60,6 +60,16 @@ try {
     .evaluateAll((images) => Promise.all(images.map((img) => img.decode())));
   await p.screenshot({ path: "data/v2-create.png", fullPage: true });
   await p.fill("#script", "An vẫy tay. Ông lão: “Chào An!”");
+  const piper = (await p.inputValue("[name=tts]")) === "piper";
+  if (piper) {
+    await p.locator("#prefs summary").first().click();
+    const response = p.waitForResponse((r) => r.url().endsWith("/api/voice"));
+    await p.click("#test");
+    const audio = await response;
+    assert.equal(audio.status(), 200);
+    assert.ok((await audio.body()).length > 10000);
+    console.log("Piper preview PASS");
+  }
   await p.click("#make");
   await p.waitForSelector("video");
   await p.locator("video").evaluate(async (v) => {
@@ -83,6 +93,7 @@ try {
   assert.equal(j.history[0].hits, 1);
   assert.equal(j.board.actors[0].character_id, "character/child");
   assert.equal(j.usage.length, 0);
+  if (piper) assert.equal(j.o.tts, "piper");
   assert.equal(j.board.shots[0].view, "right");
   for (let f of ["film.mp4", "storyboard.json", "film.srt", "timeline.json"]) {
     let res = await p.request.get(

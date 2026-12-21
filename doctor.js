@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import os from "node:os";
 import fs from "node:fs";
 import { voices, speech } from "./lib/audio.js";
+import { installed } from "./lib/voice-model.js";
 export function diagnose() {
   let result = {
     node: process.version,
@@ -10,7 +11,7 @@ export function diagnose() {
       (fs.statfsSync(".").bavail * fs.statfsSync(".").bsize) / 1e9,
     ),
     renderer: "Skia CPU",
-    tts: "eSpeak NG",
+    tts: installed() ? "Piper · 5 giọng Việt CPU + eSpeak NG" : "eSpeak NG",
     voices: voices.filter((v) => /\/(vi|en)/.test(v)),
     defaultMode: "local",
     errors: [],

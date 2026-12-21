@@ -1,5 +1,6 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { render } from "./lib/render.js";
+import { releaseVoice } from "./lib/piper.js";
 let { o, board, dir, out, flag } = workerData;
 try {
   let info = await render(o, board, dir, out, (p) => {
@@ -11,4 +12,6 @@ try {
   parentPort.postMessage({
     error: e.message.split("\n").slice(-3).join(" ").slice(-400),
   });
+} finally {
+  await releaseVoice();
 }

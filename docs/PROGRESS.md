@@ -46,3 +46,7 @@ Mốc trước đã xác minh origin/main (7046622). Đã chạy tests/restart.j
 
 Đã xác minh 2d7d7ea trên origin/main. Cập nhật README và tài liệu kỹ thuật. Chạy lại kiểm tra cả hai MP4. Chrome đã phát từ giữa phim với dự án cũ và mẫu V2 sau khi tải phiên bản máy chủ mới. Các bản xuất, dữ liệu kiểm thử và cơ sở dữ liệu tiếp tục nằm trong data trên máy.
 
+## add local Vietnamese Piper voices
+
+Mốc trước đã xác minh origin/main (68d5524). Cài 5 giọng từ mô hình Piper bằng npm.cmd run voices:install. Xác minh SHA-256, chạy CPU, lấy thời lượng âm vị theo từng lần tạo giọng và lưu cùng WAV. Hỗ trợ chọn giọng và nghe thử. 31/31 bài kiểm thử đạt, Chrome đã phát, chỉnh, nhân bản và nhập lại storyboard. npm audit không báo lỗi với gói chạy thực tế.
+

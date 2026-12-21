@@ -10,7 +10,13 @@ import { vietCatalog, seriesCast } from "./lib/v2/director.js";
 import { lockCast } from "./lib/v2/rig.js";
 import { refine, allowed } from "./lib/provider.js";
 import { assets, readScript } from "./lib/import.js";
-import { speech, sampleEffect, effects } from "./lib/audio.js";
+import { synthesize, sampleEffect, effects } from "./lib/audio.js";
+import {
+  installed,
+  neuralIds,
+  voiceNames,
+  voiceFor,
+} from "./lib/voice-model.js";
 import { stage } from "./lib/art.js";
 import { library, revision, svg, identity } from "./lib/v2/pack.js";
 import { diagnose } from "./doctor.js";
@@ -153,6 +159,10 @@ app.get("/viet/:index/:view", (req, res) => {
 app.get("/api/config", (req, res) =>
   res.json({
     catalog,
+    piper: installed(),
+    voiceLabels: Object.fromEntries(
+      neuralIds.map((v, i) => [v, "Piper · " + voiceNames[i]]),
+    ),
     vietCatalog: {
       ...vietCatalog,
       action: [...catalog.action, "shrug", "celebrate"],
@@ -192,20 +202,26 @@ app.get("/image/:id", (req, res) => {
   if (!/^[a-f0-9]{64}$/.test(req.params.id)) return res.sendStatus(404);
   res.sendFile(path.resolve("data/assets", req.params.id + ".png"));
 });
-app.post("/api/voice", (req, res) =>
-  res
-    .type("wav")
-    .send(
-      speech(
-        "vi".includes(req.body.voice) || req.body.voice?.startsWith("vi")
-          ? "Xin chào, chúng ta cùng kể chuyện."
-          : "Welcome to the studio.",
-        z.enum(catalog.voice.slice(1)).parse(req.body.voice),
-        50,
-        z.number().min(100).max(240).parse(req.body.rate),
-      ),
-    ),
-);
+app.post("/api/voice", async (req, res) => {
+  const input = z
+    .object({
+      voice: z.enum(catalog.voice.slice(1)),
+      tts: settings.shape.tts,
+      character: z.string().max(60).optional(),
+      pitch: z.number().int().min(0).max(99).default(50),
+      rate: settings.shape.rate,
+      text: z.string().max(160).optional(),
+    })
+    .parse(req.body);
+  const voice = voiceFor(input.voice, input.tts, input.character);
+  const text =
+    input.text?.trim() ||
+    (voice.startsWith("vi")
+      ? "Xin chào, chúng ta cùng kể chuyện."
+      : "Welcome to the studio.");
+  const { audio } = await synthesize(text, voice, input.pitch, input.rate);
+  res.type("wav").send(audio);
+});
 app.get("/api/effect/:id", (req, res) =>
   Object.hasOwn(effects, req.params.id)
     ? res.type("wav").send(sampleEffect(req.params.id))
@@ -397,8 +413,10 @@ app.post("/api/jobs/:id/:action", (req, res) => {
     throw Error("Đợi tác vụ dừng trước khi sửa.");
   else if (a === "retry" || a === "edit") {
     let next = structuredClone(j);
-    if (a === "edit" && !req.body.options)
+    if (a === "edit" && !req.body.options) {
+      if (req.body.tts) next.o.tts = settings.shape.tts.parse(req.body.tts);
       apply(next, req.body.edits, req.body.order, req.body.recipes);
+    }
     if (req.body.options) {
       next.o = settings.parse(req.body.options);
       next.board = plan(next.o, seriesCast(j.board));

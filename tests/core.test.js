@@ -57,8 +57,10 @@ test("archive paths and UTF-8", async () => {
   await assert.rejects(readScript(Buffer.from([255]), "txt"));
   assert.equal(await readScript(Buffer.from("Bé An"), "md"), "Bé An");
 });
-test("speech per voice, real waveform", () => {
-  for (let v of catalog.voice.slice(1)) {
+test("eSpeak speech per voice, real waveform", () => {
+  for (let v of catalog.voice
+    .slice(1)
+    .filter((v) => !v.startsWith("vi-piper-"))) {
     let b = speech("Xin chào An", v, 50, 155);
     assert.equal(b.toString("ascii", 0, 4), "RIFF");
     assert.ok(b.length > 5000);
