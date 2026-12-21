@@ -51,6 +51,7 @@ try {
   );
   let { id } = await post("", {
     options: {
+      style: process.argv.includes("--viet") ? "viet_v2" : "vietnamese_story",
       script: "An bước ra sân. An chạy vào nhà. An: Xin chào ông!",
       height: 540,
     },

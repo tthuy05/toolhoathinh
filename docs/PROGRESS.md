@@ -25,3 +25,7 @@ Mốc trước đã xác minh origin/main (a2652a0). Đã dựng và xem 30 layo
 
 Mốc trước đã xác minh origin/main (9309ce2). Đã xuất clip dọc V2 34,96 s, 720×1280 H.264 AAC. tests/director.test.js đạt 3/3, Chrome tạo, phát, chỉnh góc, dùng lại 1/2 cảnh và tải 4 loại tệp. Local không gọi API.
 
+## fix viet framing and balance captions
+
+Mốc trước đã xác minh origin/main (72caa13). Đã so khung đầu, giữa từng cảnh và cuối trích từ hai MP4 H.264 AAC bằng tests/qa-v2.js. Bản ngang 1.828 khung và dọc 839 khung. Chỉnh khoảng trống ở ao, sân gà, ngắt phụ đề và bỏ vùng trong suốt khi lưu texture. 28/28 test đạt. Chrome phát lại cả dự án cũ và V2. Đã kiểm tra khôi phục sau khi ngắt và xuất lại từ cache 20/20, 9/9 cảnh. Nhân bản V2 giữ vai theo tên ở dự án gốc.
+

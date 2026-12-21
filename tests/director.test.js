@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { plan, vietPatch } from "../lib/plan.js";
-import { resolve } from "../lib/render.js";
+import { resolve, captions } from "../lib/render.js";
 import { visible } from "../lib/v2/scene.js";
 import { refine } from "../lib/provider.js";
 const o = {
@@ -10,6 +10,13 @@ const o = {
   script: fs.readFileSync("fixtures/scripts/viet_v2_day.txt", "utf8"),
   narrator: "auto",
 };
+test("portrait captions avoid orphan words and cover the whole shot", () => {
+  const text = "Bên dưới mặt nước, đàn cá chép bơi qua những đám bọt khí.";
+  const cues = captions(text, 91, true, true);
+  assert.ok(cues.every((c) => c.end - c.from >= 24));
+  assert.equal(cues.map((c) => c.line).join(" "), text);
+  assert.equal(cues.at(-1).end, 91);
+});
 test("direct the original script without a network provider", async (t) => {
   t.mock.method(globalThis, "fetch", () => {
     throw Error("outbound request");

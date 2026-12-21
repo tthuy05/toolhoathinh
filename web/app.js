@@ -167,9 +167,14 @@ async function send(data, btn) {
 }
 function create() {
   let o = duplicate || JSON.parse(localStorage.draft || "{}");
+  const seriesFrom = duplicate?.seriesFrom;
   duplicate = null;
   main.innerHTML =
-    '<h1>Tạo video mới</h1><div class="grid"><form id="create" class="panel">' +
+    "<h1>Tạo video mới</h1>" +
+    (seriesFrom
+      ? "<p>V2 sẽ giữ ngoại hình và giọng đọc của các nhân vật cùng tên trong dự án gốc.</p>"
+      : "") +
+    '<div class="grid"><form id="create" class="panel">' +
     input(
       "title",
       o.title,
@@ -376,7 +381,7 @@ function create() {
       });
       if (!payment.allow) throw Error("Chưa cấp quyền cho lần dựng này.");
     }
-    await send({ options: options(), payment }, e.target);
+    await send({ options: options(), payment, seriesFrom }, e.target);
   });
 }
 async function projects() {
@@ -567,7 +572,7 @@ async function view(id) {
     );
   });
   on("copy", () => {
-    duplicate = j.o;
+    duplicate = { ...j.o, seriesFrom: b.revision ? j.id : undefined };
     location.hash = "new";
   });
   if (busy) {

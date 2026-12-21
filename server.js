@@ -12,7 +12,7 @@ import { refine, allowed } from "./lib/provider.js";
 import { assets, readScript } from "./lib/import.js";
 import { speech, sampleEffect, effects } from "./lib/audio.js";
 import { stage } from "./lib/art.js";
-import { library, revision, svg } from "./lib/v2/pack.js";
+import { library, revision, svg, identity } from "./lib/v2/pack.js";
 import { diagnose } from "./doctor.js";
 import { z } from "zod";
 const port = Number(process.env.STUDIO_PORT || 4173),
@@ -133,9 +133,22 @@ app.use(express.json({ limit: "2mb" }), express.static("web"));
 const items = library();
 app.get("/api/library", (req, res) => res.json({ revision, items }));
 app.get("/viet/:index/:view", (req, res) => {
-  const file = items[Number(req.params.index)]?.files[Number(req.params.view)];
+  const item = items[Number(req.params.index)];
+  const view = Number(req.params.view);
+  const file = item?.files[view];
   if (!file) return res.sendStatus(404);
-  res.type("image/svg+xml").send(svg(file));
+  let source = svg(file);
+  if (item.group === "Biểu cảm" || item.group === "Khẩu hình") {
+    const head = svg(
+      "assets_v2/characters/child/parts/" +
+        (view === 0 ? "front" : "right") +
+        "/head.svg",
+    );
+    source = head
+      .replace('viewBox="0 0 200 200"', 'viewBox="52 0 96 96"')
+      .replace("</svg>", source.slice(source.indexOf(">") + 1));
+  }
+  res.type("image/svg+xml").send(source);
 });
 app.get("/api/config", (req, res) =>
   res.json({
@@ -277,12 +290,18 @@ app.post("/api/off", (req, res) => {
 app.post("/api/jobs", (req, res) => {
   let { options, payment, edits, order, recipes } = req.body,
     o = settings.parse(options);
+  const parent =
+    o.style === "viet_v2" && req.body.seriesFrom
+      ? jobs.get(req.body.seriesFrom)
+      : null;
+  if (o.style === "viet_v2" && req.body.seriesFrom && !parent?.board.revision)
+    throw Error("Không tìm thấy dự án gốc của loạt phim.");
   o.title = o.title.trim() || o.script.trim().slice(0, 42);
   let j = {
     id: randomUUID(),
     rev: 1,
     o,
-    board: plan(o),
+    board: plan(o, parent?.board.actors),
     date: new Date().toISOString(),
     history: [],
     usage: [],
@@ -313,9 +332,16 @@ function apply(j, edits, order, recipes, importing = false) {
         .array(
           b.revision
             ? z.object({
-                character_id: z.enum(
-                  items.filter((x) => x.group === "Nhân vật").map((x) => x.id),
-                ),
+                character_id: z
+                  .string()
+                  .transform(identity)
+                  .pipe(
+                    z.enum(
+                      items
+                        .filter((x) => x.group === "Nhân vật")
+                        .map((x) => x.id),
+                    ),
+                  ),
                 voice_id: z.enum(catalog.voice.slice(1)),
               })
             : z.object({

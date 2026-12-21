@@ -57,7 +57,7 @@ if (!process.argv.includes("--plan")) {
   assert.equal(board.shots[0].people.length, 4);
   if (!portrait) assert.ok(info.duration >= 60 && info.duration <= 120);
   fs.writeFileSync(
-    root + "/report.json",
+    root + (info.hits ? "/cache-report.json" : "/report.json"),
     JSON.stringify({ info, disk, calls }, null, 2),
   );
 }

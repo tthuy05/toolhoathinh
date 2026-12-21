@@ -55,6 +55,9 @@ try {
   await p.selectOption("[name=sample]", { index: 5 });
   assert.match(await p.inputValue("#script"), /bác nông dân/);
   await p.selectOption("[name=height]", "540");
+  await p
+    .locator(".tile img")
+    .evaluateAll((images) => Promise.all(images.map((img) => img.decode())));
   await p.screenshot({ path: "data/v2-create.png", fullPage: true });
   await p.fill("#script", "An vẫy tay. Ông lão: “Chào An!”");
   await p.click("#make");
