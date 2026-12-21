@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" fill="none" stroke="#302922" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="100%" height="100%" fill="#F4EFE6" stroke="none"/><rect x="20" y="20" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(97.5 95) scale(1.7) translate(-100 -49)">
+<g id="f0_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f0_head_face" transform="translate(100 49)"><g id="f0_eyes"><circle cx="-9" cy="2" r="2.2" fill="#302922" stroke="none"/><circle cx="9" cy="2" r="2.2" fill="#302922" stroke="none"/></g><g id="f0_brows"></g></g>
+
+<g id="f0_mouth" transform="translate(100 49)"><path d="M-5 16Q0 20 5 16" fill="none" stroke-width="1.8"/></g>
+</g><text x="97.5" y="169" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">neutral</text><rect x="190" y="20" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(267.5 95) scale(1.7) translate(-100 -49)">
+<g id="f1_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f1_head_face" transform="translate(100 49)"><g id="f1_eyes"><path d="M-13 3Q-9 0 -5 3" fill="none" stroke-width="1.7"/><path d="M5 3Q9 0 13 3" fill="none" stroke-width="1.7"/></g><g id="f1_brows"><path d="M-15 -5Q-9 -9 -3 -5M3 -5Q9 -9 15 -5" fill="none" stroke-width="1.6"/></g></g>
+
+<g id="f1_mouth" transform="translate(100 49)"><path d="M-8 14Q0 23 8 14Q0 16 -8 14Z" fill="#F8F4E7" stroke-width="1.5"/></g>
+</g><text x="267.5" y="169" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">happy</text><rect x="360" y="20" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(437.5 95) scale(1.7) translate(-100 -49)">
+<g id="f2_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f2_head_face" transform="translate(100 49)"><g id="f2_eyes"><circle cx="-9" cy="2" r="2.2" fill="#302922" stroke="none"/><circle cx="9" cy="2" r="2.2" fill="#302922" stroke="none"/></g><g id="f2_brows"><path d="M-15 -4L-3 -9M3 -9L15 -4" fill="none" stroke-width="1.6"/></g></g>
+
+<g id="f2_mouth" transform="translate(100 49)"><path d="M-6 19Q0 13 6 19" fill="none" stroke-width="1.8"/></g>
+</g><text x="437.5" y="169" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">sad</text><rect x="530" y="20" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(607.5 95) scale(1.7) translate(-100 -49)">
+<g id="f3_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f3_head_face" transform="translate(100 49)"><g id="f3_eyes"><ellipse cx="-9" cy="3" rx="2.6" ry="1.8" fill="#302922" stroke="none"/><ellipse cx="9" cy="3" rx="2.6" ry="1.8" fill="#302922" stroke="none"/></g><g id="f3_brows"><path d="M-15 -8L-3 -3M3 -3L15 -8" fill="none" stroke-width="1.6"/></g></g>
+
+<g id="f3_mouth" transform="translate(100 49)"><path d="M-6 19Q0 13 6 19" fill="none" stroke-width="1.8"/></g>
+</g><text x="607.5" y="169" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">angry</text><rect x="700" y="20" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(777.5 95) scale(1.7) translate(-100 -49)">
+<g id="f4_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f4_head_face" transform="translate(100 49)"><g id="f4_eyes"><ellipse cx="-9" cy="2" rx="3.4" ry="4" fill="#F8F4E7" stroke-width="1.2"/><circle cx="-9" cy="2" r="1.5" fill="#302922" stroke="none"/><ellipse cx="9" cy="2" rx="3.4" ry="4" fill="#F8F4E7" stroke-width="1.2"/><circle cx="9" cy="2" r="1.5" fill="#302922" stroke="none"/></g><g id="f4_brows"><path d="M-15 -8Q-9 -12 -3 -8M3 -8Q9 -12 15 -8" fill="none" stroke-width="1.6"/></g></g>
+
+<g id="f4_mouth" transform="translate(100 49)"><ellipse cx="0" cy="17" rx="4" ry="5" fill="#302922" stroke-width="1.5"/></g>
+</g><text x="777.5" y="169" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">surprised</text><rect x="870" y="20" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(947.5 95) scale(1.7) translate(-100 -49)">
+<g id="f5_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f5_head_face" transform="translate(100 49)"><g id="f5_eyes"><circle cx="-9" cy="2" r="2.2" fill="#302922" stroke="none"/><circle cx="9" cy="2" r="2.2" fill="#302922" stroke="none"/></g><g id="f5_brows"><path d="M-15 -6L-4 -10M4 -10L15 -6" fill="none" stroke-width="1.6"/></g></g>
+
+<g id="f5_mouth" transform="translate(100 49)"><path d="M-4 17L4 17" fill="none" stroke-width="1.8"/></g>
+</g><text x="947.5" y="169" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">worried</text><rect x="20" y="200" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(97.5 275) scale(1.7) translate(-100 -49)">
+<g id="f6_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f6_head_face" transform="translate(100 49)"><g id="f6_eyes"><circle cx="-7.8" cy="2" r="2.2" fill="#302922" stroke="none"/><circle cx="10.2" cy="2" r="2.2" fill="#302922" stroke="none"/></g><g id="f6_brows"><path d="M-15 -6L-4 -6M3 -9L15 -6" fill="none" stroke-width="1.6"/></g></g>
+
+<g id="f6_mouth" transform="translate(100 49)"><path d="M-4 17L4 17" fill="none" stroke-width="1.8"/></g>
+</g><text x="97.5" y="349" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">thinking</text><rect x="190" y="200" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(267.5 275) scale(1.7) translate(-100 -49)">
+<g id="f7_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f7_head_face" transform="translate(100 49)"><g id="f7_eyes"><path d="M-13 3Q-9 0 -5 3" fill="none" stroke-width="1.7"/><path d="M5 3Q9 0 13 3" fill="none" stroke-width="1.7"/></g><g id="f7_brows"><path d="M-15 -4Q-9 -8 -3 -4M3 -4Q9 -8 15 -4" fill="none" stroke-width="1.6"/></g></g>
+
+<g id="f7_mouth" transform="translate(100 49)"><ellipse cx="0" cy="17" rx="6" ry="5" fill="#302922" stroke-width="1.5"/><path d="M-3 19Q0 16 3 19L2 21L-2 21Z" fill="#BA6545" stroke="none"/></g>
+</g><text x="267.5" y="349" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">laugh</text><rect x="360" y="200" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(437.5 275) scale(1.7) translate(-100 -49)">
+<g id="f8_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f8_head_face" transform="translate(100 49)"><g id="f8_eyes"><circle cx="-9" cy="2" r="2.2" fill="#302922" stroke="none"/><path d="M-8 5Q-2 14 -8 15Q-12 11 -8 5Z" fill="#72AFC1" stroke-width="1"/><circle cx="9" cy="2" r="2.2" fill="#302922" stroke="none"/><path d="M10 5Q16 14 10 15Q6 11 10 5Z" fill="#72AFC1" stroke-width="1"/></g><g id="f8_brows"><path d="M-15 -4L-3 -9M3 -9L15 -4" fill="none" stroke-width="1.6"/></g></g>
+
+<g id="f8_mouth" transform="translate(100 49)"><path d="M-6 19Q0 13 6 19" fill="none" stroke-width="1.8"/></g>
+</g><text x="437.5" y="349" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">cry</text><rect x="530" y="200" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(607.5 275) scale(1.7) translate(-100 -49)">
+<g id="f9_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f9_head_face" transform="translate(100 49)"><g id="f9_eyes"><path d="M-13 3Q-9 5 -5 3" fill="none" stroke-width="1.7"/><path d="M5 3Q9 5 13 3" fill="none" stroke-width="1.7"/></g><g id="f9_brows"></g></g>
+
+<g id="f9_mouth" transform="translate(100 49)"><path d="M-5 16Q0 20 5 16" fill="none" stroke-width="1.8"/></g>
+</g><text x="607.5" y="349" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">blink</text><rect x="700" y="200" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(777.5 275) scale(1.7) translate(-100 -49)">
+<g id="f10_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f10_head_face" transform="translate(100 49)"><g id="f10_eyes"><path d="M-13 3Q-9 5 -5 3" fill="none" stroke-width="1.7"/><path d="M5 3Q9 5 13 3" fill="none" stroke-width="1.7"/></g><g id="f10_brows"></g></g>
+
+<g id="f10_mouth" transform="translate(100 49)"><path d="M-4 17L4 17" fill="none" stroke-width="1.8"/></g>
+</g><text x="777.5" y="349" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">sleep</text><rect x="870" y="200" width="155" height="165" rx="10" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(947.5 275) scale(1.7) translate(-100 -49)">
+<g id="f11_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+
+<g id="f11_head_face" transform="translate(100 49)"><g id="f11_eyes"><circle cx="-7.8" cy="2" r="2.2" fill="#302922" stroke="none"/><circle cx="10.2" cy="2" r="2.2" fill="#302922" stroke="none"/></g><g id="f11_brows"><path d="M-15 -6L-3 -6M3 -10L15 -7" fill="none" stroke-width="1.6"/></g></g>
+
+<g id="f11_mouth" transform="translate(100 49)"><path d="M-4 17L4 17" fill="none" stroke-width="1.8"/></g>
+</g><text x="947.5" y="349" text-anchor="middle" font-family="DejaVu Sans" font-size="14" fill="#302922" stroke="none">confused</text></svg>

@@ -1,0 +1,31 @@
+# VIET 2D — quy chuẩn hình ảnh của kênh (v1.0)
+
+## Mục tiêu
+Sản xuất từng video hoạt hình kiến thức dân gian Việt Nam dài 90–300 giây. Không xây ứng dụng, website, dashboard, editor hay hệ thống SaaS. Bộ asset này là nhận diện gốc của kênh, phải giữ nhất quán giữa các video.
+
+## Hình ảnh cố định
+- Hoạt hình vector 2D phẳng, màu đặc, nét viền nâu đen `#302922`, đầu nét tròn. Không gradient, không texture, không bóng đổ phức tạp, không 3D.
+- Dùng asset SVG có sẵn trong `assets/`. `ASSETS.json` ghi đường dẫn, bảng màu, viewBox, anchor và tên nhóm. Không tự vẽ lại vật thể có sẵn. `PREVIEW.png` chỉ là bản xem nhanh, không đưa cả bảng vào video.
+- Ông và bà là mascot chính. Giữ nguyên mặt, tóc, màu áo, tỷ lệ đầu và thân. Nông dân và trẻ em là vai phụ. Có thể thay tư thế bằng transform nhưng không đổi thiết kế gốc.
+- Khi cần vật thể mới, dùng khối tròn, chữ nhật bo góc và path đơn giản. Tối đa 2–3 sắc độ trên một vật thể, ưu tiên 1 màu tô. Cùng palette và nét viền như tài nguyên cũ. Lưu vào thư mục phù hợp; không thay thế tài nguyên gốc chỉ để phục vụ một cảnh.
+- Mỗi cảnh 3 lớp là đủ: nền, vật thể chính, tiền cảnh/hiệu ứng. Ưu tiên hình ảnh giải thích đúng điều đang nói, không thêm chi tiết trang trí không có tác dụng.
+- Định dạng mặc định: 9:16, 1080 x 1920, 30 fps. Tiêu đề và chữ luôn là lớp riêng. Chừa lề trái/phải >= 72 px; vùng an toàn cho nội dung và phụ đề khoảng y=180–1550, tránh các nút giao diện bên phải và phía dưới của nền tảng.
+- Phụ đề: chữ sans-serif đậm hỗ trợ tiếng Việt, trắng ngà, viền đen vừa đủ, tối đa 2 dòng. Chia theo cụm có nghĩa, không tô màu từng từ liên tục. Nếu dùng font ngoài, kiểm tra giấy phép; không lấy font có bản quyền trái phép.
+
+## Chuyển động
+- Asset nhân vật có `head`, `arm_l`, `arm_r`, `leg_l`, `leg_r`, `eyes`, `mouth`, `torso`. `ASSETS.json` có pivot. Ví dụ: `translate(79 85) rotate(15)`. Giữ translate gốc, thêm rotate sau translate. Có thể dùng local SVG inline hoặc chuyển nhóm thành React component một lần. Không cần vẽ lại từng frame.
+- Tái sử dụng 6 động tác: đứng thở nhẹ, chớp mắt, nói, đi bộ, chỉ tay, gật đầu. Tay/chân xoay nhẹ quanh khớp; không kéo méo đầu và thân. Đổi tư thế có mục đích, không bắt nhân vật lắc liên tục.
+- Tán cau và lá chuối có group riêng để xoay nhẹ. Mây trôi, lá rơi, gió di chuyển theo path, gà/cá lặp nhẹ. Khi diễn giải cơ chế, cho vật thể chuyển động theo lời kể. Không zoom/pan ảnh tĩnh như một slideshow.
+- Dùng giá trị phụ thuộc số frame (interpolate/spring/sin hoặc tương đương). Không dùng CSS animation chạy theo đồng hồ thực; render phải lặp lại được. Nhịp cảnh 5–12 giây, có thể dùng cùng cảnh với các điểm tập trung khác nhau.
+- `examples/*.svg` là cảnh mẫu 9:16 có nhiều lớp nhóm, không phải video hoàn chỉnh. Khi dựng, dùng asset riêng thay cho việc chỉ zoom các ảnh mẫu. Nếu inline nhiều SVG, prefix ID theo instance để tránh trùng ID.
+
+## Nội dung và âm thanh
+- Mỗi video: một câu hỏi lạ nhưng gần gũi, giải thích qua câu chuyện, ví dụ trực quan, kết luận và một câu hỏi gợi tương tác. Không bịa sự kiện, con số, kết quả khoa học, nguồn hay lời dẫn của nhân vật lịch sử.
+- Phân biệt kinh nghiệm được ghi nhận và mô phỏng minh họa. Không biến tri thức địa phương thành quy luật áp dụng mọi nơi.
+- Giọng tiếng Việt tự nhiên, tốc độ vừa, lời nói rõ. Nhạc nền và hiệu ứng có giấy phép phù hợp mục đích thương mại, không lấn lời dẫn. Nếu TTS chưa có, ưu tiên local đã cài hoặc thu âm người dùng; không tự gọi API trả phí. Không nói đã tạo giọng đọc nếu thực tế chưa có audio.
+
+## Tiết kiệm token và chi phí
+- Đọc `AGENTS.md`, prompt nhiệm vụ và storyboard liên quan trước. Chỉ mở manifest/asset cụ thể cần sử dụng, không đọc đệ quy tất cả tài nguyên, không đọc lại toàn bộ project khi tiếp tục. Không phân tích lại video tham khảo sau khi nhận diện đã chốt.
+- Tạo video bằng pipeline render nhỏ nhất phù hợp (Remotion/FFmpeg hoặc công cụ local có sẵn). Chỉ cài dependency cần thiết và hợp lệ. Không tự mua API, không xây framework mới nếu không cần.
+- Render bản nháp 540 x 960 trước, kiểm tra các cảnh mấu chốt; sửa đúng cảnh lỗi rồi render final 1080 x 1920. Cache audio, asset và cảnh không đổi. Không render Full HD nhiều lần vô ích.
+- Lưu `PROGRESS.md` ngắn: các việc xong, việc đang làm, file liên quan, lỗi và lệnh tiếp tục. Khi mở phiên mới chỉ đọc tệp tiến độ và file cần sửa. Hoàn thành từng video trong phạm vi quyền/hạn mức thực tế; nếu gặp chặn quyền hoặc thiếu tài nguyên bắt buộc thì báo đúng blocker, không tuyên bố hoàn thành giả.

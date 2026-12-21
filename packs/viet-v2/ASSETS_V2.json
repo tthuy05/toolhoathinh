@@ -1,0 +1,3794 @@
+{
+  "schema_version": 2,
+  "name": "Viet 2D Asset Library V2",
+  "style": {
+    "palette": {
+      "ink": "#302922",
+      "skin": "#EDC39B",
+      "sky": "#A9D8EC",
+      "cloud": "#F8F4E7",
+      "sun": "#F6D56E",
+      "lightgreen": "#8CB650",
+      "green": "#609449",
+      "darkgreen": "#406C3D",
+      "grass": "#91AF61",
+      "ground": "#C69A61",
+      "soil": "#A97A4C",
+      "cream": "#F0D7AB",
+      "tile": "#BA6545",
+      "wood": "#856048",
+      "brown": "#94684C",
+      "purple": "#886482",
+      "blue": "#527C96",
+      "pants": "#43443E",
+      "wind": "#4D92B3",
+      "cold": "#6587AD",
+      "gray": "#9B9892",
+      "water": "#72AFC1"
+    },
+    "ink": "#302922",
+    "stroke_character_units": 2.5,
+    "character_canvas": [
+      200,
+      200
+    ],
+    "baseline": [
+      100,
+      190
+    ],
+    "style": "flat educational Vietnamese rural cartoon, original legacy character identity preserved",
+    "notes": [
+      "Flat fills, no photorealistic texture.",
+      "Head/hand/foot sizes and outline thickness follow legacy master.",
+      "Do not regenerate a character per shot."
+    ]
+  },
+  "legacy": {
+    "manifest": "ASSETS.json",
+    "files_sha256": {
+      "ASSETS.json": "012c93af74e5d09be0e9df39b0ee19a2681026b10e883eadec0b1b4e2e5d2bdc",
+      "assets/backgrounds/ground_section.svg": "cc500712cdabeea95b9d50218505489853e2b67ee678f4ee7eb3d9c95fe76781",
+      "assets/backgrounds/hills.svg": "6bfa76fd411ec6c56a5b8d2b228831150d3079d44701958c39673c23b2d463fe",
+      "assets/backgrounds/pond.svg": "e04bb4650e99578513201354f5a518494191f099076a6bb14809fefd5bd00816",
+      "assets/buildings/fence.svg": "499527c548d4868e3060d55321f40dcc343531c94bb170a5f480e37a63eba024",
+      "assets/buildings/house_cutaway.svg": "2e48491b0963e17f18acd264af6f10da6b0026ea87fb9631dee56efd11852e63",
+      "assets/buildings/house_front.svg": "6facafc49183e2c10dea47b41372a9dd4a93c9ef10af19b09c65609515272076",
+      "assets/characters/child.svg": "b9364a266216d66335b84796a94790799b8714069a0f3e7c284f3c2b53f66847",
+      "assets/characters/farmer.svg": "a2e24b41763d733b3984e740ec1bd20858c44204d60bd16a855766e0b95a35ac",
+      "assets/characters/grandma.svg": "a1ffd478f4f1b21179cb74c2353eb0a455628fa28426a5ce1a8b14a26af1fec8",
+      "assets/characters/grandpa.svg": "ce842099779751f365855c968ff33a032766cde12544133eaa5d819de38071a7",
+      "assets/effects/cloud.svg": "9b959975092c7f69ee005a8de28ed03e4264131b05e1a2c34a7ccf0b4399a464",
+      "assets/effects/leaf.svg": "12fd23d95058d80a127d517647b09a07b50cd68cf0e876c6b6ff4bb60d34d1ca",
+      "assets/effects/sun.svg": "d34299ab5e4fa157f66bae9ae34d41391f5ce668a4da93eab9eae02944a1392a",
+      "assets/effects/water_ripple.svg": "7c97f02389afaf1f80b8685599c1025be74ac382b764cfb4932e598c1ded202b",
+      "assets/effects/wind.svg": "444e255078efaa0da0d1bd0bf316eaa09be9c0af1ad4a1e36fc8c819386a772f",
+      "assets/plants/areca.svg": "2e07a6cd4b9f2d2b45412c45f0a796cea4912a977701617820b811a61055e347",
+      "assets/plants/bamboo.svg": "8351a9aed09308d2bfaba96d7a88e1f96ebc1b89d95f9beb5751fb66395dd45d",
+      "assets/plants/banana.svg": "2025e6c947a67f07c715132489fb8c8530ff4f80f80d2374e20b35a905b78943",
+      "assets/plants/fruit_tree.svg": "19575f1ec8daeabdd20601e4c97a76966fbf73f7a3e0f9d459281d0d857eb130",
+      "assets/plants/grass.svg": "18f77ef551bb8308158072679b645a8dc9a629bea29407b4b4def803bed0d5f1",
+      "assets/plants/shrub.svg": "977b0aad2752710d0d330a6ace1bfbdce77a067445dde21fa7176f54075411e2",
+      "assets/props/basket.svg": "d348f4bc2f775b14520ab28fabba68ecbc2cb57d1e0f4235a06eafbf8fcc97f2",
+      "assets/props/chicken.svg": "54e9116f851808927215b669814c2183a01750ff2d33f7deb1483da58bfa2d9c",
+      "assets/props/fish.svg": "74aaae20a4b497b35a3a1ae628f7b643317362e7afd9a4d1b6b87b356689f596",
+      "assets/props/jar.svg": "892af749236ae7006b5132bce361f15dc25e98c15a0adf4b3f229c238354746e",
+      "examples/01_village.png": "b9d05071578b1564922eb71ad11cd590591387a3d4d48c2eb46e27df162ce3b1",
+      "examples/01_village.svg": "01229e973f7e0fcb2023247a62119ac2850c5ff87fb442212c37990a20008bd7",
+      "examples/02_summer.png": "93ba51d3119f420a65bfecbc54b3fc14b0c1137aed7acdb6cdf68e1a7413cbf6",
+      "examples/02_summer.svg": "c3e86894f1a146b55a66789f37efdde2a1241ee95f199074b681c4f5d518b5f8",
+      "examples/02_winter.png": "8c6680dbbc2e0ec7468a423d8db78b1b5101f3888fcad24fc86ff861a0874399",
+      "examples/02_winter.svg": "edc8008c0a3613ddff704ea0e02a72140ba732105975517776bdd3a635a5f960"
+    },
+    "id_mapping": {
+      "characters/grandpa": "character/grandpa",
+      "characters/grandma": "character/grandma",
+      "characters/farmer": "character/farmer",
+      "characters/child": "character/child"
+    }
+  },
+  "characters": {
+    "character/grandpa": {
+      "id": "character/grandpa",
+      "label_vi": "Ông lão",
+      "base_style": "grandpa",
+      "shirt": "#94684C",
+      "pants": "#43443E",
+      "age_class": "elder",
+      "role_tags": [
+        "elder",
+        "elder",
+        "grandpa"
+      ],
+      "recommended_scene_scale": 1.0,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/grandpa/front.svg",
+          "rig": "assets_v2/characters/grandpa/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/grandpa/right.svg",
+          "rig": "assets_v2/characters/grandpa/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/grandpa/back.svg",
+          "rig": "assets_v2/characters/grandpa/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": "assets/characters/grandpa.svg",
+      "aliases_vi": [
+        "Ông lão",
+        "grandpa"
+      ]
+    },
+    "character/grandma": {
+      "id": "character/grandma",
+      "label_vi": "Bà cụ",
+      "base_style": "grandma",
+      "shirt": "#886482",
+      "pants": "#43443E",
+      "age_class": "elder",
+      "role_tags": [
+        "elder",
+        "elder",
+        "grandma"
+      ],
+      "recommended_scene_scale": 0.96,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/grandma/front.svg",
+          "rig": "assets_v2/characters/grandma/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/grandma/right.svg",
+          "rig": "assets_v2/characters/grandma/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/grandma/back.svg",
+          "rig": "assets_v2/characters/grandma/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": "assets/characters/grandma.svg",
+      "aliases_vi": [
+        "Bà cụ",
+        "grandma"
+      ]
+    },
+    "character/farmer": {
+      "id": "character/farmer",
+      "label_vi": "Nông dân",
+      "base_style": "farmer",
+      "shirt": "#527C96",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "male",
+        "farmer"
+      ],
+      "recommended_scene_scale": 1.0,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/farmer/front.svg",
+          "rig": "assets_v2/characters/farmer/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/farmer/right.svg",
+          "rig": "assets_v2/characters/farmer/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/farmer/back.svg",
+          "rig": "assets_v2/characters/farmer/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": "assets/characters/farmer.svg",
+      "aliases_vi": [
+        "Nông dân",
+        "farmer"
+      ]
+    },
+    "character/child": {
+      "id": "character/child",
+      "label_vi": "Bé trai",
+      "base_style": "child",
+      "shirt": "#D5A954",
+      "pants": "#43443E",
+      "age_class": "child",
+      "role_tags": [
+        "child",
+        "male",
+        "child"
+      ],
+      "recommended_scene_scale": 0.78,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/child/front.svg",
+          "rig": "assets_v2/characters/child/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/child/right.svg",
+          "rig": "assets_v2/characters/child/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/child/back.svg",
+          "rig": "assets_v2/characters/child/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": "assets/characters/child.svg",
+      "aliases_vi": [
+        "Bé trai",
+        "child"
+      ]
+    },
+    "character/father": {
+      "id": "character/father",
+      "label_vi": "Người bố",
+      "base_style": "short",
+      "shirt": "#94684C",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "male",
+        "father"
+      ],
+      "recommended_scene_scale": 1.0,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/father/front.svg",
+          "rig": "assets_v2/characters/father/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/father/right.svg",
+          "rig": "assets_v2/characters/father/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/father/back.svg",
+          "rig": "assets_v2/characters/father/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Người bố",
+        "father"
+      ]
+    },
+    "character/mother": {
+      "id": "character/mother",
+      "label_vi": "Người mẹ",
+      "base_style": "bun",
+      "shirt": "#BA6545",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "female",
+        "mother"
+      ],
+      "recommended_scene_scale": 0.96,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/mother/front.svg",
+          "rig": "assets_v2/characters/mother/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/mother/right.svg",
+          "rig": "assets_v2/characters/mother/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/mother/back.svg",
+          "rig": "assets_v2/characters/mother/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Người mẹ",
+        "mother"
+      ]
+    },
+    "character/young_man": {
+      "id": "character/young_man",
+      "label_vi": "Thanh niên",
+      "base_style": "quiff",
+      "shirt": "#609449",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "male",
+        "young_man"
+      ],
+      "recommended_scene_scale": 1.02,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/young_man/front.svg",
+          "rig": "assets_v2/characters/young_man/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/young_man/right.svg",
+          "rig": "assets_v2/characters/young_man/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/young_man/back.svg",
+          "rig": "assets_v2/characters/young_man/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Thanh niên",
+        "young_man"
+      ]
+    },
+    "character/young_woman": {
+      "id": "character/young_woman",
+      "label_vi": "Cô gái",
+      "base_style": "long",
+      "shirt": "#527C96",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "female",
+        "young_woman"
+      ],
+      "recommended_scene_scale": 0.97,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/young_woman/front.svg",
+          "rig": "assets_v2/characters/young_woman/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/young_woman/right.svg",
+          "rig": "assets_v2/characters/young_woman/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/young_woman/back.svg",
+          "rig": "assets_v2/characters/young_woman/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Cô gái",
+        "young_woman"
+      ]
+    },
+    "character/schoolboy": {
+      "id": "character/schoolboy",
+      "label_vi": "Nam sinh",
+      "base_style": "child",
+      "shirt": "#F8F4E7",
+      "pants": "#527C96",
+      "age_class": "child",
+      "role_tags": [
+        "child",
+        "male",
+        "schoolboy"
+      ],
+      "recommended_scene_scale": 0.8,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/schoolboy/front.svg",
+          "rig": "assets_v2/characters/schoolboy/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/schoolboy/right.svg",
+          "rig": "assets_v2/characters/schoolboy/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/schoolboy/back.svg",
+          "rig": "assets_v2/characters/schoolboy/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Nam sinh",
+        "schoolboy"
+      ]
+    },
+    "character/schoolgirl": {
+      "id": "character/schoolgirl",
+      "label_vi": "Nữ sinh",
+      "base_style": "pigtails",
+      "shirt": "#F8F4E7",
+      "pants": "#527C96",
+      "age_class": "child",
+      "role_tags": [
+        "child",
+        "female",
+        "schoolgirl"
+      ],
+      "recommended_scene_scale": 0.79,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/schoolgirl/front.svg",
+          "rig": "assets_v2/characters/schoolgirl/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/schoolgirl/right.svg",
+          "rig": "assets_v2/characters/schoolgirl/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/schoolgirl/back.svg",
+          "rig": "assets_v2/characters/schoolgirl/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Nữ sinh",
+        "schoolgirl"
+      ]
+    },
+    "character/teacher": {
+      "id": "character/teacher",
+      "label_vi": "Cô giáo",
+      "base_style": "bob",
+      "shirt": "#886482",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "female",
+        "teacher"
+      ],
+      "recommended_scene_scale": 0.98,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/teacher/front.svg",
+          "rig": "assets_v2/characters/teacher/rig_front.json",
+          "parts": 17,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/teacher/right.svg",
+          "rig": "assets_v2/characters/teacher/rig_right.json",
+          "parts": 17,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/teacher/back.svg",
+          "rig": "assets_v2/characters/teacher/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Cô giáo",
+        "teacher"
+      ]
+    },
+    "character/vendor": {
+      "id": "character/vendor",
+      "label_vi": "Người bán hàng",
+      "base_style": "bun",
+      "shirt": "#D5A954",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "female",
+        "vendor"
+      ],
+      "recommended_scene_scale": 0.96,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/vendor/front.svg",
+          "rig": "assets_v2/characters/vendor/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/vendor/right.svg",
+          "rig": "assets_v2/characters/vendor/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/vendor/back.svg",
+          "rig": "assets_v2/characters/vendor/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Người bán hàng",
+        "vendor"
+      ]
+    },
+    "character/fisherman": {
+      "id": "character/fisherman",
+      "label_vi": "Người đánh cá",
+      "base_style": "farmer",
+      "shirt": "#609449",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "male",
+        "fisherman"
+      ],
+      "recommended_scene_scale": 1.0,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/fisherman/front.svg",
+          "rig": "assets_v2/characters/fisherman/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/fisherman/right.svg",
+          "rig": "assets_v2/characters/fisherman/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/fisherman/back.svg",
+          "rig": "assets_v2/characters/fisherman/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Người đánh cá",
+        "fisherman"
+      ]
+    },
+    "character/cook": {
+      "id": "character/cook",
+      "label_vi": "Đầu bếp",
+      "base_style": "short",
+      "shirt": "#F8F4E7",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "male",
+        "cook"
+      ],
+      "recommended_scene_scale": 1.0,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/cook/front.svg",
+          "rig": "assets_v2/characters/cook/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/cook/right.svg",
+          "rig": "assets_v2/characters/cook/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/cook/back.svg",
+          "rig": "assets_v2/characters/cook/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Đầu bếp",
+        "cook"
+      ]
+    },
+    "character/gardener": {
+      "id": "character/gardener",
+      "label_vi": "Người làm vườn",
+      "base_style": "farmer",
+      "shirt": "#BA6545",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "female",
+        "gardener"
+      ],
+      "recommended_scene_scale": 0.97,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/gardener/front.svg",
+          "rig": "assets_v2/characters/gardener/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/gardener/right.svg",
+          "rig": "assets_v2/characters/gardener/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/gardener/back.svg",
+          "rig": "assets_v2/characters/gardener/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Người làm vườn",
+        "gardener"
+      ]
+    },
+    "character/builder": {
+      "id": "character/builder",
+      "label_vi": "Thợ xây",
+      "base_style": "short",
+      "shirt": "#D5A954",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "male",
+        "builder"
+      ],
+      "recommended_scene_scale": 1.0,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/builder/front.svg",
+          "rig": "assets_v2/characters/builder/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/builder/right.svg",
+          "rig": "assets_v2/characters/builder/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/builder/back.svg",
+          "rig": "assets_v2/characters/builder/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Thợ xây",
+        "builder"
+      ]
+    },
+    "character/aunt": {
+      "id": "character/aunt",
+      "label_vi": "Người cô",
+      "base_style": "bob",
+      "shirt": "#91AF61",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "female",
+        "aunt"
+      ],
+      "recommended_scene_scale": 0.96,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/aunt/front.svg",
+          "rig": "assets_v2/characters/aunt/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/aunt/right.svg",
+          "rig": "assets_v2/characters/aunt/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/aunt/back.svg",
+          "rig": "assets_v2/characters/aunt/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Người cô",
+        "aunt"
+      ]
+    },
+    "character/uncle": {
+      "id": "character/uncle",
+      "label_vi": "Người chú",
+      "base_style": "quiff",
+      "shirt": "#886482",
+      "pants": "#43443E",
+      "age_class": "adult",
+      "role_tags": [
+        "adult",
+        "male",
+        "uncle"
+      ],
+      "recommended_scene_scale": 1.01,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/uncle/front.svg",
+          "rig": "assets_v2/characters/uncle/rig_front.json",
+          "parts": 16,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/uncle/right.svg",
+          "rig": "assets_v2/characters/uncle/rig_right.json",
+          "parts": 16,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/uncle/back.svg",
+          "rig": "assets_v2/characters/uncle/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Người chú",
+        "uncle"
+      ]
+    },
+    "character/elder_man": {
+      "id": "character/elder_man",
+      "label_vi": "Cụ ông",
+      "base_style": "bald",
+      "shirt": "#527C96",
+      "pants": "#43443E",
+      "age_class": "elder",
+      "role_tags": [
+        "elder",
+        "male",
+        "elder_man"
+      ],
+      "recommended_scene_scale": 0.96,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/elder_man/front.svg",
+          "rig": "assets_v2/characters/elder_man/rig_front.json",
+          "parts": 17,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/elder_man/right.svg",
+          "rig": "assets_v2/characters/elder_man/rig_right.json",
+          "parts": 17,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/elder_man/back.svg",
+          "rig": "assets_v2/characters/elder_man/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Cụ ông",
+        "elder_man"
+      ]
+    },
+    "character/elder_woman": {
+      "id": "character/elder_woman",
+      "label_vi": "Cụ bà",
+      "base_style": "bun_gray",
+      "shirt": "#94684C",
+      "pants": "#43443E",
+      "age_class": "elder",
+      "role_tags": [
+        "elder",
+        "female",
+        "elder_woman"
+      ],
+      "recommended_scene_scale": 0.94,
+      "canvas": [
+        200,
+        200
+      ],
+      "baseline": [
+        100,
+        190
+      ],
+      "identity_locked": true,
+      "views": {
+        "front": {
+          "preview": "assets_v2/characters/elder_woman/front.svg",
+          "rig": "assets_v2/characters/elder_woman/rig_front.json",
+          "parts": 17,
+          "facial_overlay": "front"
+        },
+        "right": {
+          "preview": "assets_v2/characters/elder_woman/right.svg",
+          "rig": "assets_v2/characters/elder_woman/rig_right.json",
+          "parts": 17,
+          "facial_overlay": "right"
+        },
+        "back": {
+          "preview": "assets_v2/characters/elder_woman/back.svg",
+          "rig": "assets_v2/characters/elder_woman/rig_back.json",
+          "parts": 14,
+          "facial_overlay": null
+        }
+      },
+      "legacy_source": null,
+      "aliases_vi": [
+        "Cụ bà",
+        "elder_woman"
+      ]
+    }
+  },
+  "faces": {
+    "front": {
+      "expressions": {
+        "neutral": {
+          "file": "assets_v2/faces/front/expression_neutral.svg",
+          "suggested_mouth": "rest"
+        },
+        "happy": {
+          "file": "assets_v2/faces/front/expression_happy.svg",
+          "suggested_mouth": "smile"
+        },
+        "sad": {
+          "file": "assets_v2/faces/front/expression_sad.svg",
+          "suggested_mouth": "frown"
+        },
+        "angry": {
+          "file": "assets_v2/faces/front/expression_angry.svg",
+          "suggested_mouth": "frown"
+        },
+        "surprised": {
+          "file": "assets_v2/faces/front/expression_surprised.svg",
+          "suggested_mouth": "O"
+        },
+        "worried": {
+          "file": "assets_v2/faces/front/expression_worried.svg",
+          "suggested_mouth": "small"
+        },
+        "thinking": {
+          "file": "assets_v2/faces/front/expression_thinking.svg",
+          "suggested_mouth": "small"
+        },
+        "laugh": {
+          "file": "assets_v2/faces/front/expression_laugh.svg",
+          "suggested_mouth": "A"
+        },
+        "cry": {
+          "file": "assets_v2/faces/front/expression_cry.svg",
+          "suggested_mouth": "frown"
+        },
+        "blink": {
+          "file": "assets_v2/faces/front/expression_blink.svg",
+          "suggested_mouth": "rest"
+        },
+        "sleep": {
+          "file": "assets_v2/faces/front/expression_sleep.svg",
+          "suggested_mouth": "small"
+        },
+        "confused": {
+          "file": "assets_v2/faces/front/expression_confused.svg",
+          "suggested_mouth": "small"
+        }
+      },
+      "mouths": {
+        "rest": "assets_v2/faces/front/mouth_rest.svg",
+        "smile": "assets_v2/faces/front/mouth_smile.svg",
+        "A": "assets_v2/faces/front/mouth_A.svg",
+        "E": "assets_v2/faces/front/mouth_E.svg",
+        "I": "assets_v2/faces/front/mouth_I.svg",
+        "O": "assets_v2/faces/front/mouth_O.svg",
+        "U": "assets_v2/faces/front/mouth_U.svg",
+        "MBP": "assets_v2/faces/front/mouth_MBP.svg",
+        "FV": "assets_v2/faces/front/mouth_FV.svg",
+        "small": "assets_v2/faces/front/mouth_small.svg",
+        "frown": "assets_v2/faces/front/mouth_frown.svg"
+      },
+      "head_pivot": [
+        100,
+        49
+      ],
+      "usage": "Replace eyes_brows and mouth layers; parent to head pivot. Rear view has no face overlay."
+    },
+    "right": {
+      "expressions": {
+        "neutral": {
+          "file": "assets_v2/faces/right/expression_neutral.svg",
+          "suggested_mouth": "rest"
+        },
+        "happy": {
+          "file": "assets_v2/faces/right/expression_happy.svg",
+          "suggested_mouth": "smile"
+        },
+        "sad": {
+          "file": "assets_v2/faces/right/expression_sad.svg",
+          "suggested_mouth": "frown"
+        },
+        "angry": {
+          "file": "assets_v2/faces/right/expression_angry.svg",
+          "suggested_mouth": "frown"
+        },
+        "surprised": {
+          "file": "assets_v2/faces/right/expression_surprised.svg",
+          "suggested_mouth": "O"
+        },
+        "worried": {
+          "file": "assets_v2/faces/right/expression_worried.svg",
+          "suggested_mouth": "small"
+        },
+        "thinking": {
+          "file": "assets_v2/faces/right/expression_thinking.svg",
+          "suggested_mouth": "small"
+        },
+        "laugh": {
+          "file": "assets_v2/faces/right/expression_laugh.svg",
+          "suggested_mouth": "A"
+        },
+        "cry": {
+          "file": "assets_v2/faces/right/expression_cry.svg",
+          "suggested_mouth": "frown"
+        },
+        "blink": {
+          "file": "assets_v2/faces/right/expression_blink.svg",
+          "suggested_mouth": "rest"
+        },
+        "sleep": {
+          "file": "assets_v2/faces/right/expression_sleep.svg",
+          "suggested_mouth": "small"
+        },
+        "confused": {
+          "file": "assets_v2/faces/right/expression_confused.svg",
+          "suggested_mouth": "small"
+        }
+      },
+      "mouths": {
+        "rest": "assets_v2/faces/right/mouth_rest.svg",
+        "smile": "assets_v2/faces/right/mouth_smile.svg",
+        "A": "assets_v2/faces/right/mouth_A.svg",
+        "E": "assets_v2/faces/right/mouth_E.svg",
+        "I": "assets_v2/faces/right/mouth_I.svg",
+        "O": "assets_v2/faces/right/mouth_O.svg",
+        "U": "assets_v2/faces/right/mouth_U.svg",
+        "MBP": "assets_v2/faces/right/mouth_MBP.svg",
+        "FV": "assets_v2/faces/right/mouth_FV.svg",
+        "small": "assets_v2/faces/right/mouth_small.svg",
+        "frown": "assets_v2/faces/right/mouth_frown.svg"
+      },
+      "head_pivot": [
+        100,
+        49
+      ],
+      "usage": "Replace eyes_brows and mouth layers; parent to head pivot. Rear view has no face overlay."
+    }
+  },
+  "assets": {
+    "hand/relaxed": {
+      "type": "hand_pose",
+      "file": "assets_v2/hands/relaxed.svg",
+      "anchor": [
+        20,
+        20
+      ],
+      "viewBox": [
+        -20,
+        -20,
+        40,
+        40
+      ],
+      "tags": [
+        "rig",
+        "hand"
+      ],
+      "groups": [
+        "hand_pose"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "hand/fist": {
+      "type": "hand_pose",
+      "file": "assets_v2/hands/fist.svg",
+      "anchor": [
+        20,
+        20
+      ],
+      "viewBox": [
+        -20,
+        -20,
+        40,
+        40
+      ],
+      "tags": [
+        "rig",
+        "hand"
+      ],
+      "groups": [
+        "hand_pose"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "hand/point": {
+      "type": "hand_pose",
+      "file": "assets_v2/hands/point.svg",
+      "anchor": [
+        20,
+        20
+      ],
+      "viewBox": [
+        -20,
+        -20,
+        40,
+        40
+      ],
+      "tags": [
+        "rig",
+        "hand"
+      ],
+      "groups": [
+        "hand_pose"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "hand/open": {
+      "type": "hand_pose",
+      "file": "assets_v2/hands/open.svg",
+      "anchor": [
+        20,
+        20
+      ],
+      "viewBox": [
+        -20,
+        -20,
+        40,
+        40
+      ],
+      "tags": [
+        "rig",
+        "hand"
+      ],
+      "groups": [
+        "hand_pose"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "hand/grip": {
+      "type": "hand_pose",
+      "file": "assets_v2/hands/grip.svg",
+      "anchor": [
+        20,
+        20
+      ],
+      "viewBox": [
+        -20,
+        -20,
+        40,
+        40
+      ],
+      "tags": [
+        "rig",
+        "hand"
+      ],
+      "groups": [
+        "hand_pose"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/pig": {
+      "type": "animal",
+      "file": "assets_v2/animals/pig.svg",
+      "label_vi": "Lợn",
+      "viewBox": [
+        0,
+        0,
+        190,
+        145
+      ],
+      "anchor": [
+        94,
+        132
+      ],
+      "tags": [
+        "farm",
+        "livestock"
+      ],
+      "groups": [
+        "legs",
+        "tail",
+        "body",
+        "head"
+      ],
+      "suggested_animation_pivots_xy": {
+        "tail": [
+          38,
+          72
+        ],
+        "head": [
+          129,
+          78
+        ],
+        "legs": [
+          94,
+          103
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/duck": {
+      "type": "animal",
+      "file": "assets_v2/animals/duck.svg",
+      "label_vi": "Vịt",
+      "viewBox": [
+        0,
+        0,
+        190,
+        140
+      ],
+      "anchor": [
+        95,
+        134
+      ],
+      "tags": [
+        "farm",
+        "water"
+      ],
+      "groups": [
+        "legs",
+        "body",
+        "wing",
+        "head"
+      ],
+      "suggested_animation_pivots_xy": {
+        "wing": [
+          83,
+          86
+        ],
+        "head": [
+          121,
+          84
+        ],
+        "legs": [
+          95,
+          105
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/duckling": {
+      "type": "animal",
+      "file": "assets_v2/animals/duckling.svg",
+      "label_vi": "Vịt con",
+      "viewBox": [
+        0,
+        0,
+        125,
+        95
+      ],
+      "anchor": [
+        62,
+        84
+      ],
+      "tags": [
+        "farm",
+        "young",
+        "water"
+      ],
+      "groups": [
+        "legs",
+        "body",
+        "wing",
+        "head"
+      ],
+      "suggested_animation_pivots_xy": {
+        "wing": [
+          52,
+          57
+        ],
+        "head": [
+          78,
+          46
+        ],
+        "legs": [
+          61,
+          68
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/chick": {
+      "type": "animal",
+      "file": "assets_v2/animals/chick.svg",
+      "label_vi": "Gà con",
+      "viewBox": [
+        0,
+        0,
+        110,
+        90
+      ],
+      "anchor": [
+        55,
+        83
+      ],
+      "tags": [
+        "farm",
+        "young"
+      ],
+      "groups": [
+        "legs",
+        "body",
+        "wing",
+        "head"
+      ],
+      "suggested_animation_pivots_xy": {
+        "wing": [
+          47,
+          58
+        ],
+        "head": [
+          74,
+          47
+        ],
+        "legs": [
+          57,
+          67
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/chicken_hen": {
+      "type": "animal",
+      "file": "assets_v2/animals/chicken_hen.svg",
+      "label_vi": "Gà mái",
+      "viewBox": [
+        0,
+        0,
+        163,
+        145
+      ],
+      "anchor": [
+        81,
+        134
+      ],
+      "tags": [
+        "farm"
+      ],
+      "groups": [
+        "legs",
+        "tail",
+        "body",
+        "wing",
+        "head"
+      ],
+      "suggested_animation_pivots_xy": {
+        "tail": [
+          45,
+          75
+        ],
+        "wing": [
+          81,
+          81
+        ],
+        "head": [
+          112,
+          65
+        ],
+        "legs": [
+          72,
+          103
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/fish_carp": {
+      "type": "animal",
+      "file": "assets_v2/animals/fish_carp.svg",
+      "label_vi": "Cá chép",
+      "viewBox": [
+        0,
+        0,
+        152,
+        100
+      ],
+      "anchor": [
+        76,
+        55
+      ],
+      "tags": [
+        "pond",
+        "water"
+      ],
+      "groups": [
+        "tail",
+        "body"
+      ],
+      "suggested_animation_pivots_xy": {
+        "tail": [
+          33,
+          57
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/fish_silver": {
+      "type": "animal",
+      "file": "assets_v2/animals/fish_silver.svg",
+      "label_vi": "Cá bạc",
+      "viewBox": [
+        0,
+        0,
+        152,
+        94
+      ],
+      "anchor": [
+        76,
+        52
+      ],
+      "tags": [
+        "pond",
+        "water"
+      ],
+      "groups": [
+        "tail",
+        "body"
+      ],
+      "suggested_animation_pivots_xy": {
+        "tail": [
+          33,
+          55
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/cow": {
+      "type": "animal",
+      "file": "assets_v2/animals/cow.svg",
+      "label_vi": "Bò",
+      "viewBox": [
+        0,
+        0,
+        240,
+        150
+      ],
+      "anchor": [
+        120,
+        139
+      ],
+      "tags": [
+        "farm",
+        "livestock"
+      ],
+      "groups": [
+        "legs",
+        "tail",
+        "body",
+        "head"
+      ],
+      "suggested_animation_pivots_xy": {
+        "head": [
+          164,
+          59
+        ],
+        "tail": [
+          41,
+          74
+        ],
+        "legs": [
+          110,
+          104
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/buffalo": {
+      "type": "animal",
+      "file": "assets_v2/animals/buffalo.svg",
+      "label_vi": "Trâu",
+      "viewBox": [
+        0,
+        0,
+        240,
+        150
+      ],
+      "anchor": [
+        120,
+        139
+      ],
+      "tags": [
+        "farm",
+        "livestock"
+      ],
+      "groups": [
+        "legs",
+        "tail",
+        "body",
+        "head"
+      ],
+      "suggested_animation_pivots_xy": {
+        "head": [
+          164,
+          59
+        ],
+        "tail": [
+          41,
+          74
+        ],
+        "legs": [
+          110,
+          104
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/dog": {
+      "type": "animal",
+      "file": "assets_v2/animals/dog.svg",
+      "label_vi": "Chó",
+      "viewBox": [
+        0,
+        0,
+        177,
+        135
+      ],
+      "anchor": [
+        88,
+        125
+      ],
+      "tags": [
+        "village"
+      ],
+      "groups": [
+        "legs",
+        "tail",
+        "body",
+        "head"
+      ],
+      "suggested_animation_pivots_xy": {
+        "head": [
+          110,
+          84
+        ],
+        "tail": [
+          44,
+          79
+        ],
+        "legs": [
+          83,
+          91
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "animals/cat": {
+      "type": "animal",
+      "file": "assets_v2/animals/cat.svg",
+      "label_vi": "Mèo",
+      "viewBox": [
+        0,
+        0,
+        160,
+        135
+      ],
+      "anchor": [
+        80,
+        124
+      ],
+      "tags": [
+        "village"
+      ],
+      "groups": [
+        "tail",
+        "legs",
+        "body",
+        "head"
+      ],
+      "suggested_animation_pivots_xy": {
+        "head": [
+          101,
+          75
+        ],
+        "tail": [
+          40,
+          91
+        ],
+        "legs": [
+          78,
+          99
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/book": {
+      "type": "prop",
+      "file": "assets_v2/props/book.svg",
+      "label_vi": "Quyển sách",
+      "viewBox": [
+        0,
+        0,
+        140,
+        115
+      ],
+      "anchor": [
+        70.0,
+        115
+      ],
+      "tags": [
+        "education"
+      ],
+      "groups": [
+        "cover",
+        "pages"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/closed_book": {
+      "type": "prop",
+      "file": "assets_v2/props/closed_book.svg",
+      "label_vi": "Sách đóng",
+      "viewBox": [
+        0,
+        0,
+        140,
+        120
+      ],
+      "anchor": [
+        70.0,
+        120
+      ],
+      "tags": [
+        "education"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/chair": {
+      "type": "prop",
+      "file": "assets_v2/props/chair.svg",
+      "label_vi": "Ghế gỗ",
+      "viewBox": [
+        0,
+        0,
+        140,
+        140
+      ],
+      "anchor": [
+        70.0,
+        140
+      ],
+      "tags": [
+        "furniture"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/bench": {
+      "type": "prop",
+      "file": "assets_v2/props/bench.svg",
+      "label_vi": "Ghế dài",
+      "viewBox": [
+        0,
+        0,
+        220,
+        140
+      ],
+      "anchor": [
+        110.0,
+        140
+      ],
+      "tags": [
+        "furniture"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/table": {
+      "type": "prop",
+      "file": "assets_v2/props/table.svg",
+      "label_vi": "Bàn gỗ",
+      "viewBox": [
+        0,
+        0,
+        200,
+        140
+      ],
+      "anchor": [
+        100.0,
+        140
+      ],
+      "tags": [
+        "furniture"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/blackboard": {
+      "type": "prop",
+      "file": "assets_v2/props/blackboard.svg",
+      "label_vi": "Bảng học",
+      "viewBox": [
+        0,
+        0,
+        260,
+        160
+      ],
+      "anchor": [
+        130.0,
+        160
+      ],
+      "tags": [
+        "education"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/cup": {
+      "type": "prop",
+      "file": "assets_v2/props/cup.svg",
+      "label_vi": "Cốc nước",
+      "viewBox": [
+        0,
+        0,
+        140,
+        128
+      ],
+      "anchor": [
+        70.0,
+        128
+      ],
+      "tags": [
+        "kitchen"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/bowl": {
+      "type": "prop",
+      "file": "assets_v2/props/bowl.svg",
+      "label_vi": "Bát",
+      "viewBox": [
+        0,
+        0,
+        140,
+        120
+      ],
+      "anchor": [
+        70.0,
+        120
+      ],
+      "tags": [
+        "kitchen"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/pot": {
+      "type": "prop",
+      "file": "assets_v2/props/pot.svg",
+      "label_vi": "Nồi",
+      "viewBox": [
+        0,
+        0,
+        140,
+        128
+      ],
+      "anchor": [
+        70.0,
+        128
+      ],
+      "tags": [
+        "kitchen"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/watering_can": {
+      "type": "prop",
+      "file": "assets_v2/props/watering_can.svg",
+      "label_vi": "Bình tưới",
+      "viewBox": [
+        0,
+        0,
+        150,
+        130
+      ],
+      "anchor": [
+        75.0,
+        130
+      ],
+      "tags": [
+        "garden"
+      ],
+      "groups": [
+        "body",
+        "spout"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/hoe": {
+      "type": "prop",
+      "file": "assets_v2/props/hoe.svg",
+      "label_vi": "Cuốc",
+      "viewBox": [
+        0,
+        0,
+        145,
+        140
+      ],
+      "anchor": [
+        72.5,
+        140
+      ],
+      "tags": [
+        "farm"
+      ],
+      "groups": [
+        "handle",
+        "blade"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/shovel": {
+      "type": "prop",
+      "file": "assets_v2/props/shovel.svg",
+      "label_vi": "Xẻng",
+      "viewBox": [
+        0,
+        0,
+        140,
+        140
+      ],
+      "anchor": [
+        70.0,
+        140
+      ],
+      "tags": [
+        "farm"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/bucket": {
+      "type": "prop",
+      "file": "assets_v2/props/bucket.svg",
+      "label_vi": "Xô",
+      "viewBox": [
+        0,
+        0,
+        140,
+        130
+      ],
+      "anchor": [
+        70.0,
+        130
+      ],
+      "tags": [
+        "farm"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/sack": {
+      "type": "prop",
+      "file": "assets_v2/props/sack.svg",
+      "label_vi": "Bao thóc",
+      "viewBox": [
+        0,
+        0,
+        140,
+        135
+      ],
+      "anchor": [
+        70.0,
+        135
+      ],
+      "tags": [
+        "farm"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/fish_net": {
+      "type": "prop",
+      "file": "assets_v2/props/fish_net.svg",
+      "label_vi": "Lưới cá",
+      "viewBox": [
+        0,
+        0,
+        150,
+        140
+      ],
+      "anchor": [
+        75.0,
+        140
+      ],
+      "tags": [
+        "fish"
+      ],
+      "groups": [
+        "handle",
+        "net"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/trough": {
+      "type": "prop",
+      "file": "assets_v2/props/trough.svg",
+      "label_vi": "Máng ăn",
+      "viewBox": [
+        0,
+        0,
+        200,
+        78
+      ],
+      "anchor": [
+        100.0,
+        78
+      ],
+      "tags": [
+        "farm",
+        "livestock"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/hay_bale": {
+      "type": "prop",
+      "file": "assets_v2/props/hay_bale.svg",
+      "label_vi": "Bó rơm",
+      "viewBox": [
+        0,
+        0,
+        180,
+        125
+      ],
+      "anchor": [
+        90.0,
+        125
+      ],
+      "tags": [
+        "farm"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/rice_bundle": {
+      "type": "prop",
+      "file": "assets_v2/props/rice_bundle.svg",
+      "label_vi": "Bó lúa",
+      "viewBox": [
+        0,
+        0,
+        140,
+        140
+      ],
+      "anchor": [
+        70.0,
+        140
+      ],
+      "tags": [
+        "farm"
+      ],
+      "groups": [
+        "stems",
+        "heads"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/vegetable_basket": {
+      "type": "prop",
+      "file": "assets_v2/props/vegetable_basket.svg",
+      "label_vi": "Rổ rau",
+      "viewBox": [
+        0,
+        0,
+        160,
+        130
+      ],
+      "anchor": [
+        80.0,
+        130
+      ],
+      "tags": [
+        "market",
+        "garden"
+      ],
+      "groups": [
+        "greens"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/fruit_crate": {
+      "type": "prop",
+      "file": "assets_v2/props/fruit_crate.svg",
+      "label_vi": "Thùng trái cây",
+      "viewBox": [
+        0,
+        0,
+        180,
+        125
+      ],
+      "anchor": [
+        90.0,
+        125
+      ],
+      "tags": [
+        "market"
+      ],
+      "groups": [
+        "fruit"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/door": {
+      "type": "prop",
+      "file": "assets_v2/props/door.svg",
+      "label_vi": "Cửa gỗ",
+      "viewBox": [
+        0,
+        0,
+        140,
+        166
+      ],
+      "anchor": [
+        70.0,
+        166
+      ],
+      "tags": [
+        "house"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/window": {
+      "type": "prop",
+      "file": "assets_v2/props/window.svg",
+      "label_vi": "Cửa sổ",
+      "viewBox": [
+        0,
+        0,
+        140,
+        124
+      ],
+      "anchor": [
+        70.0,
+        124
+      ],
+      "tags": [
+        "house"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/schoolbag": {
+      "type": "prop",
+      "file": "assets_v2/props/schoolbag.svg",
+      "label_vi": "Cặp sách",
+      "viewBox": [
+        0,
+        0,
+        140,
+        135
+      ],
+      "anchor": [
+        70.0,
+        135
+      ],
+      "tags": [
+        "education"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/phone": {
+      "type": "prop",
+      "file": "assets_v2/props/phone.svg",
+      "label_vi": "Điện thoại",
+      "viewBox": [
+        0,
+        0,
+        140,
+        134
+      ],
+      "anchor": [
+        70.0,
+        134
+      ],
+      "tags": [
+        "modern"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/bicycle": {
+      "type": "prop",
+      "file": "assets_v2/props/bicycle.svg",
+      "label_vi": "Xe đạp",
+      "viewBox": [
+        0,
+        0,
+        225,
+        150
+      ],
+      "anchor": [
+        112.5,
+        150
+      ],
+      "tags": [
+        "transport"
+      ],
+      "groups": [
+        "wheel_l",
+        "wheel_r",
+        "frame"
+      ],
+      "suggested_animation_pivots_xy": {
+        "wheel_l": [
+          49,
+          104
+        ],
+        "wheel_r": [
+          171,
+          104
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/lantern": {
+      "type": "prop",
+      "file": "assets_v2/props/lantern.svg",
+      "label_vi": "Đèn lồng",
+      "viewBox": [
+        0,
+        0,
+        140,
+        140
+      ],
+      "anchor": [
+        70.0,
+        140
+      ],
+      "tags": [
+        "house"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/wooden_crate": {
+      "type": "prop",
+      "file": "assets_v2/props/wooden_crate.svg",
+      "label_vi": "Hòm gỗ",
+      "viewBox": [
+        0,
+        0,
+        180,
+        130
+      ],
+      "anchor": [
+        90.0,
+        130
+      ],
+      "tags": [
+        "market"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/water_pump": {
+      "type": "prop",
+      "file": "assets_v2/props/water_pump.svg",
+      "label_vi": "Máy bơm nước",
+      "viewBox": [
+        0,
+        0,
+        150,
+        140
+      ],
+      "anchor": [
+        75.0,
+        140
+      ],
+      "tags": [
+        "water",
+        "farm"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/well": {
+      "type": "prop",
+      "file": "assets_v2/props/well.svg",
+      "label_vi": "Giếng nước",
+      "viewBox": [
+        0,
+        0,
+        180,
+        140
+      ],
+      "anchor": [
+        90.0,
+        140
+      ],
+      "tags": [
+        "water",
+        "village"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "props/soil_layer": {
+      "type": "prop",
+      "file": "assets_v2/props/soil_layer.svg",
+      "label_vi": "Mẫu đất",
+      "viewBox": [
+        0,
+        0,
+        180,
+        130
+      ],
+      "anchor": [
+        90.0,
+        130
+      ],
+      "tags": [
+        "diagram",
+        "soil"
+      ],
+      "groups": [],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "buildings/house_detailed": {
+      "type": "building",
+      "file": "assets_v2/buildings/house_detailed.svg",
+      "label_vi": "Nhà mái ngói",
+      "viewBox": [
+        0,
+        0,
+        420,
+        275
+      ],
+      "anchor": [
+        210,
+        266
+      ],
+      "tags": [
+        "rural",
+        "house"
+      ],
+      "groups": [
+        "walls",
+        "roof",
+        "door",
+        "windows",
+        "threshold"
+      ],
+      "suggested_animation_pivots_xy": {
+        "door": [
+          168,
+          140
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "buildings/pig_pen": {
+      "type": "building",
+      "file": "assets_v2/buildings/pig_pen.svg",
+      "label_vi": "Chuồng lợn",
+      "viewBox": [
+        0,
+        0,
+        332,
+        220
+      ],
+      "anchor": [
+        166,
+        210
+      ],
+      "tags": [
+        "farm",
+        "livestock"
+      ],
+      "groups": [
+        "posts",
+        "wall",
+        "roof",
+        "front_rail"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "buildings/chicken_coop": {
+      "type": "building",
+      "file": "assets_v2/buildings/chicken_coop.svg",
+      "label_vi": "Chuồng gà",
+      "viewBox": [
+        0,
+        0,
+        225,
+        200
+      ],
+      "anchor": [
+        112,
+        187
+      ],
+      "tags": [
+        "farm",
+        "livestock"
+      ],
+      "groups": [
+        "posts",
+        "walls",
+        "roof"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "buildings/market_stall": {
+      "type": "building",
+      "file": "assets_v2/buildings/market_stall.svg",
+      "label_vi": "Sạp chợ",
+      "viewBox": [
+        0,
+        0,
+        245,
+        205
+      ],
+      "anchor": [
+        122,
+        195
+      ],
+      "tags": [
+        "market"
+      ],
+      "groups": [
+        "posts",
+        "awning",
+        "counter"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "buildings/house_cutaway_detailed": {
+      "type": "building",
+      "file": "assets_v2/buildings/house_cutaway_detailed.svg",
+      "label_vi": "Nhà cắt lớp",
+      "viewBox": [
+        0,
+        0,
+        420,
+        280
+      ],
+      "anchor": [
+        210,
+        272
+      ],
+      "tags": [
+        "diagram",
+        "house"
+      ],
+      "groups": [
+        "shell",
+        "interior"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "plants/rice_clump": {
+      "type": "plant",
+      "file": "assets_v2/plants/rice_clump.svg",
+      "label_vi": "Khóm lúa",
+      "viewBox": [
+        0,
+        0,
+        160,
+        145
+      ],
+      "anchor": [
+        80,
+        139
+      ],
+      "tags": [
+        "farm",
+        "rice"
+      ],
+      "groups": [
+        "stems",
+        "leaves",
+        "heads"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "plants/lotus": {
+      "type": "plant",
+      "file": "assets_v2/plants/lotus.svg",
+      "label_vi": "Hoa sen",
+      "viewBox": [
+        0,
+        0,
+        155,
+        145
+      ],
+      "anchor": [
+        77,
+        140
+      ],
+      "tags": [
+        "pond"
+      ],
+      "groups": [
+        "stems",
+        "leaves",
+        "flower"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "plants/banana_detailed": {
+      "type": "plant",
+      "file": "assets_v2/plants/banana_detailed.svg",
+      "label_vi": "Bụi chuối",
+      "viewBox": [
+        0,
+        0,
+        240,
+        240
+      ],
+      "anchor": [
+        120,
+        226
+      ],
+      "tags": [
+        "garden",
+        "rural"
+      ],
+      "groups": [
+        "stems",
+        "leaves",
+        "fruit"
+      ],
+      "suggested_animation_pivots_xy": {
+        "leaves": [
+          120,
+          78
+        ],
+        "fruit": [
+          122,
+          85
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "plants/areca_detailed": {
+      "type": "plant",
+      "file": "assets_v2/plants/areca_detailed.svg",
+      "label_vi": "Cây cau",
+      "viewBox": [
+        0,
+        0,
+        190,
+        360
+      ],
+      "anchor": [
+        85,
+        350
+      ],
+      "tags": [
+        "garden",
+        "rural"
+      ],
+      "groups": [
+        "trunk",
+        "crown",
+        "fruit"
+      ],
+      "suggested_animation_pivots_xy": {
+        "crown": [
+          95,
+          80
+        ],
+        "fruit": [
+          95,
+          80
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "plants/vegetable_patch": {
+      "type": "plant",
+      "file": "assets_v2/plants/vegetable_patch.svg",
+      "label_vi": "Luống rau",
+      "viewBox": [
+        0,
+        0,
+        200,
+        140
+      ],
+      "anchor": [
+        100,
+        132
+      ],
+      "tags": [
+        "garden"
+      ],
+      "groups": [
+        "soil",
+        "plants",
+        "plant_0",
+        "plant_1",
+        "plant_2",
+        "plant_3"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/arrow_right": {
+      "type": "effect",
+      "file": "assets_v2/effects/arrow_right.svg",
+      "label_vi": "Mũi tên ngang",
+      "viewBox": [
+        0,
+        0,
+        200,
+        96
+      ],
+      "anchor": [
+        100,
+        48
+      ],
+      "tags": [
+        "diagram",
+        "direction"
+      ],
+      "groups": [
+        "arrow"
+      ],
+      "suggested_animation_pivots_xy": {
+        "arrow": [
+          100,
+          48
+        ]
+      },
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/arrow_down": {
+      "type": "effect",
+      "file": "assets_v2/effects/arrow_down.svg",
+      "label_vi": "Mũi tên xuống",
+      "viewBox": [
+        0,
+        0,
+        96,
+        200
+      ],
+      "anchor": [
+        48,
+        100
+      ],
+      "tags": [
+        "diagram"
+      ],
+      "groups": [
+        "arrow"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/sun_rays": {
+      "type": "effect",
+      "file": "assets_v2/effects/sun_rays.svg",
+      "label_vi": "Tia nắng",
+      "viewBox": [
+        0,
+        0,
+        290,
+        130
+      ],
+      "anchor": [
+        145,
+        65
+      ],
+      "tags": [
+        "diagram",
+        "sun"
+      ],
+      "groups": [
+        "rays"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/rain": {
+      "type": "effect",
+      "file": "assets_v2/effects/rain.svg",
+      "label_vi": "Mưa",
+      "viewBox": [
+        0,
+        0,
+        200,
+        115
+      ],
+      "anchor": [
+        100,
+        55
+      ],
+      "tags": [
+        "weather"
+      ],
+      "groups": [
+        "drops"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/bubbles": {
+      "type": "effect",
+      "file": "assets_v2/effects/bubbles.svg",
+      "label_vi": "Bọt khí",
+      "viewBox": [
+        0,
+        0,
+        125,
+        110
+      ],
+      "anchor": [
+        62,
+        55
+      ],
+      "tags": [
+        "water",
+        "diagram"
+      ],
+      "groups": [
+        "bubbles"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/highlight_ring": {
+      "type": "effect",
+      "file": "assets_v2/effects/highlight_ring.svg",
+      "label_vi": "Vòng nhấn mạnh",
+      "viewBox": [
+        0,
+        0,
+        200,
+        132
+      ],
+      "anchor": [
+        100,
+        66
+      ],
+      "tags": [
+        "diagram"
+      ],
+      "groups": [
+        "ring"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/check_mark": {
+      "type": "effect",
+      "file": "assets_v2/effects/check_mark.svg",
+      "label_vi": "Dấu kiểm",
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "anchor": [
+        50,
+        50
+      ],
+      "tags": [
+        "diagram"
+      ],
+      "groups": [
+        "mark"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/cross_mark": {
+      "type": "effect",
+      "file": "assets_v2/effects/cross_mark.svg",
+      "label_vi": "Dấu X",
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "anchor": [
+        50,
+        50
+      ],
+      "tags": [
+        "diagram"
+      ],
+      "groups": [
+        "mark"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/steam": {
+      "type": "effect",
+      "file": "assets_v2/effects/steam.svg",
+      "label_vi": "Hơi nước",
+      "viewBox": [
+        0,
+        0,
+        140,
+        120
+      ],
+      "anchor": [
+        70,
+        100
+      ],
+      "tags": [
+        "weather",
+        "kitchen"
+      ],
+      "groups": [
+        "steam"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/water_flow": {
+      "type": "effect",
+      "file": "assets_v2/effects/water_flow.svg",
+      "label_vi": "Dòng nước",
+      "viewBox": [
+        0,
+        0,
+        180,
+        65
+      ],
+      "anchor": [
+        90,
+        32
+      ],
+      "tags": [
+        "water",
+        "diagram"
+      ],
+      "groups": [
+        "flow"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "effects/root_system": {
+      "type": "effect",
+      "file": "assets_v2/effects/root_system.svg",
+      "label_vi": "Rễ cây",
+      "viewBox": [
+        0,
+        0,
+        180,
+        140
+      ],
+      "anchor": [
+        90,
+        6
+      ],
+      "tags": [
+        "soil",
+        "diagram"
+      ],
+      "groups": [
+        "roots"
+      ],
+      "source_origin": "original SVG authored for this pack"
+    },
+    "legacy/characters/grandpa": {
+      "type": "legacy",
+      "file": "assets/characters/grandpa.svg",
+      "label": "Grandpa",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "anchor": [
+        100,
+        190
+      ],
+      "groups": [
+        "character",
+        "leg_l",
+        "leg_r",
+        "arm_l",
+        "arm_r",
+        "torso",
+        "head",
+        "eyes",
+        "mouth"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/characters/grandma": {
+      "type": "legacy",
+      "file": "assets/characters/grandma.svg",
+      "label": "Grandma",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "anchor": [
+        100,
+        190
+      ],
+      "groups": [
+        "character",
+        "leg_l",
+        "leg_r",
+        "arm_l",
+        "arm_r",
+        "torso",
+        "head",
+        "eyes",
+        "mouth"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/characters/farmer": {
+      "type": "legacy",
+      "file": "assets/characters/farmer.svg",
+      "label": "Farmer",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "anchor": [
+        100,
+        190
+      ],
+      "groups": [
+        "character",
+        "leg_l",
+        "leg_r",
+        "arm_l",
+        "arm_r",
+        "torso",
+        "head",
+        "eyes",
+        "mouth"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/characters/child": {
+      "type": "legacy",
+      "file": "assets/characters/child.svg",
+      "label": "Child",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "anchor": [
+        100,
+        190
+      ],
+      "groups": [
+        "character",
+        "leg_l",
+        "leg_r",
+        "arm_l",
+        "arm_r",
+        "torso",
+        "head",
+        "eyes",
+        "mouth"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/plants/areca": {
+      "type": "legacy",
+      "file": "assets/plants/areca.svg",
+      "label": "Areca palm",
+      "viewBox": [
+        0,
+        0,
+        180,
+        350
+      ],
+      "anchor": [
+        94,
+        335
+      ],
+      "groups": [
+        "trunk",
+        "crown"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/plants/banana": {
+      "type": "legacy",
+      "file": "assets/plants/banana.svg",
+      "label": "Banana clump",
+      "viewBox": [
+        0,
+        0,
+        250,
+        245
+      ],
+      "anchor": [
+        125,
+        232
+      ],
+      "groups": [
+        "stems",
+        "leaves",
+        "fruit"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/plants/bamboo": {
+      "type": "legacy",
+      "file": "assets/plants/bamboo.svg",
+      "label": "Bamboo",
+      "viewBox": [
+        0,
+        0,
+        200,
+        250
+      ],
+      "anchor": [
+        100,
+        240
+      ],
+      "groups": [
+        "stems",
+        "leaves"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/plants/shrub": {
+      "type": "legacy",
+      "file": "assets/plants/shrub.svg",
+      "label": "Shrub",
+      "viewBox": [
+        0,
+        0,
+        180,
+        90
+      ],
+      "anchor": [
+        90,
+        78
+      ],
+      "groups": [
+        "foliage"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/plants/grass": {
+      "type": "legacy",
+      "file": "assets/plants/grass.svg",
+      "label": "Grass",
+      "viewBox": [
+        0,
+        0,
+        100,
+        50
+      ],
+      "anchor": [
+        50,
+        43
+      ],
+      "groups": [
+        "blades"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/plants/fruit_tree": {
+      "type": "legacy",
+      "file": "assets/plants/fruit_tree.svg",
+      "label": "Fruit tree",
+      "viewBox": [
+        0,
+        0,
+        250,
+        275
+      ],
+      "anchor": [
+        126,
+        263
+      ],
+      "groups": [
+        "trunk",
+        "crown"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/buildings/house_front": {
+      "type": "legacy",
+      "file": "assets/buildings/house_front.svg",
+      "label": "Three-bay house",
+      "viewBox": [
+        0,
+        0,
+        480,
+        275
+      ],
+      "anchor": [
+        240,
+        262
+      ],
+      "groups": [
+        "foundation",
+        "walls",
+        "roof",
+        "posts"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/buildings/house_cutaway": {
+      "type": "legacy",
+      "file": "assets/buildings/house_cutaway.svg",
+      "label": "House cutaway",
+      "viewBox": [
+        0,
+        0,
+        390,
+        305
+      ],
+      "anchor": [
+        195,
+        286
+      ],
+      "groups": [
+        "foundation",
+        "interior",
+        "openings",
+        "roof",
+        "floor"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/buildings/fence": {
+      "type": "legacy",
+      "file": "assets/buildings/fence.svg",
+      "label": "Fence",
+      "viewBox": [
+        0,
+        0,
+        240,
+        100
+      ],
+      "anchor": [
+        120,
+        94
+      ],
+      "groups": [
+        "rails",
+        "posts"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/props/jar": {
+      "type": "legacy",
+      "file": "assets/props/jar.svg",
+      "label": "Clay jar",
+      "viewBox": [
+        0,
+        0,
+        105,
+        130
+      ],
+      "anchor": [
+        52,
+        119
+      ],
+      "groups": [
+        "jar"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/props/chicken": {
+      "type": "legacy",
+      "file": "assets/props/chicken.svg",
+      "label": "Chicken",
+      "viewBox": [
+        0,
+        0,
+        100,
+        90
+      ],
+      "anchor": [
+        48,
+        82
+      ],
+      "groups": [
+        "body",
+        "head",
+        "feet"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/props/fish": {
+      "type": "legacy",
+      "file": "assets/props/fish.svg",
+      "label": "Fish",
+      "viewBox": [
+        0,
+        0,
+        120,
+        60
+      ],
+      "anchor": [
+        59,
+        30
+      ],
+      "groups": [
+        "body",
+        "tail"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/props/basket": {
+      "type": "legacy",
+      "file": "assets/props/basket.svg",
+      "label": "Bamboo basket",
+      "viewBox": [
+        0,
+        0,
+        135,
+        70
+      ],
+      "anchor": [
+        67.5,
+        62
+      ],
+      "groups": [
+        "basket"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/effects/cloud": {
+      "type": "legacy",
+      "file": "assets/effects/cloud.svg",
+      "label": "Cloud",
+      "viewBox": [
+        0,
+        0,
+        190,
+        85
+      ],
+      "anchor": [
+        95,
+        42
+      ],
+      "groups": [
+        "cloud"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/effects/sun": {
+      "type": "legacy",
+      "file": "assets/effects/sun.svg",
+      "label": "Sun",
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "anchor": [
+        50,
+        50
+      ],
+      "groups": [
+        "sun"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/effects/wind": {
+      "type": "legacy",
+      "file": "assets/effects/wind.svg",
+      "label": "Wind lines",
+      "viewBox": [
+        0,
+        0,
+        310,
+        105
+      ],
+      "anchor": [
+        0,
+        50
+      ],
+      "groups": [
+        "wind"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/effects/leaf": {
+      "type": "legacy",
+      "file": "assets/effects/leaf.svg",
+      "label": "Falling leaf",
+      "viewBox": [
+        0,
+        0,
+        80,
+        50
+      ],
+      "anchor": [
+        40,
+        25
+      ],
+      "groups": [
+        "leaf"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/effects/water_ripple": {
+      "type": "legacy",
+      "file": "assets/effects/water_ripple.svg",
+      "label": "Water ripples",
+      "viewBox": [
+        0,
+        0,
+        240,
+        60
+      ],
+      "anchor": [
+        120,
+        30
+      ],
+      "groups": [
+        "ripples"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/backgrounds/hills": {
+      "type": "legacy",
+      "file": "assets/backgrounds/hills.svg",
+      "label": "Distant hills",
+      "viewBox": [
+        0,
+        0,
+        1080,
+        390
+      ],
+      "anchor": [
+        540,
+        390
+      ],
+      "groups": [
+        "distant_hills"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/backgrounds/ground_section": {
+      "type": "legacy",
+      "file": "assets/backgrounds/ground_section.svg",
+      "label": "Earth section",
+      "viewBox": [
+        0,
+        0,
+        1080,
+        400
+      ],
+      "anchor": [
+        540,
+        0
+      ],
+      "groups": [
+        "earth"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    },
+    "legacy/backgrounds/pond": {
+      "type": "legacy",
+      "file": "assets/backgrounds/pond.svg",
+      "label": "Pond",
+      "viewBox": [
+        0,
+        0,
+        1080,
+        300
+      ],
+      "anchor": [
+        540,
+        0
+      ],
+      "groups": [
+        "water",
+        "ripples"
+      ],
+      "tags": [
+        "legacy",
+        "rural"
+      ],
+      "source_origin": "preserved legacy pack"
+    }
+  },
+  "scenes": {
+    "village_yard": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/village_yard/16x9/scene.json",
+        "preview": "assets_v2/scenes/village_yard/16x9/scene.svg",
+        "label_vi": "Sân nhà quê",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/village_yard/9x16/scene.json",
+        "preview": "assets_v2/scenes/village_yard/9x16/scene.svg",
+        "label_vi": "Sân nhà quê",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "home_garden": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/home_garden/16x9/scene.json",
+        "preview": "assets_v2/scenes/home_garden/16x9/scene.svg",
+        "label_vi": "Vườn nhà",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/home_garden/9x16/scene.json",
+        "preview": "assets_v2/scenes/home_garden/9x16/scene.svg",
+        "label_vi": "Vườn nhà",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "rice_field": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/rice_field/16x9/scene.json",
+        "preview": "assets_v2/scenes/rice_field/16x9/scene.svg",
+        "label_vi": "Đồng lúa",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/rice_field/9x16/scene.json",
+        "preview": "assets_v2/scenes/rice_field/9x16/scene.svg",
+        "label_vi": "Đồng lúa",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "pond_cross_section": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/pond_cross_section/16x9/scene.json",
+        "preview": "assets_v2/scenes/pond_cross_section/16x9/scene.svg",
+        "label_vi": "Ao cá cắt lớp",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/pond_cross_section/9x16/scene.json",
+        "preview": "assets_v2/scenes/pond_cross_section/9x16/scene.svg",
+        "label_vi": "Ao cá cắt lớp",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "pig_pen": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/pig_pen/16x9/scene.json",
+        "preview": "assets_v2/scenes/pig_pen/16x9/scene.svg",
+        "label_vi": "Chuồng lợn",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/pig_pen/9x16/scene.json",
+        "preview": "assets_v2/scenes/pig_pen/9x16/scene.svg",
+        "label_vi": "Chuồng lợn",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "pig_pen_cutaway": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/pig_pen_cutaway/16x9/scene.json",
+        "preview": "assets_v2/scenes/pig_pen_cutaway/16x9/scene.svg",
+        "label_vi": "Chuồng lợn cắt lớp",
+        "aspect_ratio": "16:9",
+        "layers": 7
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/pig_pen_cutaway/9x16/scene.json",
+        "preview": "assets_v2/scenes/pig_pen_cutaway/9x16/scene.svg",
+        "label_vi": "Chuồng lợn cắt lớp",
+        "aspect_ratio": "9:16",
+        "layers": 7
+      }
+    },
+    "chicken_yard": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/chicken_yard/16x9/scene.json",
+        "preview": "assets_v2/scenes/chicken_yard/16x9/scene.svg",
+        "label_vi": "Sân nuôi gà",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/chicken_yard/9x16/scene.json",
+        "preview": "assets_v2/scenes/chicken_yard/9x16/scene.svg",
+        "label_vi": "Sân nuôi gà",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "market": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/market/16x9/scene.json",
+        "preview": "assets_v2/scenes/market/16x9/scene.svg",
+        "label_vi": "Chợ quê",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/market/9x16/scene.json",
+        "preview": "assets_v2/scenes/market/9x16/scene.svg",
+        "label_vi": "Chợ quê",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "classroom": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/classroom/16x9/scene.json",
+        "preview": "assets_v2/scenes/classroom/16x9/scene.svg",
+        "label_vi": "Lớp học",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/classroom/9x16/scene.json",
+        "preview": "assets_v2/scenes/classroom/9x16/scene.svg",
+        "label_vi": "Lớp học",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "kitchen": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/kitchen/16x9/scene.json",
+        "preview": "assets_v2/scenes/kitchen/16x9/scene.svg",
+        "label_vi": "Gian bếp",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/kitchen/9x16/scene.json",
+        "preview": "assets_v2/scenes/kitchen/9x16/scene.svg",
+        "label_vi": "Gian bếp",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "house_interior": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/house_interior/16x9/scene.json",
+        "preview": "assets_v2/scenes/house_interior/16x9/scene.svg",
+        "label_vi": "Trong nhà",
+        "aspect_ratio": "16:9",
+        "layers": 5
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/house_interior/9x16/scene.json",
+        "preview": "assets_v2/scenes/house_interior/9x16/scene.svg",
+        "label_vi": "Trong nhà",
+        "aspect_ratio": "9:16",
+        "layers": 5
+      }
+    },
+    "house_summer": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/house_summer/16x9/scene.json",
+        "preview": "assets_v2/scenes/house_summer/16x9/scene.svg",
+        "label_vi": "Nhà cắt lớp – mùa hè",
+        "aspect_ratio": "16:9",
+        "layers": 7
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/house_summer/9x16/scene.json",
+        "preview": "assets_v2/scenes/house_summer/9x16/scene.svg",
+        "label_vi": "Nhà cắt lớp – mùa hè",
+        "aspect_ratio": "9:16",
+        "layers": 7
+      }
+    },
+    "house_winter": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/house_winter/16x9/scene.json",
+        "preview": "assets_v2/scenes/house_winter/16x9/scene.svg",
+        "label_vi": "Nhà cắt lớp – mùa đông",
+        "aspect_ratio": "16:9",
+        "layers": 7
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/house_winter/9x16/scene.json",
+        "preview": "assets_v2/scenes/house_winter/9x16/scene.svg",
+        "label_vi": "Nhà cắt lớp – mùa đông",
+        "aspect_ratio": "9:16",
+        "layers": 7
+      }
+    },
+    "riverbank": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/riverbank/16x9/scene.json",
+        "preview": "assets_v2/scenes/riverbank/16x9/scene.svg",
+        "label_vi": "Bờ sông",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/riverbank/9x16/scene.json",
+        "preview": "assets_v2/scenes/riverbank/9x16/scene.svg",
+        "label_vi": "Bờ sông",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    },
+    "root_cross_section": {
+      "16x9": {
+        "manifest": "assets_v2/scenes/root_cross_section/16x9/scene.json",
+        "preview": "assets_v2/scenes/root_cross_section/16x9/scene.svg",
+        "label_vi": "Rễ cây và đất",
+        "aspect_ratio": "16:9",
+        "layers": 6
+      },
+      "9x16": {
+        "manifest": "assets_v2/scenes/root_cross_section/9x16/scene.json",
+        "preview": "assets_v2/scenes/root_cross_section/9x16/scene.svg",
+        "label_vi": "Rễ cây và đất",
+        "aspect_ratio": "9:16",
+        "layers": 6
+      }
+    }
+  },
+  "motion_templates": {
+    "file": "assets_v2/motion/MOTION_LIBRARY.json"
+  },
+  "counts": {
+    "legacy_assets": 25,
+    "characters": 20,
+    "character_views": 60,
+    "rig_layers": 926,
+    "expressions_per_visible_view": 12,
+    "mouth_shapes_per_visible_view": 11,
+    "new_animals": 11,
+    "new_props": 30,
+    "new_buildings": 5,
+    "new_plants": 5,
+    "new_effects": 11,
+    "motion_templates": 14,
+    "scene_templates": 15,
+    "scene_layouts": 30
+  },
+  "import_contract": {
+    "entrypoint": "ASSETS_V2.json",
+    "legacy_manifest": "ASSETS.json",
+    "legacy_assets_unchanged": true,
+    "left_view": "mirror right view horizontally around x=100; mirror joint and slot transforms consistently",
+    "migrate_as_new_asset_revision": true,
+    "auto_regenerate_per_shot": false,
+    "render_note": "Godot SVG textures are flattened on import. Use each distinct rig sprite SVG from the rig JSON, not just one composite texture, to animate the joints.",
+    "scene_note": "Each scene.json lists layers, anchor positions, and source object placements. For animated objects extract/omit the tagged group before adding an independently animated copy.",
+    "legacy_docs_note": "legacy_reference/ only contains old reference material. Do not treat its AGENTS.md or PROMPT_TEST.md as instructions for software development."
+  }
+}

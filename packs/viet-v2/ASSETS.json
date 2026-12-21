@@ -1,0 +1,540 @@
+{
+  "version": "1.0",
+  "palette": {
+    "ink": "#302922",
+    "skin": "#EDC39B",
+    "sky": "#A9D8EC",
+    "cloud": "#F8F4E7",
+    "sun": "#F6D56E",
+    "lightgreen": "#8CB650",
+    "green": "#609449",
+    "darkgreen": "#406C3D",
+    "grass": "#91AF61",
+    "ground": "#C69A61",
+    "soil": "#A97A4C",
+    "cream": "#F0D7AB",
+    "tile": "#BA6545",
+    "wood": "#856048",
+    "brown": "#94684C",
+    "purple": "#886482",
+    "blue": "#527C96",
+    "pants": "#43443E",
+    "wind": "#4D92B3",
+    "cold": "#6587AD",
+    "gray": "#9B9892",
+    "water": "#72AFC1"
+  },
+  "stroke": "2.5 SVG units on master assets; use stroke scaling with object scale",
+  "characters": {
+    "shared_viewBox": [
+      0,
+      0,
+      200,
+      200
+    ],
+    "baseline": [
+      100,
+      190
+    ],
+    "pivots": {
+      "arm_l": [
+        79,
+        85
+      ],
+      "arm_r": [
+        121,
+        85
+      ],
+      "leg_l": [
+        90,
+        132
+      ],
+      "leg_r": [
+        110,
+        132
+      ],
+      "head": [
+        100,
+        49
+      ]
+    },
+    "transform_example": "translate(79 85) rotate(15)",
+    "note": "Local pivots are (0,0) inside their translated groups. Preserve translation; rotate after translation."
+  },
+  "assets": {
+    "characters/grandpa": {
+      "file": "assets/characters/grandpa.svg",
+      "label": "Grandpa",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "anchor": [
+        100,
+        190
+      ],
+      "groups": [
+        "character",
+        "leg_l",
+        "leg_r",
+        "arm_l",
+        "arm_r",
+        "torso",
+        "head",
+        "eyes",
+        "mouth"
+      ]
+    },
+    "characters/grandma": {
+      "file": "assets/characters/grandma.svg",
+      "label": "Grandma",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "anchor": [
+        100,
+        190
+      ],
+      "groups": [
+        "character",
+        "leg_l",
+        "leg_r",
+        "arm_l",
+        "arm_r",
+        "torso",
+        "head",
+        "eyes",
+        "mouth"
+      ]
+    },
+    "characters/farmer": {
+      "file": "assets/characters/farmer.svg",
+      "label": "Farmer",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "anchor": [
+        100,
+        190
+      ],
+      "groups": [
+        "character",
+        "leg_l",
+        "leg_r",
+        "arm_l",
+        "arm_r",
+        "torso",
+        "head",
+        "eyes",
+        "mouth"
+      ]
+    },
+    "characters/child": {
+      "file": "assets/characters/child.svg",
+      "label": "Child",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "anchor": [
+        100,
+        190
+      ],
+      "groups": [
+        "character",
+        "leg_l",
+        "leg_r",
+        "arm_l",
+        "arm_r",
+        "torso",
+        "head",
+        "eyes",
+        "mouth"
+      ]
+    },
+    "plants/areca": {
+      "file": "assets/plants/areca.svg",
+      "label": "Areca palm",
+      "viewBox": [
+        0,
+        0,
+        180,
+        350
+      ],
+      "anchor": [
+        94,
+        335
+      ],
+      "groups": [
+        "trunk",
+        "crown"
+      ]
+    },
+    "plants/banana": {
+      "file": "assets/plants/banana.svg",
+      "label": "Banana clump",
+      "viewBox": [
+        0,
+        0,
+        250,
+        245
+      ],
+      "anchor": [
+        125,
+        232
+      ],
+      "groups": [
+        "stems",
+        "leaves",
+        "fruit"
+      ]
+    },
+    "plants/bamboo": {
+      "file": "assets/plants/bamboo.svg",
+      "label": "Bamboo",
+      "viewBox": [
+        0,
+        0,
+        200,
+        250
+      ],
+      "anchor": [
+        100,
+        240
+      ],
+      "groups": [
+        "stems",
+        "leaves"
+      ]
+    },
+    "plants/shrub": {
+      "file": "assets/plants/shrub.svg",
+      "label": "Shrub",
+      "viewBox": [
+        0,
+        0,
+        180,
+        90
+      ],
+      "anchor": [
+        90,
+        78
+      ],
+      "groups": [
+        "foliage"
+      ]
+    },
+    "plants/grass": {
+      "file": "assets/plants/grass.svg",
+      "label": "Grass",
+      "viewBox": [
+        0,
+        0,
+        100,
+        50
+      ],
+      "anchor": [
+        50,
+        43
+      ],
+      "groups": [
+        "blades"
+      ]
+    },
+    "plants/fruit_tree": {
+      "file": "assets/plants/fruit_tree.svg",
+      "label": "Fruit tree",
+      "viewBox": [
+        0,
+        0,
+        250,
+        275
+      ],
+      "anchor": [
+        126,
+        263
+      ],
+      "groups": [
+        "trunk",
+        "crown"
+      ]
+    },
+    "buildings/house_front": {
+      "file": "assets/buildings/house_front.svg",
+      "label": "Three-bay house",
+      "viewBox": [
+        0,
+        0,
+        480,
+        275
+      ],
+      "anchor": [
+        240,
+        262
+      ],
+      "groups": [
+        "foundation",
+        "walls",
+        "roof",
+        "posts"
+      ]
+    },
+    "buildings/house_cutaway": {
+      "file": "assets/buildings/house_cutaway.svg",
+      "label": "House cutaway",
+      "viewBox": [
+        0,
+        0,
+        390,
+        305
+      ],
+      "anchor": [
+        195,
+        286
+      ],
+      "groups": [
+        "foundation",
+        "interior",
+        "openings",
+        "roof",
+        "floor"
+      ]
+    },
+    "buildings/fence": {
+      "file": "assets/buildings/fence.svg",
+      "label": "Fence",
+      "viewBox": [
+        0,
+        0,
+        240,
+        100
+      ],
+      "anchor": [
+        120,
+        94
+      ],
+      "groups": [
+        "rails",
+        "posts"
+      ]
+    },
+    "props/jar": {
+      "file": "assets/props/jar.svg",
+      "label": "Clay jar",
+      "viewBox": [
+        0,
+        0,
+        105,
+        130
+      ],
+      "anchor": [
+        52,
+        119
+      ],
+      "groups": [
+        "jar"
+      ]
+    },
+    "props/chicken": {
+      "file": "assets/props/chicken.svg",
+      "label": "Chicken",
+      "viewBox": [
+        0,
+        0,
+        100,
+        90
+      ],
+      "anchor": [
+        48,
+        82
+      ],
+      "groups": [
+        "body",
+        "head",
+        "feet"
+      ]
+    },
+    "props/fish": {
+      "file": "assets/props/fish.svg",
+      "label": "Fish",
+      "viewBox": [
+        0,
+        0,
+        120,
+        60
+      ],
+      "anchor": [
+        59,
+        30
+      ],
+      "groups": [
+        "body",
+        "tail"
+      ]
+    },
+    "props/basket": {
+      "file": "assets/props/basket.svg",
+      "label": "Bamboo basket",
+      "viewBox": [
+        0,
+        0,
+        135,
+        70
+      ],
+      "anchor": [
+        67.5,
+        62
+      ],
+      "groups": [
+        "basket"
+      ]
+    },
+    "effects/cloud": {
+      "file": "assets/effects/cloud.svg",
+      "label": "Cloud",
+      "viewBox": [
+        0,
+        0,
+        190,
+        85
+      ],
+      "anchor": [
+        95,
+        42
+      ],
+      "groups": [
+        "cloud"
+      ]
+    },
+    "effects/sun": {
+      "file": "assets/effects/sun.svg",
+      "label": "Sun",
+      "viewBox": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "anchor": [
+        50,
+        50
+      ],
+      "groups": [
+        "sun"
+      ]
+    },
+    "effects/wind": {
+      "file": "assets/effects/wind.svg",
+      "label": "Wind lines",
+      "viewBox": [
+        0,
+        0,
+        310,
+        105
+      ],
+      "anchor": [
+        0,
+        50
+      ],
+      "groups": [
+        "wind"
+      ]
+    },
+    "effects/leaf": {
+      "file": "assets/effects/leaf.svg",
+      "label": "Falling leaf",
+      "viewBox": [
+        0,
+        0,
+        80,
+        50
+      ],
+      "anchor": [
+        40,
+        25
+      ],
+      "groups": [
+        "leaf"
+      ]
+    },
+    "effects/water_ripple": {
+      "file": "assets/effects/water_ripple.svg",
+      "label": "Water ripples",
+      "viewBox": [
+        0,
+        0,
+        240,
+        60
+      ],
+      "anchor": [
+        120,
+        30
+      ],
+      "groups": [
+        "ripples"
+      ]
+    },
+    "backgrounds/hills": {
+      "file": "assets/backgrounds/hills.svg",
+      "label": "Distant hills",
+      "viewBox": [
+        0,
+        0,
+        1080,
+        390
+      ],
+      "anchor": [
+        540,
+        390
+      ],
+      "groups": [
+        "distant_hills"
+      ]
+    },
+    "backgrounds/ground_section": {
+      "file": "assets/backgrounds/ground_section.svg",
+      "label": "Earth section",
+      "viewBox": [
+        0,
+        0,
+        1080,
+        400
+      ],
+      "anchor": [
+        540,
+        0
+      ],
+      "groups": [
+        "earth"
+      ]
+    },
+    "backgrounds/pond": {
+      "file": "assets/backgrounds/pond.svg",
+      "label": "Pond",
+      "viewBox": [
+        0,
+        0,
+        1080,
+        300
+      ],
+      "anchor": [
+        540,
+        0
+      ],
+      "groups": [
+        "water",
+        "ripples"
+      ]
+    }
+  }
+}

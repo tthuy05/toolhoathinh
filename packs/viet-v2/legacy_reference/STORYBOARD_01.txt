@@ -1,0 +1,49 @@
+# Video 01 — Tại sao ông bà trồng cau trước nhà, chuối sau nhà?
+
+## Mục tiêu
+Video 9:16, nhắm 100–125 giây (tối thiểu 90, tối đa 150 cho video thử). Thời gian dưới đây là dự kiến; phải đồng bộ lại với file giọng đọc thật, không kéo dài bằng cảnh chết. Mở đầu trong 3 giây, nội dung ở bối cảnh làng quê đồng bằng Bắc Bộ. Cặp ông bà là nhân vật minh họa hư cấu.
+
+## Kịch bản lời kể (bản nháp)
+
+**01 | 0–10s.** Sao ông bà mình lại trồng cau ở trước nhà, mà chuối thì trồng phía sau? Tưởng chỉ là thói quen, nhưng cách sắp cây này còn có cái lý riêng.
+
+**02 | 10–23s.** Ở nhiều làng quê đồng bằng Bắc Bộ, nhà truyền thống thường quay mặt về hướng Nam hoặc Đông Nam. Người xưa chọn hướng như vậy để đón gió mát và hạn chế những luồng gió lạnh vào mùa đông.
+
+**03 | 23–36s.** Nhìn hàng cau trước sân mà xem. Thân cau cao, thẳng, phần lá tập trung ở ngọn. Khoảng không gian phía dưới vẫn tương đối thoáng, không bị cả một bụi lá lớn che ngang lối vào nhà.
+
+**04 | 36–50s.** Vào mùa nóng, gió từ phía Nam có thể đi qua sân, qua hiên rồi vào nhà. Trồng cau trước sân là một cách giữ cảnh quan thoáng đãng mà vẫn có cây xanh.
+
+**05 | 50–63s.** Còn phía sau thì khác. Chuối mọc thành bụi, lá to và thấp hơn tán cau. Khi gió mùa Đông Bắc tràn về, những khóm chuối phía sau có thể che bớt luồng gió lạnh tạt vào nhà.
+
+**06 | 63–78s.** Thử đổi chỗ hai loại cây xem sao. Nếu một bụi chuối lớn nằm ngay trước cửa, nó có thể cản bớt gió và che tầm nhìn. Còn hàng cau thưa phía sau thì không tạo được màn che dày như bụi chuối.
+
+**07 | 78–92s.** Tất nhiên, đây không phải công thức áp dụng cho mọi ngôi nhà. Hướng đất, khoảng cách trồng, độ lớn của cây và khí hậu từng vùng đều ảnh hưởng tới kết quả.
+
+**08 | 92–108s.** Từ hai loại cây rất quen thuộc, ông bà mình đã biết bố trí sân vườn để thích nghi với thời tiết. Nhà ông bà bạn có trồng cau trước sân, chuối sau vườn không? Kể mình nghe với!
+
+## Bản đồ cảnh (không cần tạo mới tất cả đồ họa)
+| Cảnh | Hình và chuyển động | Asset chính |
+|---|---|---|
+| 01 | Toàn cảnh sân nhà, ông chỉ tay vào cau rồi chuối, tiêu đề hiện ngắn. | `examples/01_village.svg` làm bố cục tham khảo; `grandpa`, `grandma`, `house_front`, `areca`, `banana` |
+| 02 | Chuyển sang mặt cắt nhà. Chèn nhãn Nam/trước bên trái và Bắc/sau bên phải. Lần lượt chỉ phía trước và sau. | `house_cutaway`, `areca`, `banana`, `cloud` |
+| 03 | Cận cảnh cây cau: tô sáng thân cao, sau đó tán lá ở ngọn. Bà đứng cạnh để so tỷ lệ. | `areca`, `grandma` |
+| 04 | Gió mùa nóng đi từ phía trước qua sân, luồn vào nhà. Không biến minh họa thành mô phỏng định lượng. | `examples/02_summer.svg`, `wind`, `sun` |
+| 05 | Đổi màu trời, gió lạnh thổi từ phía sau. Lá chuối rung; mũi tên phía khuất gió giảm dần, không biến mất hoàn toàn. | `examples/02_winter.svg`, `banana`, `wind` |
+| 06 | Hai trạng thái bố trí cây, tráo vị trí, mũi tên gió cho thấy khác biệt định tính. Ghi nhỏ “minh họa”. | `house_cutaway`, `areca`, `banana`, `wind` |
+| 07 | Hiển thị vài nhà có hướng và bố trí khác nhau. Không khẳng định một cách trồng áp dụng cho tất cả. | `house_front`, `areca`, `banana`, `cloud`, `sun` |
+| 08 | Trở lại sân nhà; ông bà chào nhẹ, lá rơi, gà đi qua. Hiện câu hỏi cuối. | `grandpa`, `grandma`, `chicken`, `leaf`, `house_front` |
+
+## Caption đề xuất
+Trước cau, sau chuối. Ông bà mình trồng cây có chủ đích chứ đâu phải ngẫu nhiên!
+
+Trong cách bố trí nhà ở truyền thống Bắc Bộ, hàng cau cao, thân thưa ở phía trước giúp không gian đón gió tương đối thoáng. Khóm chuối lá to phía sau có thể che bớt gió lạnh mùa đông.
+
+Nhà ông bà bạn có còn giữ cách trồng cây này không?
+
+Video vẽ minh họa để dễ hiểu, không phải hướng dẫn thiết kế nhà hoặc kết quả đo nhiệt độ, tốc độ gió. Hiệu quả tùy hướng nhà, địa hình, khoảng cách và kích thước cây.
+
+## Nguồn và giới hạn nội dung
+- Báo Thái Nguyên, “Kiến trúc truyền thống độc đáo nhà nông thôn đồng bằng Bắc bộ”: https://baothainguyen.vn/que-huong-dat-nuoc/201402/kien-truc-truyen-thong-doc-dao-nha-nong-thon-dong-bang-bac-bo-367DF4E — ghi nhận kinh nghiệm trồng cau phía Nam để ít cản gió mát, chuối phía Bắc để che bớt gió lạnh.
+- Tư vấn kiến trúc, “Trồng cây hài hòa phong thủy”: https://tuvankientruc.com.vn/index.php?Itemid=57&id=1128&option=com_content&task=view — tư liệu về hướng nhà và cách bố trí cây thân cao phía trước.
+- Tạp chí Kiến Trúc, “Lược sử dòng chảy xanh của kiến trúc Việt”: https://www.tapchikientruc.com.vn/chuyen-muc/luoc-su-dong-chay-xanh-cua-kien-truc-viet.html — bối cảnh kiến trúc dân gian Bắc Bộ thích ứng khí hậu.
+- Các nguồn trên là tư liệu định tính về kinh nghiệm kiến trúc, không có số đo xác nhận mức giảm nhiệt hay phần trăm gió trong kịch bản. Cảnh đổi chỗ cây là tình huống minh họa, không phải thí nghiệm thực tế. Nếu muốn thêm số liệu, kiểm chứng bằng nguồn nghiên cứu độc lập trước.

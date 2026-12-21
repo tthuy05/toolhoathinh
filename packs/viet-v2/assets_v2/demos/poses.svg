@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="565" viewBox="0 0 860 565" fill="none" stroke="#302922" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="100%" height="100%" fill="#F4EFE6" stroke="none"/><rect x="20" y="25" width="260" height="250" rx="12" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(40 28) scale(1.1)"><g transform="translate(96.00000 132.00000) rotate(22.00000) translate(-96 -132)">
+<g id="pose0_thigh_l_thigh_l" transform="translate(96 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(86.63484 155.17960) rotate(28.00000) translate(-96 -157)">
+<g id="pose0_shin_l_shin_l" transform="translate(96 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(74.42857 178.13623) rotate(28.00000) translate(-96 -183)">
+<g id="pose0_foot_l_foot_l" transform="translate(96 183)"><ellipse cx="3" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(105.00000 132.00000) rotate(-22.00000) translate(-105 -132)">
+<g id="pose0_thigh_r_thigh_r" transform="translate(105 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(114.36516 155.17960) rotate(-17.00000) translate(-105 -157)">
+<g id="pose0_shin_r_shin_r" transform="translate(105 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(121.96683 180.04352) rotate(-17.00000) translate(-105 -183)">
+<g id="pose0_foot_r_foot_r" transform="translate(105 183)"><ellipse cx="3" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(92.00000 85.00000) rotate(-15.00000) translate(-92 -85)">
+<g id="pose0_upper_arm_l_upper_arm_l" transform="translate(92 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#527C96" /></g>
+</g><g transform="translate(96.91756 103.35259) rotate(-15.00000) translate(-92 -104)">
+<g id="pose0_forearm_l_forearm_l" transform="translate(92 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#527C96" /></g>
+</g><g transform="translate(102.09394 122.67111) rotate(-15.00000) translate(-92 -124)">
+<g id="pose0_hand_l_hand_l" transform="translate(92 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(100.00000 105.00000) rotate(0.00000) translate(-100 -105)">
+<g id="pose0_torso_torso"><rect x="85" y="76" width="30" height="64" rx="8" fill="#527C96" /><path d="M111 84V135" fill="none" stroke-width="1.5"/></g>
+</g><g transform="translate(107.00000 85.00000) rotate(15.00000) translate(-107 -85)">
+<g id="pose0_upper_arm_r_upper_arm_r" transform="translate(107 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#527C96" /></g>
+</g><g transform="translate(102.08244 103.35259) rotate(15.00000) translate(-107 -104)">
+<g id="pose0_forearm_r_forearm_r" transform="translate(107 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#527C96" /></g>
+</g><g transform="translate(96.90606 122.67111) rotate(15.00000) translate(-107 -124)">
+<g id="pose0_hand_r_hand_r" transform="translate(107 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(100.00000 49.00000) rotate(0.00000) translate(-100 -49)">
+<g id="pose0_head_head" transform="translate(100 49)"><rect x="-8" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><path d="M-22 -16Q-6 -35 14 -24Q26 -18 26 -4L33 3L26 7Q29 24 11 28Q-9 31 -21 15Q-28 0 -22 -16Z" fill="#EDC39B" /><circle cx="-14" cy="3" r="6" fill="#EDC39B" /><path d="M-16 0Q-10 0 -12 5" fill="none" stroke-width="1.4"/><path d="M-24 -5Q-28 -30 -2 -31Q24 -30 25 -9L15 -16L-2 -14L-10 -2L-18 -5L-22 8Z" fill="#43443E" /><path d="M-34 -9L0 -38L35 -8Q0 0 -34 -9Z" fill="#F0D7AB" /></g>
+</g><g transform="translate(100.00000 49.00000) rotate(0.00000) translate(-100 -49)">
+<g id="pose0_eyes_brows_head_face" transform="translate(100 49)"><g id="pose0_eyes_brows_eyes"><circle cx="15" cy="2" r="2.2" fill="#302922" stroke="none"/></g><g id="pose0_eyes_brows_brows"></g></g>
+</g><g transform="translate(100.00000 49.00000) rotate(0.00000) translate(-100 -49)">
+<g id="pose0_mouth_mouth" transform="translate(122 46) scale(0.75 1)"><path d="M-5 16Q0 20 5 16" fill="none" stroke-width="1.8"/></g>
+</g></g><text x="150" y="260" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#302922" stroke="none">Bước đi</text><rect x="300" y="25" width="260" height="250" rx="12" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(320 28) scale(1.1)"><g transform="translate(90.00000 132.00000) rotate(0.00000) translate(-90 -132)">
+<g id="pose1_thigh_l_thigh_l" transform="translate(90 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(90.00000 157.00000) rotate(0.00000) translate(-90 -157)">
+<g id="pose1_shin_l_shin_l" transform="translate(90 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(90.00000 183.00000) rotate(0.00000) translate(-90 -183)">
+<g id="pose1_foot_l_foot_l" transform="translate(90 183)"><ellipse cx="-2" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(110.00000 132.00000) rotate(0.00000) translate(-110 -132)">
+<g id="pose1_thigh_r_thigh_r" transform="translate(110 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(110.00000 157.00000) rotate(0.00000) translate(-110 -157)">
+<g id="pose1_shin_r_shin_r" transform="translate(110 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(110.00000 183.00000) rotate(0.00000) translate(-110 -183)">
+<g id="pose1_foot_r_foot_r" transform="translate(110 183)"><ellipse cx="2" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(79.00000 85.00000) rotate(0.00000) translate(-79 -85)">
+<g id="pose1_upper_arm_l_upper_arm_l" transform="translate(79 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#886482" /></g>
+</g><g transform="translate(79.00000 104.00000) rotate(0.00000) translate(-79 -104)">
+<g id="pose1_forearm_l_forearm_l" transform="translate(79 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#886482" /></g>
+</g><g transform="translate(79.00000 124.00000) rotate(0.00000) translate(-79 -124)">
+<g id="pose1_hand_l_hand_l" transform="translate(79 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(121.00000 85.00000) rotate(-115.00000) translate(-121 -85)">
+<g id="pose1_upper_arm_r_upper_arm_r" transform="translate(121 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#886482" /></g>
+</g><g transform="translate(138.21985 76.97025) rotate(-90.00000) translate(-121 -104)">
+<g id="pose1_forearm_r_forearm_r" transform="translate(121 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#886482" /></g>
+</g><g transform="translate(158.21985 76.97025) rotate(-90.00000) translate(-121 -124)">
+<g id="pose1_hand_r_hand_r" transform="translate(121 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(100.00000 105.00000) rotate(0.00000) translate(-100 -105)">
+<g id="pose1_torso_torso"><rect x="81" y="76" width="38" height="64" rx="8" fill="#886482" /><path d="M100 78V137" fill="none" stroke-width="1.5"/><circle cx="104" cy="94" r="1.4" fill="#302922" stroke="none"/><circle cx="104" cy="109" r="1.4" fill="#302922" stroke="none"/></g>
+</g><g transform="translate(100.00000 49.00000) rotate(0.00000) translate(-100 -49)">
+<g id="pose1_head_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><circle cx="-25" cy="-5" r="10" fill="#9B9892" /><path d="M-27 -5Q-28 -30 0 -30Q29 -29 27 -4Q9 -7 1 -18Q-9 -8 -27 -5Z" fill="#9B9892" /></g>
+</g><g transform="translate(100.00000 49.00000) rotate(0.00000) translate(-100 -49)">
+<g id="pose1_eyes_brows_head_face" transform="translate(100 49)"><g id="pose1_eyes_brows_eyes"><path d="M-13 3Q-9 0 -5 3" fill="none" stroke-width="1.7"/><path d="M5 3Q9 0 13 3" fill="none" stroke-width="1.7"/></g><g id="pose1_eyes_brows_brows"><path d="M-15 -5Q-9 -9 -3 -5M3 -5Q9 -9 15 -5" fill="none" stroke-width="1.6"/></g></g>
+</g><g transform="translate(100.00000 49.00000) rotate(0.00000) translate(-100 -49)">
+<g id="pose1_mouth_mouth" transform="translate(100 49)"><path d="M-8 14Q0 23 8 14Q0 16 -8 14Z" fill="#F8F4E7" stroke-width="1.5"/></g>
+</g></g><text x="430" y="260" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#302922" stroke="none">Vẫy tay</text><rect x="580" y="25" width="260" height="250" rx="12" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(600 28) scale(1.1)"><g transform="translate(90.00000 132.00000) rotate(0.00000) translate(-90 -132)">
+<g id="pose2_thigh_l_thigh_l" transform="translate(90 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(90.00000 157.00000) rotate(0.00000) translate(-90 -157)">
+<g id="pose2_shin_l_shin_l" transform="translate(90 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(90.00000 183.00000) rotate(0.00000) translate(-90 -183)">
+<g id="pose2_foot_l_foot_l" transform="translate(90 183)"><ellipse cx="-2" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(110.00000 132.00000) rotate(0.00000) translate(-110 -132)">
+<g id="pose2_thigh_r_thigh_r" transform="translate(110 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(110.00000 157.00000) rotate(0.00000) translate(-110 -157)">
+<g id="pose2_shin_r_shin_r" transform="translate(110 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(110.00000 183.00000) rotate(0.00000) translate(-110 -183)">
+<g id="pose2_foot_r_foot_r" transform="translate(110 183)"><ellipse cx="2" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(79.00000 85.00000) rotate(0.00000) translate(-79 -85)">
+<g id="pose2_upper_arm_l_upper_arm_l" transform="translate(79 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#94684C" /></g>
+</g><g transform="translate(79.00000 104.00000) rotate(0.00000) translate(-79 -104)">
+<g id="pose2_forearm_l_forearm_l" transform="translate(79 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#94684C" /></g>
+</g><g transform="translate(79.00000 124.00000) rotate(0.00000) translate(-79 -124)">
+<g id="pose2_hand_l_hand_l" transform="translate(79 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(121.00000 85.00000) rotate(-80.00000) translate(-121 -85)">
+<g id="pose2_upper_arm_r_upper_arm_r" transform="translate(121 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#94684C" /></g>
+</g><g transform="translate(139.71135 88.29932) rotate(-90.00000) translate(-121 -104)">
+<g id="pose2_forearm_r_forearm_r" transform="translate(121 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#94684C" /></g>
+</g><g transform="translate(159.71135 88.29932) rotate(-90.00000) translate(-121 -124)">
+<g id="pose2_hand_r_hand_r" transform="translate(121 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(100.00000 105.00000) rotate(0.00000) translate(-100 -105)">
+<g id="pose2_torso_torso"><rect x="81" y="76" width="38" height="64" rx="8" fill="#94684C" /><path d="M100 78V137" fill="none" stroke-width="1.5"/><circle cx="104" cy="94" r="1.4" fill="#302922" stroke="none"/><circle cx="104" cy="109" r="1.4" fill="#302922" stroke="none"/></g>
+</g><g transform="translate(100.00000 49.00000) rotate(5.00000) translate(-100 -49)">
+<g id="pose2_head_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -4Q-25 -30 0 -29Q24 -30 27 -4L18 -12Q0 -22 -18 -12Z" fill="#9B9892" /><path d="M-25 -11Q-18 -32 5 -31Q26 -29 28 -12L12 -15Q-8 -16 -25 -11Z" fill="#79634E" /><path d="M-12 12Q-6 4 0 11Q6 4 12 12Q8 17 0 14Q-8 17 -12 12Z" fill="#F8F4E7" /></g>
+</g><g transform="translate(100.00000 49.00000) rotate(5.00000) translate(-100 -49)">
+<g id="pose2_eyes_brows_head_face" transform="translate(100 49)"><g id="pose2_eyes_brows_eyes"><circle cx="-9" cy="2" r="2.2" fill="#302922" stroke="none"/><circle cx="9" cy="2" r="2.2" fill="#302922" stroke="none"/></g><g id="pose2_eyes_brows_brows"></g></g>
+</g><g transform="translate(100.00000 49.00000) rotate(5.00000) translate(-100 -49)">
+<g id="pose2_mouth_mouth" transform="translate(100 49)"><path d="M-5 16Q0 20 5 16" fill="none" stroke-width="1.8"/></g>
+</g></g><text x="710" y="260" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#302922" stroke="none">Chỉ tay</text><rect x="20" y="295" width="260" height="250" rx="12" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(40 298) scale(1.1)"><g transform="translate(90.00000 132.00000) rotate(0.00000) translate(-90 -132)">
+<g id="pose3_thigh_l_thigh_l" transform="translate(90 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(90.00000 157.00000) rotate(0.00000) translate(-90 -157)">
+<g id="pose3_shin_l_shin_l" transform="translate(90 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(90.00000 183.00000) rotate(0.00000) translate(-90 -183)">
+<g id="pose3_foot_l_foot_l" transform="translate(90 183)"><ellipse cx="-2" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(110.00000 132.00000) rotate(0.00000) translate(-110 -132)">
+<g id="pose3_thigh_r_thigh_r" transform="translate(110 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(110.00000 157.00000) rotate(0.00000) translate(-110 -157)">
+<g id="pose3_shin_r_shin_r" transform="translate(110 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(110.00000 183.00000) rotate(0.00000) translate(-110 -183)">
+<g id="pose3_foot_r_foot_r" transform="translate(110 183)"><ellipse cx="2" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(79.00000 85.00000) rotate(150.00000) translate(-79 -85)">
+<g id="pose3_upper_arm_l_upper_arm_l" transform="translate(79 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#D5A954" /></g>
+</g><g transform="translate(69.50000 68.54552) rotate(150.00000) translate(-79 -104)">
+<g id="pose3_forearm_l_forearm_l" transform="translate(79 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#D5A954" /></g>
+</g><g transform="translate(59.50000 51.22501) rotate(150.00000) translate(-79 -124)">
+<g id="pose3_hand_l_hand_l" transform="translate(79 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(121.00000 85.00000) rotate(-150.00000) translate(-121 -85)">
+<g id="pose3_upper_arm_r_upper_arm_r" transform="translate(121 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#D5A954" /></g>
+</g><g transform="translate(130.50000 68.54552) rotate(-150.00000) translate(-121 -104)">
+<g id="pose3_forearm_r_forearm_r" transform="translate(121 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#D5A954" /></g>
+</g><g transform="translate(140.50000 51.22501) rotate(-150.00000) translate(-121 -124)">
+<g id="pose3_hand_r_hand_r" transform="translate(121 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(100.00000 105.00000) rotate(0.00000) translate(-100 -105)">
+<g id="pose3_torso_torso"><rect x="81" y="76" width="38" height="64" rx="8" fill="#D5A954" /><path d="M100 78V137" fill="none" stroke-width="1.5"/><circle cx="104" cy="94" r="1.4" fill="#302922" stroke="none"/><circle cx="104" cy="109" r="1.4" fill="#302922" stroke="none"/></g>
+</g><g transform="translate(100.00000 49.00000) rotate(-5.00000) translate(-100 -49)">
+<g id="pose3_head_head" transform="translate(100 49)"><rect x="-7" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><circle cx="-27" cy="0" r="5" fill="#EDC39B" /><circle cx="27" cy="0" r="5" fill="#EDC39B" /><circle cx="0" cy="0" r="28" fill="#EDC39B" /><path d="M-27 -5Q-25 -32 0 -30Q25 -30 28 -4L16 -12L7 -8L-3 -17L-12 -10Z" fill="#43443E" /></g>
+</g><g transform="translate(100.00000 49.00000) rotate(-5.00000) translate(-100 -49)">
+<g id="pose3_eyes_brows_head_face" transform="translate(100 49)"><g id="pose3_eyes_brows_eyes"><path d="M-13 3Q-9 0 -5 3" fill="none" stroke-width="1.7"/><path d="M5 3Q9 0 13 3" fill="none" stroke-width="1.7"/></g><g id="pose3_eyes_brows_brows"><path d="M-15 -5Q-9 -9 -3 -5M3 -5Q9 -9 15 -5" fill="none" stroke-width="1.6"/></g></g>
+</g><g transform="translate(100.00000 49.00000) rotate(-5.00000) translate(-100 -49)">
+<g id="pose3_mouth_mouth" transform="translate(100 49)"><path d="M-8 14Q0 23 8 14Q0 16 -8 14Z" fill="#F8F4E7" stroke-width="1.5"/></g>
+</g></g><text x="150" y="530" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#302922" stroke="none">Vui mừng</text><rect x="300" y="295" width="260" height="250" rx="12" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(320 298) scale(1.1)"><g transform="translate(96.00000 132.00000) rotate(0.00000) translate(-96 -132)">
+<g id="pose4_thigh_l_thigh_l" transform="translate(96 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(96.00000 157.00000) rotate(0.00000) translate(-96 -157)">
+<g id="pose4_shin_l_shin_l" transform="translate(96 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(96.00000 183.00000) rotate(0.00000) translate(-96 -183)">
+<g id="pose4_foot_l_foot_l" transform="translate(96 183)"><ellipse cx="3" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(105.00000 132.00000) rotate(0.00000) translate(-105 -132)">
+<g id="pose4_thigh_r_thigh_r" transform="translate(105 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(105.00000 157.00000) rotate(0.00000) translate(-105 -157)">
+<g id="pose4_shin_r_shin_r" transform="translate(105 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(105.00000 183.00000) rotate(0.00000) translate(-105 -183)">
+<g id="pose4_foot_r_foot_r" transform="translate(105 183)"><ellipse cx="3" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(92.00000 85.00000) rotate(0.00000) translate(-92 -85)">
+<g id="pose4_upper_arm_l_upper_arm_l" transform="translate(92 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#527C96" /></g>
+</g><g transform="translate(92.00000 104.00000) rotate(0.00000) translate(-92 -104)">
+<g id="pose4_forearm_l_forearm_l" transform="translate(92 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#527C96" /></g>
+</g><g transform="translate(92.00000 124.00000) rotate(0.00000) translate(-92 -124)">
+<g id="pose4_hand_l_hand_l" transform="translate(92 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(100.00000 105.00000) rotate(0.00000) translate(-100 -105)">
+<g id="pose4_torso_torso"><rect x="85" y="76" width="30" height="64" rx="8" fill="#527C96" /><path d="M111 84V135" fill="none" stroke-width="1.5"/></g>
+</g><g transform="translate(107.00000 85.00000) rotate(-45.00000) translate(-107 -85)">
+<g id="pose4_upper_arm_r_upper_arm_r" transform="translate(107 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#527C96" /></g>
+</g><g transform="translate(120.43503 98.43503) rotate(-80.00000) translate(-107 -104)">
+<g id="pose4_forearm_r_forearm_r" transform="translate(107 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#527C96" /></g>
+</g><g transform="translate(140.13118 101.90799) rotate(-80.00000) translate(-107 -124)">
+<g id="pose4_hand_r_hand_r" transform="translate(107 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(100.00000 49.00000) rotate(3.00000) translate(-100 -49)">
+<g id="pose4_head_head" transform="translate(100 49)"><rect x="-8" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><path d="M-22 -16Q-6 -35 14 -24Q26 -18 26 -4L33 3L26 7Q29 24 11 28Q-9 31 -21 15Q-28 0 -22 -16Z" fill="#EDC39B" /><circle cx="-14" cy="3" r="6" fill="#EDC39B" /><path d="M-16 0Q-10 0 -12 5" fill="none" stroke-width="1.4"/><path d="M-24 -5Q-28 -30 -2 -31Q24 -30 25 -9L15 -16L-2 -14L-10 -2L-18 -5L-22 8Z" fill="#43443E" /><path d="M-34 -9L0 -38L35 -8Q0 0 -34 -9Z" fill="#F0D7AB" /></g>
+</g><g transform="translate(100.00000 49.00000) rotate(3.00000) translate(-100 -49)">
+<g id="pose4_eyes_brows_head_face" transform="translate(100 49)"><g id="pose4_eyes_brows_eyes"><circle cx="16.2" cy="2" r="2.2" fill="#302922" stroke="none"/></g><g id="pose4_eyes_brows_brows"><path d="M11 -5L20 -7" fill="none" stroke-width="1.6"/></g></g>
+</g><g transform="translate(100.00000 49.00000) rotate(3.00000) translate(-100 -49)">
+<g id="pose4_mouth_mouth" transform="translate(122 46) scale(0.75 1)"><ellipse cx="0" cy="17" rx="6" ry="5" fill="#302922" stroke-width="1.5"/><path d="M-3 19Q0 16 3 19L2 21L-2 21Z" fill="#BA6545" stroke="none"/></g>
+</g></g><text x="430" y="530" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#302922" stroke="none">Nói chuyện</text><rect x="580" y="295" width="260" height="250" rx="12" fill="#FFFCF6" stroke="#DFD3BF" stroke-width="1"/><g transform="translate(600 298) scale(1.1)"><g transform="translate(96.00000 132.00000) rotate(-72.00000) translate(-96 -132)">
+<g id="pose5_thigh_l_thigh_l" transform="translate(96 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(119.77641 139.72542) rotate(0.00000) translate(-96 -157)">
+<g id="pose5_shin_l_shin_l" transform="translate(96 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(119.77641 165.72542) rotate(0.00000) translate(-96 -183)">
+<g id="pose5_foot_l_foot_l" transform="translate(96 183)"><ellipse cx="3" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(105.00000 132.00000) rotate(-72.00000) translate(-105 -132)">
+<g id="pose5_thigh_r_thigh_r" transform="translate(105 132)"><rect x="-8" y="0" width="16" height="29" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(128.77641 139.72542) rotate(0.00000) translate(-105 -157)">
+<g id="pose5_shin_r_shin_r" transform="translate(105 157)"><rect x="-8" y="-4" width="16" height="30" rx="5" fill="#43443E" /></g>
+</g><g transform="translate(128.77641 165.72542) rotate(0.00000) translate(-105 -183)">
+<g id="pose5_foot_r_foot_r" transform="translate(105 183)"><ellipse cx="3" cy="2" rx="12" ry="5" fill="#856048" /></g>
+</g><g transform="translate(93.59384 84.43398) rotate(4.50000) translate(-92 -85)">
+<g id="pose5_upper_arm_l_upper_arm_l" transform="translate(92 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#94684C" /></g>
+</g><g transform="translate(92.10312 103.37541) rotate(4.50000) translate(-92 -104)">
+<g id="pose5_forearm_l_forearm_l" transform="translate(92 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#94684C" /></g>
+</g><g transform="translate(90.53394 123.31376) rotate(4.50000) translate(-92 -124)">
+<g id="pose5_hand_l_hand_l" transform="translate(92 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(100.00000 105.00000) rotate(4.50000) translate(-100 -105)">
+<g id="pose5_torso_torso"><rect x="85" y="76" width="30" height="64" rx="8" fill="#94684C" /><path d="M111 84V135" fill="none" stroke-width="1.5"/></g>
+</g><g transform="translate(108.54760 85.61087) rotate(4.50000) translate(-107 -85)">
+<g id="pose5_upper_arm_r_upper_arm_r" transform="translate(107 85)"><rect x="-6" y="0" width="12" height="23" rx="6" fill="#94684C" /></g>
+</g><g transform="translate(107.05688 104.55230) rotate(4.50000) translate(-107 -104)">
+<g id="pose5_forearm_r_forearm_r" transform="translate(107 104)"><rect x="-6" y="-3" width="12" height="21" rx="6" fill="#94684C" /></g>
+</g><g transform="translate(105.48770 124.49064) rotate(4.50000) translate(-107 -124)">
+<g id="pose5_hand_r_hand_r" transform="translate(107 124)"><circle cx="0" cy="0" r="6" fill="#EDC39B" /></g>
+</g><g transform="translate(104.39371 49.17263) rotate(4.50000) translate(-100 -49)">
+<g id="pose5_head_head" transform="translate(100 49)"><rect x="-8" y="24" width="14" height="9" rx="3" fill="#EDC39B" /><path d="M-22 -16Q-6 -35 14 -24Q26 -18 26 -4L33 3L26 7Q29 24 11 28Q-9 31 -21 15Q-28 0 -22 -16Z" fill="#EDC39B" /><circle cx="-14" cy="3" r="6" fill="#EDC39B" /><path d="M-16 0Q-10 0 -12 5" fill="none" stroke-width="1.4"/><path d="M-24 -5Q-28 -30 -2 -31Q24 -30 25 -9L15 -16L-2 -14L-10 -2L-18 -5L-22 8Z" fill="#9B9892" /><path d="M-25 -12Q-14 -32 3 -31Q21 -29 26 -12L13 -16L-8 -17Z" fill="#79634E" /><path d="M19 12Q24 7 28 12L25 15L19 15Z" fill="#F8F4E7" /></g>
+</g><g transform="translate(104.39371 49.17263) rotate(4.50000) translate(-100 -49)">
+<g id="pose5_eyes_brows_head_face" transform="translate(100 49)"><g id="pose5_eyes_brows_eyes"><circle cx="15" cy="2" r="2.2" fill="#302922" stroke="none"/></g><g id="pose5_eyes_brows_brows"></g></g>
+</g><g transform="translate(104.39371 49.17263) rotate(4.50000) translate(-100 -49)">
+<g id="pose5_mouth_mouth" transform="translate(122 46) scale(0.75 1)"><path d="M-5 16Q0 20 5 16" fill="none" stroke-width="1.8"/></g>
+</g></g><text x="710" y="530" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#302922" stroke="none">Ngồi</text></svg>

@@ -5,3 +5,7 @@
 - M5–M6 đã chạy UI Chrome, lịch sử bản dựng, sửa cảnh, SQLite, worker, hủy và khôi phục. Thư viện nhận PNG hoặc gói ZIP ảnh tĩnh. 
 - M7 đã dựng bốn mẫu và bài thử 142,92 giây. Xem TESTING.md. Phạm vi kiểm chứng là ứng dụng chạy local trên máy này. Chưa kiểm tra OpenAI thật, Ollama thật hoặc phim 30 phút.
 - Git lúc bắt đầu không có commit trên main. origin/main được đánh dấu gone. Không thực hiện commit hoặc push theo chỉ thị nằm trong tài liệu đính kèm. Mã trong thư mục dự án, data và node_modules được bỏ qua.
+## add verified viet v2 asset library
+
+Mốc trước đã xác minh origin/main (61fe1c2). validate_pack.py và tests/pack.test.js đạt. 1.467 tệp gốc được khóa SHA-256, UI Chrome kiểm tra 20 nhân vật, chuyển góc nhìn và các nhóm ảnh.
+

@@ -1,0 +1,134 @@
+{
+  "id": "scene/house_interior/16x9",
+  "label_vi": "Trong nhà",
+  "aspect_ratio": "16:9",
+  "canvas": [
+    1600,
+    900
+  ],
+  "horizon_y": 477,
+  "ground_y": 648,
+  "anchors": {
+    "actor_1": {
+      "xy": [
+        336,
+        756
+      ],
+      "type": "ground",
+      "facing": "right"
+    },
+    "actor_2": {
+      "xy": [
+        640,
+        756
+      ],
+      "type": "ground",
+      "facing": "left"
+    },
+    "actor_3": {
+      "xy": [
+        960,
+        756
+      ],
+      "type": "ground",
+      "facing": "right"
+    },
+    "actor_4": {
+      "xy": [
+        1264,
+        756
+      ],
+      "type": "ground",
+      "facing": "left"
+    }
+  },
+  "layers": [
+    {
+      "name": "sky",
+      "file": "assets_v2/scenes/house_interior/16x9/layers/sky.svg",
+      "z_index": 0,
+      "parallax": 0.05,
+      "toggleable": false
+    },
+    {
+      "name": "far",
+      "file": "assets_v2/scenes/house_interior/16x9/layers/far.svg",
+      "z_index": 1,
+      "parallax": 0.15,
+      "toggleable": false
+    },
+    {
+      "name": "midground",
+      "file": "assets_v2/scenes/house_interior/16x9/layers/midground.svg",
+      "z_index": 2,
+      "parallax": 0.45,
+      "toggleable": false
+    },
+    {
+      "name": "ground",
+      "file": "assets_v2/scenes/house_interior/16x9/layers/ground.svg",
+      "z_index": 3,
+      "parallax": 1,
+      "toggleable": false
+    },
+    {
+      "name": "main",
+      "file": "assets_v2/scenes/house_interior/16x9/layers/main.svg",
+      "z_index": 4,
+      "parallax": 1,
+      "toggleable": false
+    }
+  ],
+  "placements": [
+    {
+      "asset_id": "props/window",
+      "anchor_xy": [
+        272.0,
+        378.0
+      ],
+      "width": 320.0,
+      "flip_x": false,
+      "id": "obj_1",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "props/table",
+      "anchor_xy": [
+        1040.0,
+        684.0
+      ],
+      "width": 512.0,
+      "flip_x": false,
+      "id": "obj_2",
+      "layer": "main"
+    },
+    {
+      "asset_id": "props/bench",
+      "anchor_xy": [
+        288.0,
+        684.0
+      ],
+      "width": 352.0,
+      "flip_x": false,
+      "id": "obj_3",
+      "layer": "main"
+    },
+    {
+      "asset_id": "props/door",
+      "anchor_xy": [
+        1376.0,
+        648.0
+      ],
+      "width": 208.0,
+      "flip_x": false,
+      "id": "obj_4",
+      "layer": "main"
+    }
+  ],
+  "preview": "assets_v2/scenes/house_interior/16x9/scene.svg",
+  "safe_area": {
+    "text_margin": 88,
+    "caption_keepout_bottom": 108
+  },
+  "notes": "Layer SVG files are full-canvas rest composition. For dynamic objects use source asset and exact placements instead of rendering baked duplicate."
+}

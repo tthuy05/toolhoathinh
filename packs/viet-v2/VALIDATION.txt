@@ -1,0 +1,22 @@
+PASS: legacy SHA-256, asset paths, rig hierarchy, expressions/mouths, scenes, keyframe timelines, SVG XML and unique ids.
+{
+  "legacy_assets": 25,
+  "characters": 20,
+  "character_views": 60,
+  "rig_layers": 926,
+  "expressions_per_visible_view": 12,
+  "mouth_shapes_per_visible_view": 11,
+  "new_animals": 11,
+  "new_props": 30,
+  "new_buildings": 5,
+  "new_plants": 5,
+  "new_effects": 11,
+  "motion_templates": 14,
+  "scene_templates": 15,
+  "scene_layouts": 30
+}
+PASS: 123 selected SVGs (character fronts, sample angles, all scene layouts, animals, props, buildings, plants, effects, 3 composed demos) rendered to PNG using Inkscape.
+PASS: 12 rest-view reconstructions of the original four characters from separate rig layers, compared to composite PNG (RGB + alpha).
+PASS: static pose examples and face expression overlays rendered.
+Manual inspection: character sheets, angles, major scene layouts, props, animals, plants, effects and demo compositions checked, and clipping/occlusion fixes applied.
+Not tested: integration into the user's application, live Godot movement, audio and video export. Motion recipe values require runtime adaptation and visual QA in the actual engine.

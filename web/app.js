@@ -686,9 +686,74 @@ async function settings() {
   on("stop", () => toggle(false));
   $("#doctor").textContent = JSON.stringify(await api("doctor"), null, 2);
 }
-function library() {
+async function library() {
+  const { items } = await api("library");
+  if (location.hash !== "#assets") return;
+  const groups = [...new Set(items.map((x) => x.group))];
   main.innerHTML =
-    '<h1>Thư viện</h1><div class="row">' +
+    '<div class="row between"><h1>Thư viện · Việt 2D V2</h1>' +
+    button("original", "Thư viện cũ và ảnh nhập") +
+    '</div><div class="row">' +
+    select("kind", groups, groups[0], "") +
+    '<input id="search" placeholder="Tên hoặc từ khóa"><small id="summary"></small></div><div class="cards viet"></div>';
+  on("original", originalLibrary);
+  function show() {
+    const group = val("kind"),
+      query = $("#search").value.toLowerCase();
+    const subset = items.filter(
+      (x) =>
+        x.group === group &&
+        [x.id, x.label, x.detail].join(" ").toLowerCase().includes(query),
+    );
+    $("#summary").textContent = subset.length + " mục";
+    $(".cards").innerHTML = subset
+      .map((x) => {
+        const views =
+          x.group === "Bối cảnh"
+            ? ["16:9", "9:16"]
+            : ["Trước", "Nghiêng", "Sau"];
+        return (
+          '<div class="panel"><img loading="lazy" alt="' +
+          esc(x.label) +
+          '" src="/viet/' +
+          items.indexOf(x) +
+          '/0"><strong>' +
+          esc(x.label) +
+          "</strong><br><small>" +
+          esc(x.id) +
+          "<br>" +
+          esc(x.detail) +
+          "</small>" +
+          (x.files.length > 1
+            ? '<div class="row">' +
+              x.files
+                .map(
+                  (f, i) =>
+                    '<button data-view="' + i + '">' + views[i] + "</button>",
+                )
+                .join("") +
+              "</div>"
+            : "") +
+          "</div>"
+        );
+      })
+      .join("");
+    all("[data-view]").forEach(
+      (el) =>
+        (el.onclick = () => {
+          const image = el.closest(".panel").querySelector("img");
+          image.src = image.src.slice(0, -1) + el.dataset.view;
+        }),
+    );
+  }
+  $("#search").oninput = $("[name=kind]").onchange = show;
+  show();
+}
+function originalLibrary() {
+  main.innerHTML =
+    '<div class="row between"><h1>Thư viện cũ</h1>' +
+    button("viet", "Việt 2D V2") +
+    '</div><div class="row">' +
     select(
       "kind",
       ["Nhân vật", "Bối cảnh", "Đạo cụ", "Hành động", "Âm thanh", "Ảnh nhập"],
@@ -696,6 +761,7 @@ function library() {
       "",
     ) +
     '<input id="search" placeholder="Tìm theo tên"><label class="btn">Nhập PNG / ZIP<input hidden type="file" id="pack" accept=".png,.zip"></label></div><p class="muted">Rig và âm thanh nguyên bản · Biểu tượng hệ thống Segoe UI Emoji · Ảnh nhập là lớp tĩnh</p><div class="cards"></div>';
+  on("viet", library);
   function update() {
     clearInterval(timer);
     let k = $("[name=kind]").selectedIndex,

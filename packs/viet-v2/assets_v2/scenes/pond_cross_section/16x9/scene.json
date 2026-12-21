@@ -1,0 +1,335 @@
+{
+  "id": "scene/pond_cross_section/16x9",
+  "label_vi": "Ao cá cắt lớp",
+  "aspect_ratio": "16:9",
+  "canvas": [
+    1600,
+    900
+  ],
+  "horizon_y": 477,
+  "ground_y": 513,
+  "anchors": {
+    "actor_1": {
+      "xy": [
+        208,
+        513
+      ],
+      "type": "ground",
+      "facing": "right"
+    },
+    "actor_2": {
+      "xy": [
+        320,
+        513
+      ],
+      "type": "ground",
+      "facing": "left"
+    },
+    "actor_3": {
+      "xy": [
+        1280,
+        513
+      ],
+      "type": "ground",
+      "facing": "right"
+    },
+    "actor_4": {
+      "xy": [
+        1392,
+        513
+      ],
+      "type": "ground",
+      "facing": "left"
+    },
+    "pond_center": {
+      "xy": [
+        800,
+        657
+      ],
+      "type": "diagram"
+    }
+  },
+  "layers": [
+    {
+      "name": "sky",
+      "file": "assets_v2/scenes/pond_cross_section/16x9/layers/sky.svg",
+      "z_index": 0,
+      "parallax": 0.05,
+      "toggleable": false
+    },
+    {
+      "name": "far",
+      "file": "assets_v2/scenes/pond_cross_section/16x9/layers/far.svg",
+      "z_index": 1,
+      "parallax": 0.15,
+      "toggleable": false
+    },
+    {
+      "name": "midground",
+      "file": "assets_v2/scenes/pond_cross_section/16x9/layers/midground.svg",
+      "z_index": 2,
+      "parallax": 0.45,
+      "toggleable": false
+    },
+    {
+      "name": "ground",
+      "file": "assets_v2/scenes/pond_cross_section/16x9/layers/ground.svg",
+      "z_index": 3,
+      "parallax": 1,
+      "toggleable": false
+    },
+    {
+      "name": "main",
+      "file": "assets_v2/scenes/pond_cross_section/16x9/layers/main.svg",
+      "z_index": 4,
+      "parallax": 1,
+      "toggleable": false
+    },
+    {
+      "name": "diagram",
+      "file": "assets_v2/scenes/pond_cross_section/16x9/layers/diagram.svg",
+      "z_index": 5,
+      "parallax": 1,
+      "toggleable": true
+    }
+  ],
+  "placements": [
+    {
+      "asset_id": "legacy/effects/cloud",
+      "anchor_xy": [
+        272.0,
+        117.0
+      ],
+      "width": 240.0,
+      "flip_x": false,
+      "id": "obj_1",
+      "layer": "sky"
+    },
+    {
+      "asset_id": "legacy/effects/cloud",
+      "anchor_xy": [
+        880.0,
+        76.5
+      ],
+      "width": 176.0,
+      "flip_x": false,
+      "id": "obj_2",
+      "layer": "sky"
+    },
+    {
+      "asset_id": "legacy/effects/cloud",
+      "anchor_xy": [
+        1200.0,
+        198.0
+      ],
+      "width": 144.0,
+      "flip_x": false,
+      "id": "obj_3",
+      "layer": "sky"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        160.0,
+        499.5
+      ],
+      "width": 368.0,
+      "flip_x": false,
+      "id": "obj_4",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        480.0,
+        499.5
+      ],
+      "width": 368.0,
+      "flip_x": false,
+      "id": "obj_5",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        800.0,
+        499.5
+      ],
+      "width": 368.0,
+      "flip_x": false,
+      "id": "obj_6",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        1120.0,
+        499.5
+      ],
+      "width": 368.0,
+      "flip_x": false,
+      "id": "obj_7",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        1440.0,
+        499.5
+      ],
+      "width": 368.0,
+      "flip_x": false,
+      "id": "obj_8",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "animals/fish_silver",
+      "anchor_xy": [
+        656.0,
+        612.0
+      ],
+      "width": 160.0,
+      "flip_x": true,
+      "id": "obj_9",
+      "layer": "diagram"
+    },
+    {
+      "asset_id": "animals/fish_carp",
+      "anchor_xy": [
+        880.0,
+        657.0
+      ],
+      "width": 184.0,
+      "flip_x": false,
+      "id": "obj_10",
+      "layer": "diagram"
+    },
+    {
+      "asset_id": "animals/fish_silver",
+      "anchor_xy": [
+        752.0,
+        729.0
+      ],
+      "width": 144.0,
+      "flip_x": true,
+      "id": "obj_11",
+      "layer": "diagram"
+    },
+    {
+      "asset_id": "animals/fish_carp",
+      "anchor_xy": [
+        1024.0,
+        594.0
+      ],
+      "width": 136.0,
+      "flip_x": false,
+      "id": "obj_12",
+      "layer": "diagram"
+    },
+    {
+      "asset_id": "effects/bubbles",
+      "anchor_xy": [
+        848.0,
+        684.0
+      ],
+      "width": 336.0,
+      "flip_x": false,
+      "id": "obj_13",
+      "layer": "diagram"
+    },
+    {
+      "asset_id": "plants/lotus",
+      "anchor_xy": [
+        432.0,
+        531.0
+      ],
+      "width": 208.0,
+      "flip_x": false,
+      "id": "obj_14",
+      "layer": "main"
+    },
+    {
+      "asset_id": "plants/lotus",
+      "anchor_xy": [
+        1184.0,
+        522.0
+      ],
+      "width": 160.0,
+      "flip_x": false,
+      "id": "obj_15",
+      "layer": "main"
+    },
+    {
+      "asset_id": "plants/areca_detailed",
+      "anchor_xy": [
+        192.0,
+        513.0
+      ],
+      "width": 224.0,
+      "flip_x": false,
+      "id": "obj_16",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "plants/banana_detailed",
+      "anchor_xy": [
+        1408.0,
+        513.0
+      ],
+      "width": 320.0,
+      "flip_x": false,
+      "id": "obj_17",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "buildings/house_detailed",
+      "anchor_xy": [
+        208.0,
+        513.0
+      ],
+      "width": 368.0,
+      "flip_x": false,
+      "id": "obj_18",
+      "layer": "main"
+    },
+    {
+      "asset_id": "animals/duck",
+      "anchor_xy": [
+        608.0,
+        535.5
+      ],
+      "width": 192.0,
+      "flip_x": false,
+      "id": "obj_19",
+      "layer": "main"
+    },
+    {
+      "asset_id": "animals/duckling",
+      "anchor_xy": [
+        784.0,
+        534.6
+      ],
+      "width": 120.0,
+      "flip_x": false,
+      "id": "obj_20",
+      "layer": "main"
+    },
+    {
+      "asset_id": "animals/duckling",
+      "anchor_xy": [
+        944.0,
+        534.6
+      ],
+      "width": 120.0,
+      "flip_x": false,
+      "id": "obj_21",
+      "layer": "main"
+    }
+  ],
+  "preview": "assets_v2/scenes/pond_cross_section/16x9/scene.svg",
+  "safe_area": {
+    "text_margin": 88,
+    "caption_keepout_bottom": 108
+  },
+  "notes": "Layer SVG files are full-canvas rest composition. For dynamic objects use source asset and exact placements instead of rendering baked duplicate."
+}

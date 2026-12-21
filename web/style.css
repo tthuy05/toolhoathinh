@@ -361,3 +361,16 @@ hr {
 .tile:focus-within {
   outline: 2px solid #8c7ffd;
 }
+.cards.viet img {
+  object-fit: contain;
+  background: #faf5e9;
+  aspect-ratio: 1.35;
+}
+.viet .row {
+  gap: 5px;
+  margin: 12px 0 0;
+}
+.viet button {
+  font-size: 13px;
+  padding: 5px 8px;
+}

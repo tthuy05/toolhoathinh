@@ -1,0 +1,15 @@
+# Nhiệm vụ trực tiếp cho Codex hoặc Antigravity
+
+Hãy sản xuất **một video MP4 hoàn chỉnh**, không xây dựng phần mềm. Chủ đề: Tại sao ông bà ta trồng cau trước nhà, chuối sau nhà?
+
+Đọc `AGENTS.md` và `STORYBOARD_01.md`, dùng `ASSETS.json` để chọn đúng các SVG trong `assets/`. `PREVIEW.png` và `SCENES_PREVIEW.png` là hình tham khảo nhanh. Không tạo lại bộ asset hoặc phân tích toàn bộ mã nguồn. Nếu đã có pipeline render phù hợp trên máy thì tận dụng; nếu chưa có, chỉ tạo các tệp dựng cần cho video này, chẳng hạn Remotion/FFmpeg. Giữ nguyên nhận diện các nhân vật, màu và nét vẽ.
+
+Thực hiện xuyên suốt:
+1. Kiểm tra kịch bản và nguồn trong storyboard; điều chỉnh nếu cần nhưng không thêm số liệu vô căn cứ. Tạo lời dẫn tiếng Việt khoảng 100–125 giây, không dưới 90 giây và không quá 150 giây đối với video thử. Các video sau có thể dài đến 300 giây.
+2. Tạo giọng đọc local nếu có công cụ và model phù hợp giấy phép; không dùng API trả phí khi chưa được phép. Căn thời lượng cảnh theo audio thực tế. Nếu chưa có giọng đọc khả dụng, hoàn thành bản nháp có phụ đề, ghi rõ audio còn thiếu và cách tiếp tục, không tự gắn nhãn hoàn chỉnh.
+3. Dựng từng cảnh bằng SVG có group riêng. Dùng cùng mascot và asset từ thư viện; chỉ thêm vật thể mới nếu nội dung đòi hỏi. Chuyển động tay, đầu, miệng, cây, gió và camera theo lời kể. Không trình chiếu ảnh tĩnh zoom qua lại. Giữ hướng gió và trước/sau nhà nhất quán.
+4. Thêm phụ đề tiếng Việt đúng chính tả, có thể đọc trên màn hình điện thoại. Thêm hiệu ứng âm thanh môi trường hoặc nhạc nền hợp pháp nếu có; ưu tiên giọng đọc rõ.
+5. Render preview 540 x 960, kiểm tra các mốc cảnh chính và ít nhất một đoạn chuyển động. Sửa cảnh lỗi, tránh render lại tài nguyên không đổi. Sau khi đạt yêu cầu, render final H.264 MP4 1080 x 1920, 30 fps, AAC nếu có giọng đọc. Kiểm tra bằng ffprobe: duration, resolution, FPS, audio track; kiểm tra hình ảnh, chữ, tiếng và sai lệch đồng bộ.
+6. Lưu `output/video_01.mp4`, `output/thumbnail.png`, `output/caption.md`, `output/sources.md`, `output/script.md`, `output/subtitles.srt` và các tệp dựng cần thiết. Lưu tiến độ thật vào `PROGRESS.md`. Không tạo file giả hoặc báo hoàn thành nếu chưa có sản phẩm kiểm chứng được.
+
+Tiếp tục đến khi video đạt yêu cầu hoặc gặp blocker thực sự (quyền truy cập, quota, thiếu model/giọng đọc bắt buộc). Không dừng để hỏi sau mỗi cảnh hoặc công việc nhỏ. Khi bắt đầu phiên sau, đọc `PROGRESS.md` và chỉ mở file liên quan đến công việc còn dở. Không thay đổi bộ nhận diện vì muốn video này trông khác. Ưu tiên hình ảnh rõ nghĩa, chuyển động mượt và chất lượng lời kể, tiết kiệm thời gian/token bằng tái sử dụng asset.

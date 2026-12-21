@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none" stroke="#302922" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g id="layer_sky"><rect x="0" y="0" width="1600" height="900" rx="0" fill="#A9D8EC" stroke="none"/><rect x="0" y="0" width="1600" height="900" rx="0" fill="#C3D8E2" stroke="none"/><g id="obj_1" transform="translate(272.00 117.00) scale(1.26316 1.26316) translate(-95 -42)" stroke-width="2.5">
+<path id="obj_1_cloud" d="M21 70Q0 68 10 46Q19 32 40 35Q45 7 75 10Q103 5 115 29Q141 14 157 39Q186 35 182 59Q178 70 163 70Z" fill="#F8F4E7"/>
+</g><g id="obj_2" transform="translate(880.00 76.50) scale(0.92632 0.92632) translate(-95 -42)" stroke-width="2.5">
+<path id="obj_2_cloud" d="M21 70Q0 68 10 46Q19 32 40 35Q45 7 75 10Q103 5 115 29Q141 14 157 39Q186 35 182 59Q178 70 163 70Z" fill="#F8F4E7"/>
+</g><g id="obj_3" transform="translate(1200.00 198.00) scale(0.75789 0.75789) translate(-95 -42)" stroke-width="2.5">
+<path id="obj_3_cloud" d="M21 70Q0 68 10 46Q19 32 40 35Q45 7 75 10Q103 5 115 29Q141 14 157 39Q186 35 182 59Q178 70 163 70Z" fill="#F8F4E7"/>
+</g></g>
+</svg>

@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="160" height="130" fill="none" stroke="#302922" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<g id="greens"><circle cx="45" cy="43" r="21" fill="#609449" /><circle cx="78" cy="35" r="25" fill="#91AF61" /><circle cx="110" cy="48" r="22" fill="#406C3D" /><path d="M39 48L58 99L69 47Z" fill="#BA6545" /><path d="M99 41L82 90L119 85Z" fill="#D99B42" /></g><path d="M20 61L41 116L119 116L140 61Z" fill="#D4B37F" /><ellipse cx="80" cy="61" rx="60" ry="12" fill="none" /><path d="M38 89H122M31 77H129M53 68L68 116M79 68L80 116M106 68L92 116" fill="none" stroke-width="1.5"/>
+</svg>

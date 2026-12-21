@@ -1,0 +1,152 @@
+{
+  "id": "scene/classroom/9x16",
+  "label_vi": "Lớp học",
+  "aspect_ratio": "9:16",
+  "canvas": [
+    900,
+    1600
+  ],
+  "horizon_y": 880,
+  "ground_y": 1104,
+  "anchors": {
+    "actor_1": {
+      "xy": [
+        189,
+        1296
+      ],
+      "type": "ground",
+      "facing": "right"
+    },
+    "actor_2": {
+      "xy": [
+        360,
+        1296
+      ],
+      "type": "ground",
+      "facing": "left"
+    },
+    "actor_3": {
+      "xy": [
+        540,
+        1296
+      ],
+      "type": "ground",
+      "facing": "right"
+    },
+    "actor_4": {
+      "xy": [
+        711,
+        1296
+      ],
+      "type": "ground",
+      "facing": "left"
+    }
+  },
+  "layers": [
+    {
+      "name": "sky",
+      "file": "assets_v2/scenes/classroom/9x16/layers/sky.svg",
+      "z_index": 0,
+      "parallax": 0.05,
+      "toggleable": false
+    },
+    {
+      "name": "far",
+      "file": "assets_v2/scenes/classroom/9x16/layers/far.svg",
+      "z_index": 1,
+      "parallax": 0.15,
+      "toggleable": false
+    },
+    {
+      "name": "midground",
+      "file": "assets_v2/scenes/classroom/9x16/layers/midground.svg",
+      "z_index": 2,
+      "parallax": 0.45,
+      "toggleable": false
+    },
+    {
+      "name": "ground",
+      "file": "assets_v2/scenes/classroom/9x16/layers/ground.svg",
+      "z_index": 3,
+      "parallax": 1,
+      "toggleable": false
+    },
+    {
+      "name": "main",
+      "file": "assets_v2/scenes/classroom/9x16/layers/main.svg",
+      "z_index": 4,
+      "parallax": 1,
+      "toggleable": false
+    },
+    {
+      "name": "foreground",
+      "file": "assets_v2/scenes/classroom/9x16/layers/foreground.svg",
+      "z_index": 6,
+      "parallax": 1.14,
+      "toggleable": false
+    }
+  ],
+  "placements": [
+    {
+      "asset_id": "props/window",
+      "anchor_xy": [
+        153.0,
+        672.0
+      ],
+      "width": 180.0,
+      "flip_x": false,
+      "id": "obj_1",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "props/blackboard",
+      "anchor_xy": [
+        531.0,
+        880.0
+      ],
+      "width": 504.0,
+      "flip_x": false,
+      "id": "obj_2",
+      "layer": "main"
+    },
+    {
+      "asset_id": "props/table",
+      "anchor_xy": [
+        180.0,
+        1184.0
+      ],
+      "width": 234.0,
+      "flip_x": false,
+      "id": "obj_3",
+      "layer": "main"
+    },
+    {
+      "asset_id": "props/bench",
+      "anchor_xy": [
+        729.0,
+        1456.0
+      ],
+      "width": 270.0,
+      "flip_x": false,
+      "id": "obj_4",
+      "layer": "foreground"
+    },
+    {
+      "asset_id": "props/closed_book",
+      "anchor_xy": [
+        180.0,
+        1069.83
+      ],
+      "width": 70.2,
+      "flip_x": false,
+      "id": "obj_5",
+      "layer": "main"
+    }
+  ],
+  "preview": "assets_v2/scenes/classroom/9x16/scene.svg",
+  "safe_area": {
+    "text_margin": 50,
+    "caption_keepout_bottom": 192
+  },
+  "notes": "Layer SVG files are full-canvas rest composition. For dynamic objects use source asset and exact placements instead of rendering baked duplicate."
+}

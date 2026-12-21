@@ -10,6 +10,7 @@ import { refine, allowed } from "./lib/provider.js";
 import { assets, readScript } from "./lib/import.js";
 import { speech, sampleEffect, effects } from "./lib/audio.js";
 import { stage } from "./lib/art.js";
+import { library, revision, svg } from "./lib/v2/pack.js";
 import { diagnose } from "./doctor.js";
 import { z } from "zod";
 const port = Number(process.env.STUDIO_PORT || 4173),
@@ -127,6 +128,13 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json({ limit: "2mb" }), express.static("web"));
+const items = library();
+app.get("/api/library", (req, res) => res.json({ revision, items }));
+app.get("/viet/:index/:view", (req, res) => {
+  const file = items[Number(req.params.index)]?.files[Number(req.params.view)];
+  if (!file) return res.sendStatus(404);
+  res.type("image/svg+xml").send(svg(file));
+});
 app.get("/api/config", (req, res) =>
   res.json({
     catalog,
@@ -214,15 +222,13 @@ function job(req) {
 }
 app.get("/api/jobs", (req, res) =>
   res.json(
-    [...jobs.values()]
-      .reverse()
-      .map(({ id, o, status, history, date }) => ({
-        id,
-        title: o.title,
-        status,
-        last: history[0],
-        date,
-      })),
+    [...jobs.values()].reverse().map(({ id, o, status, history, date }) => ({
+      id,
+      title: o.title,
+      status,
+      last: history[0],
+      date,
+    })),
   ),
 );
 app.get("/api/jobs/:id", (req, res) => {
@@ -350,14 +356,12 @@ app.get("/file/:id/:rev/:name", (req, res) => {
   res.sendFile(path.resolve(root(j), rev, name));
 });
 app.use((e, req, res, next) =>
-  res
-    .status(400)
-    .json({
-      error:
-        e instanceof z.ZodError
-          ? "Thông số không hợp lệ. Kiểm tra kịch bản và các lựa chọn."
-          : e.message.slice(0, 280),
-    }),
+  res.status(400).json({
+    error:
+      e instanceof z.ZodError
+        ? "Thông số không hợp lệ. Kiểm tra kịch bản và các lựa chọn."
+        : e.message.slice(0, 280),
+  }),
 );
 app.listen(port, "127.0.0.1", () => {
   console.log("http://" + host);

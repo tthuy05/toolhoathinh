@@ -2,7 +2,9 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { catalog, plan } from "./lib/plan.js";
 import { effects } from "./lib/audio.js";
-for (let dir of [".", "web", "lib", "tests"])
+import { validate } from "./lib/v2/pack.js";
+console.log(validate());
+for (let dir of [".", "web", "lib", "lib/v2", "tests"])
   for (let f of fs.readdirSync(dir).filter((x) => x.endsWith(".js")))
     execFileSync(process.execPath, ["--check", dir + "/" + f], {
       windowsHide: true,

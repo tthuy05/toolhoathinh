@@ -1,0 +1,240 @@
+{
+  "id": "scene/root_cross_section/9x16",
+  "label_vi": "Rễ cây và đất",
+  "aspect_ratio": "9:16",
+  "canvas": [
+    900,
+    1600
+  ],
+  "horizon_y": 880,
+  "ground_y": 848,
+  "anchors": {
+    "actor_1": {
+      "xy": [
+        126,
+        848
+      ],
+      "type": "ground",
+      "facing": "right"
+    },
+    "actor_2": {
+      "xy": [
+        198,
+        848
+      ],
+      "type": "ground",
+      "facing": "left"
+    },
+    "actor_3": {
+      "xy": [
+        702,
+        848
+      ],
+      "type": "ground",
+      "facing": "right"
+    },
+    "actor_4": {
+      "xy": [
+        792,
+        848
+      ],
+      "type": "ground",
+      "facing": "left"
+    }
+  },
+  "layers": [
+    {
+      "name": "sky",
+      "file": "assets_v2/scenes/root_cross_section/9x16/layers/sky.svg",
+      "z_index": 0,
+      "parallax": 0.05,
+      "toggleable": false
+    },
+    {
+      "name": "far",
+      "file": "assets_v2/scenes/root_cross_section/9x16/layers/far.svg",
+      "z_index": 1,
+      "parallax": 0.15,
+      "toggleable": false
+    },
+    {
+      "name": "midground",
+      "file": "assets_v2/scenes/root_cross_section/9x16/layers/midground.svg",
+      "z_index": 2,
+      "parallax": 0.45,
+      "toggleable": false
+    },
+    {
+      "name": "ground",
+      "file": "assets_v2/scenes/root_cross_section/9x16/layers/ground.svg",
+      "z_index": 3,
+      "parallax": 1,
+      "toggleable": false
+    },
+    {
+      "name": "main",
+      "file": "assets_v2/scenes/root_cross_section/9x16/layers/main.svg",
+      "z_index": 4,
+      "parallax": 1,
+      "toggleable": false
+    },
+    {
+      "name": "diagram",
+      "file": "assets_v2/scenes/root_cross_section/9x16/layers/diagram.svg",
+      "z_index": 5,
+      "parallax": 1,
+      "toggleable": true
+    }
+  ],
+  "placements": [
+    {
+      "asset_id": "legacy/effects/cloud",
+      "anchor_xy": [
+        153.0,
+        208.0
+      ],
+      "width": 135.0,
+      "flip_x": false,
+      "id": "obj_1",
+      "layer": "sky"
+    },
+    {
+      "asset_id": "legacy/effects/cloud",
+      "anchor_xy": [
+        495.0,
+        136.0
+      ],
+      "width": 99.0,
+      "flip_x": false,
+      "id": "obj_2",
+      "layer": "sky"
+    },
+    {
+      "asset_id": "legacy/effects/cloud",
+      "anchor_xy": [
+        675.0,
+        352.0
+      ],
+      "width": 81.0,
+      "flip_x": false,
+      "id": "obj_3",
+      "layer": "sky"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        90.0,
+        824.0
+      ],
+      "width": 207.0,
+      "flip_x": false,
+      "id": "obj_4",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        270.0,
+        824.0
+      ],
+      "width": 207.0,
+      "flip_x": false,
+      "id": "obj_5",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        450.0,
+        824.0
+      ],
+      "width": 207.0,
+      "flip_x": false,
+      "id": "obj_6",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        630.0,
+        824.0
+      ],
+      "width": 207.0,
+      "flip_x": false,
+      "id": "obj_7",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "legacy/buildings/fence",
+      "anchor_xy": [
+        810.0,
+        824.0
+      ],
+      "width": 207.0,
+      "flip_x": false,
+      "id": "obj_8",
+      "layer": "midground"
+    },
+    {
+      "asset_id": "plants/areca_detailed",
+      "anchor_xy": [
+        324.0,
+        848.0
+      ],
+      "width": 153.0,
+      "flip_x": false,
+      "id": "obj_9",
+      "layer": "main"
+    },
+    {
+      "asset_id": "plants/banana_detailed",
+      "anchor_xy": [
+        594.0,
+        848.0
+      ],
+      "width": 234.0,
+      "flip_x": false,
+      "id": "obj_10",
+      "layer": "main"
+    },
+    {
+      "asset_id": "effects/root_system",
+      "anchor_xy": [
+        324.0,
+        848.0
+      ],
+      "width": 252.0,
+      "flip_x": false,
+      "id": "obj_11",
+      "layer": "diagram"
+    },
+    {
+      "asset_id": "effects/root_system",
+      "anchor_xy": [
+        594.0,
+        848.0
+      ],
+      "width": 306.0,
+      "flip_x": false,
+      "id": "obj_12",
+      "layer": "diagram"
+    },
+    {
+      "asset_id": "effects/arrow_down",
+      "anchor_xy": [
+        432.0,
+        1120.0
+      ],
+      "width": 45.0,
+      "flip_x": false,
+      "id": "obj_13",
+      "layer": "diagram"
+    }
+  ],
+  "preview": "assets_v2/scenes/root_cross_section/9x16/scene.svg",
+  "safe_area": {
+    "text_margin": 50,
+    "caption_keepout_bottom": 192
+  },
+  "notes": "Layer SVG files are full-canvas rest composition. For dynamic objects use source asset and exact placements instead of rendering baked duplicate."
+}
