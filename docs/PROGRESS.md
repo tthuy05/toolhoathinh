@@ -9,3 +9,7 @@
 
 Mốc trước đã xác minh origin/main (61fe1c2). validate_pack.py và tests/pack.test.js đạt. 1.467 tệp gốc được khóa SHA-256, UI Chrome kiểm tra 20 nhân vật, chuyển góc nhìn và các nhóm ảnh.
 
+## add locked identities and articulated svg rigs
+
+Mốc trước đã xác minh origin/main (b83bfd4). tests/rig.test.js đạt 3/3. So 60 tư thế nghỉ với composite, sai lệch trung bình lớn nhất 0,000119 trên thang kênh 0–255. Kiểm tra mirror tay và ID gốc.
+
