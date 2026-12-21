@@ -13,3 +13,7 @@ Mốc trước đã xác minh origin/main (61fe1c2). validate_pack.py và tests/
 
 Mốc trước đã xác minh origin/main (b83bfd4). tests/rig.test.js đạt 3/3. So 60 tư thế nghỉ với composite, sai lệch trung bình lớn nhất 0,000119 trên thang kênh 0–255. Kiểm tra mirror tay và ID gốc.
 
+## animate joints and sync faces to speech
+
+Mốc trước đã xác minh origin/main (99a3268). tests/motion.test.js đạt 3/3. Đã xem data/v2-poses.png, kiểm tra chân trụ, 12 tư thế, chuyển sách, thay khẩu hình theo người nói.
+
