@@ -29,3 +29,7 @@ Mốc trước đã xác minh origin/main (9309ce2). Đã xuất clip dọc V2 3
 
 Mốc trước đã xác minh origin/main (72caa13). Đã so khung đầu, giữa từng cảnh và cuối trích từ hai MP4 H.264 AAC bằng tests/qa-v2.js. Bản ngang 1.828 khung và dọc 839 khung. Chỉnh khoảng trống ở ao, sân gà, ngắt phụ đề và bỏ vùng trong suốt khi lưu texture. 28/28 test đạt. Chrome phát lại cả dự án cũ và V2. Đã kiểm tra khôi phục sau khi ngắt và xuất lại từ cache 20/20, 9/9 cảnh. Nhân bản V2 giữ vai theo tên ở dự án gốc.
 
+## keep absent characters across episodes
+
+Mốc trước đã xác minh origin/main (d332ca3). Lưu các vai vắng mặt ngoài danh sách diễn viên từng tập. 29/29 test đạt. Chrome đã đổi giọng An, nhân bản tập không có An, xuất và nhập lại storyboard rồi nhân bản tập có An trở lại. Nhân vật và giọng miền Trung được giữ nguyên. Chạy lại tests/restart.js cho phong cách cũ thành công.
+

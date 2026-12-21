@@ -313,6 +313,9 @@ function create() {
             order,
             edits: sorted,
             recipes: data.board.actors,
+            roster: data.board.revision
+              ? [...data.board.actors, ...(data.board.absent || [])]
+              : undefined,
           },
           $("#make"),
         );

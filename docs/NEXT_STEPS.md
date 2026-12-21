@@ -1,2 +1,2 @@
 # Tích hợp Việt 2D V2
-Kiểm tra danh tính khi một vai vắng mặt qua nhiều tập, cập nhật hướng dẫn sử dụng và ghi lại số đo từ hai video.
+Hoàn tất tài liệu chạy, số đo và điểm kiểm tra khi tiếp tục. Xác minh mã máy chủ đang chạy và đồng bộ Git.

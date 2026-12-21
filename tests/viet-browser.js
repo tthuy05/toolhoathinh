@@ -93,6 +93,50 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log("V2 browser render, edit, cache, playback and exports PASS");
+  const job = async () => {
+    await p.waitForSelector("video");
+    return (
+      await p.request.get(
+        "http://127.0.0.1:4193/api/jobs/" + p.url().split("/").at(-1),
+      )
+    ).json();
+  };
+  const duplicate = async (script) => {
+    await p.click("#copy");
+    await p.fill("#script", script);
+    await p.click("#make");
+    return job();
+  };
+  await p.locator("#board summary").click();
+  await p
+    .locator(".actor [name=voice_id]")
+    .first()
+    .selectOption("vi-VN-x-central");
+  await p.click("#edit");
+  await p.waitForFunction(
+    () => document.querySelector("[name=revision]")?.value === "3",
+  );
+  const second = await duplicate("Ông lão vẫy tay.");
+  assert.equal(second.board.actors.length, 1);
+  assert.equal(second.board.absent[0].name, "An");
+  const exported = await p.request.get(
+    "http://127.0.0.1:4193/file/" + second.id + "/1/storyboard.json",
+  );
+  await p.click('nav a[href="#new"]:not(.logo)');
+  p.once("dialog", (dialog) => dialog.accept());
+  await p.setInputFiles("#file", {
+    name: "storyboard.json",
+    mimeType: "application/json",
+    buffer: await exported.body(),
+  });
+  const restored = await job();
+  assert.notEqual(restored.id, second.id);
+  assert.deepEqual(restored.board.absent, second.board.absent);
+  const third = await duplicate("An: Cháu chào ông!");
+  assert.equal(third.board.actors[0].voice_id, "vi-VN-x-central");
+  assert.equal(third.board.actors[0].character_id, "character/child");
+  assert.deepEqual(errors, []);
+  console.log("V2 series continuity and storyboard import PASS");
 } finally {
   await browser?.close();
   server.kill();

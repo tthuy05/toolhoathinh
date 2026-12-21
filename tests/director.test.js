@@ -5,11 +5,32 @@ import { plan, vietPatch } from "../lib/plan.js";
 import { resolve, captions } from "../lib/render.js";
 import { visible } from "../lib/v2/scene.js";
 import { refine } from "../lib/provider.js";
+import { seriesCast } from "../lib/v2/director.js";
 const o = {
   style: "viet_v2",
   script: fs.readFileSync("fixtures/scripts/viet_v2_day.txt", "utf8"),
   narrator: "auto",
 };
+test("an actor can skip an episode and return with the same costume and voice", () => {
+  const first = plan(o);
+  const child = first.actors.find((a) => a.name === "An");
+  child.voice_id = "vi-VN-x-central";
+  const second = plan(
+    { ...o, script: "Ông lão đi ra sân." },
+    seriesCast(first),
+  );
+  assert.ok(!second.actors.some((a) => a.name === "An"));
+  const third = plan(
+    { ...o, script: "An: Cháu chào ông!" },
+    seriesCast(JSON.parse(JSON.stringify(second))),
+  );
+  const back = third.actors.find((a) => a.name === "An");
+  assert.equal(back.character_id, child.character_id);
+  assert.equal(back.voice_id, child.voice_id);
+  assert.equal(back.voice_pitch, child.voice_pitch);
+  assert.deepEqual(back.outfit, child.outfit);
+  assert.equal(seriesCast(third).length, 4);
+});
 test("portrait captions avoid orphan words and cover the whole shot", () => {
   const text = "Bên dưới mặt nước, đàn cá chép bơi qua những đám bọt khí.";
   const cues = captions(text, 91, true, true);

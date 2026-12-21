@@ -6,7 +6,7 @@ import { openStore } from "./lib/store.js";
 import { Worker } from "node:worker_threads";
 import { spawn } from "node:child_process";
 import { plan, settings, patch, catalog, vietPatch } from "./lib/plan.js";
-import { vietCatalog } from "./lib/v2/director.js";
+import { vietCatalog, seriesCast } from "./lib/v2/director.js";
 import { lockCast } from "./lib/v2/rig.js";
 import { refine, allowed } from "./lib/provider.js";
 import { assets, readScript } from "./lib/import.js";
@@ -287,6 +287,21 @@ app.post("/api/off", (req, res) => {
   permissions.clear();
   res.json({ ok: true });
 });
+const castMember = z.object({
+  character_id: z
+    .string()
+    .transform(identity)
+    .pipe(z.enum(items.filter((x) => x.group === "Nhân vật").map((x) => x.id))),
+  voice_id: z.enum(catalog.voice.slice(1)),
+});
+const roster = z
+  .array(
+    castMember.extend({
+      name: z.string().trim().min(1).max(64),
+      voice_pitch: z.number().int().min(0).max(99),
+    }),
+  )
+  .max(20);
 app.post("/api/jobs", (req, res) => {
   let { options, payment, edits, order, recipes } = req.body,
     o = settings.parse(options);
@@ -296,12 +311,22 @@ app.post("/api/jobs", (req, res) => {
       : null;
   if (o.style === "viet_v2" && req.body.seriesFrom && !parent?.board.revision)
     throw Error("Không tìm thấy dự án gốc của loạt phim.");
+  let previous = seriesCast(parent?.board);
+  if (!parent && o.style === "viet_v2" && edits && req.body.roster) {
+    previous = roster.parse(req.body.roster);
+    if (
+      new Set(previous.map((a) => a.name.toLowerCase())).size !==
+        previous.length ||
+      new Set(previous.map((a) => a.character_id)).size !== previous.length
+    )
+      throw Error("Trùng tên hoặc danh tính trong loạt phim.");
+  }
   o.title = o.title.trim() || o.script.trim().slice(0, 42);
   let j = {
     id: randomUUID(),
     rev: 1,
     o,
-    board: plan(o, parent?.board.actors),
+    board: plan(o, previous),
     date: new Date().toISOString(),
     history: [],
     usage: [],
@@ -331,19 +356,7 @@ function apply(j, edits, order, recipes, importing = false) {
     ? z
         .array(
           b.revision
-            ? z.object({
-                character_id: z
-                  .string()
-                  .transform(identity)
-                  .pipe(
-                    z.enum(
-                      items
-                        .filter((x) => x.group === "Nhân vật")
-                        .map((x) => x.id),
-                    ),
-                  ),
-                voice_id: z.enum(catalog.voice.slice(1)),
-              })
+            ? castMember
             : z.object({
                 role: z.enum(["woman", "adult", "child", "elder"]),
                 recipe: z.number().int().min(0).max(16777215),
@@ -354,7 +367,8 @@ function apply(j, edits, order, recipes, importing = false) {
     : null;
   b.shots = indexes.map((i) => ({ ...b.shots[i], ...changes[i] }));
   if (people && b.revision) {
-    if (new Set(people.map((a) => a.character_id)).size !== people.length)
+    const combined = [...people, ...(b.absent || [])];
+    if (new Set(combined.map((a) => a.character_id)).size !== combined.length)
       throw Error("Trùng nhân vật V2.");
     for (const [i, a] of b.actors.entries()) {
       if (!importing && a.character_id !== people[i].character_id)
@@ -387,7 +401,7 @@ app.post("/api/jobs/:id/:action", (req, res) => {
       apply(next, req.body.edits, req.body.order, req.body.recipes);
     if (req.body.options) {
       next.o = settings.parse(req.body.options);
-      next.board = plan(next.o, j.board.actors);
+      next.board = plan(next.o, seriesCast(j.board));
     }
     next.mode = "local";
     next.rev++;
