@@ -4,4 +4,5 @@
 - eSpeak NG WASM đóng gói dữ liệu Việt và Anh trong npm, chạy offline. Giọng còn cơ học. Có thể thay nhà cung cấp ở lib/audio.js nếu có giọng khác phù hợp.
 - Giữ bản xuất MP4, không lưu hàng nghìn ảnh PNG. Một worker và cache riêng dự án giúp giới hạn RAM và tránh dùng nhầm dữ liệu. Preview dùng ảnh thật và video đã xuất.
 - OpenAI chỉ được gọi ở bước phân cảnh có quyền. Không dùng khóa thật trong kiểm thử. Máy chủ không tự nạp .env.
-- Dự án nằm trong OneDrive. Không đưa nội dung cá nhân vào Git. Chưa thực hiện gửi mã ra remote.
+- Dự án nằm trong OneDrive. Git theo dõi mã nguồn, thư viện và kịch bản thử. Dữ liệu người dùng, SQLite, video dựng ra và thông tin đăng nhập nằm ngoài các commit.
+- V2 dùng thư mục và revision riêng. Giữ nguyên các tệp gốc, thay đổi chuyển động và sơ đồ trong mã dựng để có thể đối chiếu với bản phát hành ban đầu. Dự án cũ tiếp tục dùng lib/art.js.

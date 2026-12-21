@@ -1,5 +1,9 @@
 # Khắc phục sự cố
 
+- Nếu thấy “Sai checksum”, so sánh tệp được báo lỗi với bản gốc trong Viet_2D_Asset_Library_V2.zip. Giữ nguyên tên, cấu trúc và xuống dòng trong packs/viet-v2. Chạy lại `npm.cmd run build` sau khi khôi phục tệp. Tránh tự cập nhật mã băm để bỏ qua lỗi.
+- Nếu giao diện mở một bản nháp cũ, chọn **Làng quê Việt · V2** hoặc mẫu **Một ngày ở làng · V2**. Muốn tiếp tục một loạt phim, chọn **Nhân bản** ở tập trước và giữ tên vai.
+- Khi thiếu mũi tên trên sơ đồ, kiểm tra **Sơ đồ** có đang tắt và câu dẫn có nêu hướng hay chưa. Với câu phức tạp, tách mỗi hướng chuyển động thành một câu riêng.
+
 - Lệnh node không tồn tại hoặc thiếu node:sqlite. Cài Node.js 24 LTS và mở lại PowerShell. Dùng npm.cmd nếu PowerShell chặn npm.ps1.
 - Thiếu giọng, lỗi WASM hoặc không tải được canvas. Dừng server, chạy lại .\setup.bat trên máy có mạng. Kiểm tra .\doctor.bat và khoảng trống ổ đĩa.
 - Không tìm thấy FFmpeg. Thêm thư mục bin chứa cả ffmpeg.exe và ffprobe.exe vào PATH của người dùng, mở terminal mới và chạy .\doctor.bat. Cần encoder libx264 và aac.

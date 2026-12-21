@@ -16,11 +16,32 @@ Trong PowerShell tại thư mục dự án, chạy lần lượt
 
 Lần đầu cần mạng để npm cài gói theo package-lock.json. Những lần sau chỉ cần nhấp đúp start.bat. Máy đã cài xong có thể dùng ngay. Mở [Mây Studio](http://127.0.0.1:4173) nếu trình duyệt chưa tự mở. Để đổi cổng, đặt $env:STUDIO_PORT='4180' trước khi chạy. Chỉ chạy một máy chủ cho cùng thư mục data. Ctrl+C ở cửa sổ chạy máy chủ để dừng. Đóng tab vẫn tiếp tục dựng.
 
-## Dựng video đầu tiên
+## Dựng phim với thư viện Việt 2D V2
+
+1. Trong **Tạo video**, chọn mẫu **Một ngày ở làng · V2**. Với kịch bản riêng, chọn phong cách **Làng quê Việt · V2**. Giữ chế độ **Local** để dựng hoàn toàn trên máy.
+2. Chọn độ phân giải và đánh dấu **Dọc 9:16** nếu muốn. Bấm **Tạo video**. Ứng dụng tự chọn diễn viên, đạo cụ, góc máy và bố cục. Bản dọc có bố cục riêng cho từng bối cảnh.
+3. Trong **Dự án**, mở **Nhân vật** để đặt giọng cho từng vai. Có thể chỉnh **Góc nhân vật** và **Sơ đồ** theo cảnh. Chọn **Lưu và dựng bản mới** để giữ cả bản trước.
+4. Bấm **Nhân bản** khi làm tập tiếp theo. Dùng lại tên để nhân vật giữ nguyên ngoại hình và giọng đã đặt, kể cả khi vắng mặt ở tập giữa. Tệp `storyboard.json` cũng lưu những vai này.
+
+V2 có 20 nhân vật, mỗi nhân vật có ba góc nhìn. Góc trái dùng bản lật của góc phải. Có tối đa bốn người trong một cảnh. **Thư viện** hiển thị hình thật của các vai, 15 bối cảnh, biểu cảm, khẩu hình, đạo cụ, cây, con vật và hiệu ứng. Các dự án tạo bằng phong cách cũ vẫn dùng bộ dựng cũ.
+
+Khi viết lời dẫn cho sơ đồ, nêu rõ đối tượng và hướng. Ví dụ “Trong hình cắt lớp ngôi nhà mùa hè, luồng gió thổi từ trái sang phải.” Bộ dựng chỉ minh họa nội dung kịch bản. Nên kiểm tra hướng mũi tên và nhãn khi làm phim giải thích.
+
+### Xuất lại hai phim mẫu ở 720p
+
+~~~powershell
+node viet-smoke.js
+node viet-smoke.js --vertical
+node tests/qa-v2.js
+~~~
+
+Mẫu ngang nằm ở `data/samples/v2-village/`, mẫu dọc rút gọn ở `data/samples/v2-vertical/`. Trong mỗi thư mục có `film.mp4`, `film.srt`, `storyboard.json`, `timeline.json` và `storyboard.jpg` trích từ MP4 sau bước kiểm tra. Chạy lại sẽ cập nhật đầu ra của hai mẫu này. Xem [kịch bản](fixtures/scripts/viet_v2_day.txt) và [kết quả đo](docs/TESTING.md).
+
+## Nhập kịch bản và quản lý bản xuất
 
 1. Chọn **Tạo video**, chọn mẫu **Ông và An** hoặc nhập TXT, MD, DOCX. Dán văn bản trực tiếp cũng được. Nên ghi rõ tên người nói và dùng dấu ngoặc kép cho lời thoại nhiều câu.
 2. Chọn 540p để thử nhanh, 720p hoặc 1080p để xuất. Mặc định ngang 16:9, 24 fps. Đánh dấu **Dọc 9:16** nếu cần. Bấm **Tạo video**.
-3. Xem video tại **Dự án** và tải MP4, SRT, JSON. Chọn một cảnh, đổi hành động, giọng, đạo cụ hoặc máy quay rồi bấm **Lưu và dựng bản mới**. Phần Nhân vật dùng dáng và mã ngoại hình để giữ nhận dạng. Dùng nút lên xuống để đổi thứ tự.
+3. Xem video tại **Dự án** và tải MP4, SRT, JSON. Chọn một cảnh, đổi hành động, giọng, đạo cụ hoặc máy quay rồi bấm **Lưu và dựng bản mới**. Các phong cách cũ dùng dáng và mã ngoại hình để giữ nhận dạng. Dùng nút lên xuống để đổi thứ tự.
 4. Các bản xuất đã kiểm tra được lưu ở `data/<mã dự án>/<số bản>/film.mp4`. Cùng thư mục có film.srt, storyboard.json, timeline.json và ảnh từng cảnh. Không sửa trực tiếp trong cache. Sửa kịch bản sẽ lập lại phân cảnh bằng quy tắc. Nhập storyboard.json từ ứng dụng để phục hồi lựa chọn cảnh trên cùng phiên bản. Ảnh người dùng cần còn trong thư viện.
 5. Trong Thư viện có thể nhập PNG hoặc ZIP chứa manifest.json dạng `{"images":["anh.png"]}` cùng các tệp được liệt kê. Đây là ảnh minh họa tĩnh. Chọn mã ảnh trong mục giọng kể và hình ảnh. Giới hạn tệp 6 MB, mỗi cạnh ảnh 3.000 px. Chỉ nhập nội dung bạn có quyền sử dụng.
 
@@ -37,6 +58,6 @@ Ví dụ
 - Ollama là tùy chọn. Dùng model đã cài cục bộ trên 127.0.0.1:11434. Nếu lỗi, ứng dụng dùng quy tắc.
 - OpenAI mặc định tắt. Backend chỉ đọc OPENAI_API_KEY từ môi trường lúc chạy. Không điền khóa vào mã, kịch bản hoặc file dự án. Để dùng, bật quyền trong Cài đặt, chọn Hybrid hoặc OpenAI, nhập model, giá trên một triệu token, ngày giá, ngân sách USD và giới hạn lượt, token rồi cho phép riêng lần dựng. Hybrid chỉ gửi cảnh có độ tin cậy thấp. OpenAI gửi từng cảnh để chọn chỉ dẫn minh họa. Chi phí hiển thị là ước tính. Tắt quyền sẽ chặn lượt mới, lượt đã gửi có thể tính phí. Dựng lại dùng phân cảnh hiện có, không tự gọi trả phí. Không hỗ trợ cloud TTS, ảnh hoặc video.
 - Dữ liệu dự án, bản nháp trình duyệt và SQLite lưu cục bộ dưới dạng đọc được. Thư mục làm việc này nằm trong OneDrive. Windows có thể đồng bộ các tệp theo cấu hình của bạn. Với kịch bản riêng tư, đặt cả thư mục ứng dụng ngoài vùng đồng bộ trước khi dùng. Chỉ dùng trên máy cá nhân tin cậy, tránh chia sẻ cổng qua proxy.
-- Giới hạn 30.000 ký tự, 400 cảnh, 50 nhân vật, tối đa hai nhân vật hiện cùng cảnh, 30 phút đầu ra, một tác vụ dựng tại một thời điểm. Chưa kiểm chứng sát ngưỡng 30 phút. Quy tắc có thể nhận nhầm vai và chọn một động tác chính khi câu có nhiều hành động. Giọng tổng hợp có âm sắc máy. Khớp miệng theo biên độ, không theo âm vị.
+- Giới hạn 30.000 ký tự, 400 cảnh, 30 phút đầu ra, một tác vụ dựng tại một thời điểm. V2 có 20 danh tính cho một loạt phim, tối đa bốn vai cùng cảnh. Bộ dựng cũ cho phép 50 vai, tối đa hai vai cùng cảnh. Chưa kiểm chứng sát ngưỡng 30 phút. Quy tắc có thể nhận nhầm vai và chọn một động tác chính khi câu có nhiều hành động. Giọng tổng hợp có âm sắc máy. Khẩu hình thay đổi theo biên độ tiếng nói, chưa phân tích từng âm vị.
 
 Xem [kiểm thử](docs/TESTING.md), [khắc phục sự cố](docs/TROUBLESHOOTING.md), [tài nguyên](docs/ASSET_LICENSES.md) và [kiến trúc](docs/ARCHITECTURE.md).
