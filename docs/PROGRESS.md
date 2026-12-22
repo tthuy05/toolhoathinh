@@ -181,3 +181,7 @@ PUSHED · origin/main xác minh đến 27c9513. G05, 562 khung, mực nước đ
 ## TESTED · show groundwater infiltration and rock fractures
 
 PUSHED · origin/main xác minh đến aa5f9b4. G06 mặt cắt nước ngầm, phóng to lỗ rỗng, khe đá, test hướng thấm và bộ kiểm hai khổ, hai ngôn ngữ. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · balance burned subtitle lines
+
+PUSHED · origin/main xác minh đến 92a7836. Sửa ngắt dòng phụ đề, kiểm cảnh G06 cùng mốc 16,69 s. Hai tệp SRT trùng SHA-256. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
