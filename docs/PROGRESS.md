@@ -1,4 +1,8 @@
-# Trạng thái 21/12/2026
+# Trạng thái dự án
+
+V3 đã qua M0–M6 trên Windows. Sáu bản MP4 đã qua giải mã và đối chiếu nguồn. Xem [báo cáo V3](QA_V3.md), [hướng dẫn](../README.md) và [checkpoint](NEXT_STEPS.md).
+
+## Mốc V2 ngày 21/12/2026
 
 Đã tích hợp Việt 2D V2 vào ứng dụng hiện có, xuất hai phim và kiểm tra tương thích. Xem [số đo](TESTING.md) và [điểm tiếp tục](NEXT_STEPS.md).
 
@@ -105,3 +109,7 @@ Mốc trước đã xác minh origin/main (2719265). M6b · 51/51 node --test te
 ## open the running knowledge studio
 
 Mốc trước đã xác minh origin/main (f0080cc). M6c · máy chủ V2 cũ trên cổng 4173 chưa dừng được. Khi không đặt STUDIO_PORT, launcher ưu tiên máy chủ V3 đang chạy cạnh cổng mặc định nếu phát hiện bản cũ. STUDIO_NO_BROWSER=1 node launch.js trả 127.0.0.1 cổng 4174. node build.js và kiểm tra kích thước trang trên Chrome 390 px đạt.
+
+## M6 · Nghiệm thu trên Windows
+
+Đã kiểm tra các mốc đến b0bb2a9 trên origin/main. Tệp data/acceptance.log ghi đủ sáu kết quả, data/acceptance-err.log rỗng. A 18,33 s, B 69,08 s, C 21,17 s ở cả hai tỷ lệ, D 192,25 s, DEBCA 316,29 s. Các tệp cuối có đủ lời gốc và SRT, một giọng Quang Huy, không nhép theo lời kể. Mẫu D và bản ghép có một cảnh báo dùng thẻ trích đoạn cho câu hỏi mở, một lần tự căn lại nhãn ở cảnh 39. Chi tiết thời gian và giới hạn trong [báo cáo](QA_V3.md).

@@ -3,6 +3,8 @@
 | Thành phần | Nguồn và điều kiện |
 |---|---|
 | Việt 2D V2 | Người dùng cung cấp Viet_2D_Asset_Library_V2.zip. Giữ nguyên tệp gốc trong packs/viet-v2 và [ghi chú nguồn](../packs/viet-v2/ASSET_ORIGIN.md). Xem [danh sách SHA-256](../packs/viet-v2.lock.json). |
+| Hình kiến thức V3 | Ba hình lá, giọt nước và bánh xe do dự án vẽ bằng các đường SVG cố định trong [factory.js](../lib/knowledge/factory.js), dùng màu của V2. Các lớp mặt cắt, mũi tên và nhãn do [illustrate.js](../lib/knowledge/illustrate.js) vẽ khi chạy. Không dùng ảnh ngoài hay mã SVG từ kịch bản. |
+| Lời kể thử V3 | A, B, C dựa trên đoạn mẫu được cung cấp trong yêu cầu V3, bổ sung lời kể ở A và B. D và E là kịch bản mới trong [fixtures/knowledge](../fixtures/knowledge). Không đưa tệp nhập riêng của người dùng vào Git. |
 | Một ngày ở làng | Kịch bản thử viết cho quá trình tích hợp V2 trong fixtures/scripts/viet_v2_day.txt. |
 | Hình người 4 dáng, cảnh, sách, lá, đồng hồ của bộ dựng cũ | Vẽ bằng mã trong lib/art.js cho dự án. |
 | Hiệu ứng, nhạc | Sóng tổng hợp và giai điệu trong lib/audio.js. Không dùng bản thu ngoài. |

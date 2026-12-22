@@ -16,7 +16,33 @@ Trong PowerShell tại thư mục dự án, chạy lần lượt
 
 Lần đầu cần mạng để npm cài gói theo package-lock.json và tải mô hình Piper tiếng Việt khoảng 77 MB. Những lần sau chỉ cần nhấp đúp start.bat. Mở [Mây Studio](http://127.0.0.1:4173) nếu trình duyệt chưa tự mở. Để đổi cổng, đặt $env:STUDIO_PORT='4180' trước khi chạy. Chỉ chạy một máy chủ cho cùng thư mục data. Ctrl+C ở cửa sổ chạy máy chủ để dừng. Đóng tab vẫn tiếp tục dựng.
 
-## Giọng Việt và khẩu hình
+## Tạo video kiến thức V3
+
+1. Chọn **Tạo video**. Dự án mới dùng **Video kiến thức · một giọng nam**. Mở một bản nháp đã lưu có thể khôi phục chế độ khác.
+2. Dán nội dung hoặc bấm **Nhập tệp** để chọn TXT, MD hay DOCX. Có thể chọn **Từ vườn đến ao · V3** để thử. Viết câu tự nhiên, dùng dòng trống để chuyển chương. Không cần gắn thẻ nhân vật.
+3. Giọng mặc định là **Quang Huy**, Piper tiếng Việt `vi-piper-2`, cao độ 50. Bấm **Nghe thử**, chỉnh tốc độ, âm lượng, phụ đề và tỷ lệ dọc nếu muốn. **Lưu mặc định** lưu thiết lập trên trình duyệt. **Nhân bản** giữ giọng, tốc độ, âm lượng và nhận diện nhân vật cùng tên trong loạt phim.
+4. Bấm **Tạo video** một lần. Xem tiến độ, phát phim, tải MP4 hoặc SRT. Tắt phụ đề sẽ bỏ chữ ghi trực tiếp lên hình, vẫn giữ tệp SRT riêng. Mở **Kiểm tra chất lượng** để xem ảnh từng cảnh và cảnh báo. Trình sửa phân cảnh cho phép thay góc máy, hướng nhìn, tâm trạng, ánh sáng và thời gian giữ hình.
+5. Khi muốn dựng lại, chọn **Sửa kịch bản** hoặc **Dựng lại**. Ứng dụng lưu phiên bản, dùng lại các cảnh không đổi. Xóa cache sẽ khiến lần dựng sau cần tính lại.
+
+V3 đọc cả phần lời trong ngoặc kép bằng giọng kể, không đổi lời thoại thành lời gián tiếp. Chữ và dấu trong nguồn được giữ làm phụ đề. Bản phát âm riêng mở rộng một số đơn vị và chữ viết tắt. Các vai minh họa giữ nét mặt, không nhép theo người kể. Chọn **Nâng cao · hội thoại** để dùng nhiều giọng và khẩu hình âm vị như trước.
+
+Chế độ local dùng mô hình và hình vẽ trên máy. Ollama và OpenAI là tùy chọn trong phần nâng cao. Với V3, mô hình chỉ được gợi ý khung hình, các đối tượng và hướng mũi tên do bộ quy tắc xác định. V3 hỗ trợ đến sáu vai trong khung, phù hợp nhất với chủ đề làng quê, cây trồng, nước, sinh hoạt và đồ vật trong thư viện. Nếu thiếu minh họa, công cụ có thể dùng thẻ trích đoạn hoặc tư thế nghỉ và báo lý do.
+
+### Tự dựng mẫu và đối chiếu kết quả
+
+~~~powershell
+node knowledge.js A 720
+node knowledge.js B 720
+node knowledge.js C 720
+node knowledge.js C 1080 vertical
+node knowledge.js D 720
+node knowledge.js DEBCA 720
+node tests/qa-knowledge.js
+~~~
+
+Thư mục `data/samples/v3-b-720-wide` chứa phim B, `film.srt`, `storyboard.json`, `timeline.json`, `quality.json`, `frames.jpg` và `benchmark.json`. Kiểm tra riêng mẫu B bằng `node tests/qa-knowledge.js b-720-wide`. Tệp `acceptance.json` ghi kết quả kiểm tra độc lập. Xem [số đo, nguồn và giới hạn V3](docs/QA_V3.md).
+
+## Giọng Việt và khẩu hình trong chế độ hội thoại
 
 - Chọn **Piper · tự chia giọng theo vai** ở **Bộ đọc tiếng Việt**. Ứng dụng dùng CPU trên máy sau khi cài, không cần khóa API. Bản nháp mới dùng Piper nếu đã cài mô hình. Dự án cũ giữ cấu hình trước đó đến khi bạn lưu bản mới.
 - Mở **Giọng kể và hình ảnh** để thử câu đầu của kịch bản. Trong **Nhân vật**, chọn giọng cho từng vai và bấm **Nghe thử**. Lựa chọn ở từng cảnh được ưu tiên trước giọng của vai. Chọn **Tự động** cho cảnh và **Tiếng Việt** cho vai để dùng bộ đọc chung.

@@ -1,5 +1,7 @@
 # Kiểm chứng trên Windows
 
+Kết quả mới nhất về giọng kể, kiểm thử trình duyệt, benchmark và video kiến thức nằm trong [báo cáo V3](QA_V3.md).
+
 Môi trường thử ngày 21/12/2026 dùng Intel Core i5-12500H, Node 24.20.0, FFmpeg/ffprobe 9.0.2, Skia CPU và eSpeak NG WASM. Không dùng khóa API thật. Số đo phụ thuộc tải máy, không phải cam kết tốc độ.
 
 ## Giọng Việt Piper và khẩu hình V2
