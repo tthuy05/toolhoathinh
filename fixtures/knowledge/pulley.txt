@@ -1,0 +1,3 @@
+Đây là một ròng rọc cố định với một sợi dây vắt qua bánh xe. Hãy nhìn trục ở giữa bánh xe, ngay dưới thanh đỡ. Một đầu dây nối với kiện hàng bên trái, còn đầu kia thả xuống bên phải.
+
+Khi kéo đầu dây bên phải xuống, bánh xe quay quanh trục. Đầu dây bên trái đi lên cùng với kiện hàng. Dừng kéo và giữ nguyên đầu dây, kiện hàng cũng đứng yên. Trong mô hình này, ròng rọc cố định giúp đổi hướng kéo.

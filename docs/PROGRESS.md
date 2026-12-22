@@ -157,3 +157,7 @@ PUSHED · origin/main xác minh đến f4b8bb2. G01 P2–P3. Cùng 23 cảnh, ha
 ## TESTED · export language and aspect variants
 
 PUSHED · origin/main xác minh đến 23fe62b. Đối chiếu lời Anh Việt, chọn bốn biến thể, tạo chung một lượt, tải riêng MP4/SRT/VTT. Kiểm Chrome hai bản thiết bị nâng và 5 test căn lời. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · track pulley travel and eclipse shadows
+
+PUSHED · origin/main xác minh đến d9c0a02. G11 và G13 có clip thực, mốc chuyển động và ảnh kiểm tra. 8/8 test liên kết, hình học và bố cục, Chrome dựng lại cặp ròng rọc. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
