@@ -132,3 +132,9 @@ Thử bổ sung fixtures/knowledge/sprout.txt, data/v4/sprout-1/film.mp4 và act
 fixtures/knowledge/paddy.txt, đối chiếu [FAO, mô hình lúa cá](https://www.fao.org/4/a0823e/a0823e.pdf#page=19). Sửa mực nước che bông lúa khi dựng dọc, kiểm 61 thời điểm/cảnh mỗi khổ, hai mức lề. node --test tests/paddy.test.js tests/gills.test.js 4/4, kể cả khi ruộng không có cá.
 
 data/v4/g05-1/film.mp4, actual.jpg, sample.wav. 562 khung H.264/AAC, 720p24, 23,42 s, 0 fetch, giải mã toàn bộ. 2,21–6,50 s chênh độ sâu, 10,50 s rễ và cá, 12,70–14,93 s vây, đuôi và quãng bơi, 15,61–19,05 s nước rút, 21,33 s cùng thửa ruộng. Nghe mẫu 15–20 s. Tự chấm từng tiêu chí 4/5, tổng 80. Hình mặt cắt định tính, chỉ thấy một khóm khi chuyển cận và không minh họa người canh tác.
+
+## V4.6–7 · G06
+
+fixtures/knowledge/aquifer.txt, đối chiếu [USGS](https://www.usgs.gov/water-science-school/science/how-do-hydrologists-locate-groundwater). node --test tests/aquifer.test.js kiểm đường thấm, phủ định, VI/EN, hai tỷ lệ và 37 thời điểm/cảnh.
+
+data/v4/g06-1/film.mp4, actual.jpg, sample.wav. H.264/AAC 720p24, 547 khung, 22,79 s, giải mã hết, 0 fetch. 1,31 s mưa, 2,98–5,72 s nước thấm, 9,25 s phóng to, 12,88 s vùng bão hòa, 16,69 s khe nứt, 20,94 s bổ sung nước. Nghe 14–19 s. Tự chấm từng tiêu chí 4/5, tổng 80. Hình các hạt đá hơi đều, dòng cuối phụ đề ở 16,69 s chỉ còn một từ.

@@ -177,3 +177,7 @@ PUSHED · origin/main xác minh đến c5655f9. G04 và tua nhanh nảy mầm, h
 ## TESTED · animate rice fields and fish trenches
 
 PUSHED · origin/main xác minh đến 27c9513. G05, 562 khung, mực nước động và chuyển động cá trong mương. Kiểm 4/4 test liên quan. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · show groundwater infiltration and rock fractures
+
+PUSHED · origin/main xác minh đến aa5f9b4. G06 mặt cắt nước ngầm, phóng to lỗ rỗng, khe đá, test hướng thấm và bộ kiểm hai khổ, hai ngôn ngữ. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
