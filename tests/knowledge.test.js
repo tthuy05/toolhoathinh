@@ -153,3 +153,63 @@ test("finite SVG palette, deterministic recipe, cache and resolver", async () =>
     ),
   );
 });
+import { swim, annotations } from "../lib/knowledge/illustrate.js";
+import { vietStage } from "../lib/v2/scene.js";
+test("both comparison panels align and all section overlays respect margins", () => {
+  for (const aspect of ["16x9", "9x16"]) {
+    const s = plan(fixture("C")).shots[2],
+      l = scene(s.place, aspect),
+      [w, h] = l.canvas;
+    const [one, two] = annotations(s, l, 90);
+    assert.deepEqual(one.bounds.slice(2), two.bounds.slice(2));
+    assert.equal(one.direction, 1);
+    assert.equal(two.direction, -1);
+    assert.equal(one.anchor[w > h ? 1 : 0], two.anchor[w > h ? 1 : 0]);
+    for (const a of [one, two]) {
+      const [x, y, bw, bh] = a.bounds;
+      assert.ok(
+        x > 0 &&
+          x + bw < w &&
+          y > 0 &&
+          y + bh <= h - l.safe_area.caption_keepout_bottom,
+      );
+      assert.ok(a.start === 0 && a.end === 90);
+    }
+    const pond = scene("pond_cross_section", aspect);
+    const facing = new Set();
+    for (let i = 0; i <= 60; i++) {
+      const f = swim(w, h, pond.ground_y, i / 60, i / 24);
+      facing.add(f.facing);
+      assert.ok(f.y - f.width * 0.31 > pond.ground_y);
+      assert.ok(
+        f.x - f.width * 0.5 > w * 0.23 && f.x + f.width * 0.5 < w * 0.77,
+      );
+    }
+    assert.equal(facing.size, 2);
+  }
+});
+test("localized motion at fixed camera in pond, wheel, page and water detail", async () => {
+  const stage = vietStage(640, 360);
+  for (const [text, x, y, w, h] of [
+    ["Dưới mặt nước có cá di chuyển.", 210, 228, 180, 54],
+    ["Bánh xe quay.", 264, 91, 112, 112],
+    ["An mở sách và chỉ vào hình chiếc lá.", 63, 50, 80, 58],
+    ["Nước rơi xuống luống rau.", 250, 121, 145, 78],
+    ["Cửa mở. Mở cửa.", 235, 145, 110, 107],
+  ]) {
+    const o = settings.parse({ preset: "knowledge", script: text }),
+      { s, cast } = resolve(plan(o), o).at(-1);
+    s.camera = "wide";
+    s.beats.forEach((b, i) =>
+      Object.assign(b, { from: i * 30, end: (i + 1) * 30 }),
+    );
+    await stage.prepare(s, cast);
+    const region = (t) => {
+      stage.draw(s, cast, t, 3 * t, 0, "");
+      return stage.canvas.getContext("2d").getImageData(x, y, w, h).data;
+    };
+    const a = region(0.38),
+      b = region(0.82);
+    assert.ok(a.filter((q, i) => Math.abs(q - b[i]) > 12).length > 50, text);
+  }
+});

@@ -85,3 +85,7 @@ Mốc trước đã xác minh origin/main (59d02e1). M3 · 6/6 test V3. node kno
 ## add reusable vector diagram assets
 
 Mốc trước đã xác minh origin/main (f3e80b0). M4a · 7/7 test V3 với node --test tests/knowledge.test.js, xem PNG tại data/diagrams. Thêm ba hình giới hạn palette V2 có revision, hash, thumbnail và nhóm Hình kiến thức trong thư viện. Không nhận mã SVG từ input.
+
+## animate cross sections and comparisons
+
+Mốc trước đã xác minh origin/main (86d1a95). M4b · 9/9 test V3, gồm chuyển động theo vùng ảnh khi khóa camera. node knowledge.js C 1080 vertical xuất data/samples/v3-c-1080-vertical/film.mp4, H.264/AAC, 508 frame, 21,17 s, dựng 96,54 s. Soát ảnh dọc data/m4c.jpg và mẫu đất, ao, lá data/showBw.jpg. Đang chạy lần lượt D B A C 720p.

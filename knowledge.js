@@ -6,6 +6,8 @@ if (!/^[A-Z]+$/.test(name)) throw Error("A, B, C, D");
 const script = [...name]
   .map((id) => fs.readFileSync("fixtures/knowledge/" + id + ".txt", "utf8"))
   .join("\n");
+if (!["wide", "vertical"].includes(aspect)) throw Error("wide/vertical");
+const started = performance.now();
 global.fetch = () => {
   throw Error("Offline");
 };
@@ -18,8 +20,12 @@ const o = settings.parse({
   board = plan(o);
 const out =
   "data/samples/v3-" + name.toLowerCase() + "-" + height + "-" + aspect;
+const planMs = performance.now() - started;
 fs.mkdirSync(out, { recursive: true });
-fs.writeFileSync(out + "/storyboard.json", JSON.stringify(board, null, 2));
+fs.writeFileSync(
+  out + "/storyboard.json",
+  JSON.stringify({ options: o, board }, null, 2),
+);
 console.log(
   out,
   board.shots.length,
@@ -28,4 +34,10 @@ console.log(
 const report = await render(o, board, "data", out, (p) => {
   if (p.key) console.log(p.index, p.frames, p.hits, p.elapsed);
 });
-console.log(JSON.stringify(report));
+const stats = {
+  ...report,
+  planMs,
+  peakRSS: process.resourceUsage().maxRSS * 1024,
+};
+fs.writeFileSync(out + "/benchmark.json", JSON.stringify(stats, null, 2));
+console.log(JSON.stringify(stats));

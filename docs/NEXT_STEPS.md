@@ -1,3 +1,3 @@
 # Video kiến thức V3
 
-M4b · dựng hình minh họa theo nhịp và kiểm tra ảnh ngang dọc. node knowledge.js C 1080 vertical.
+M5 · kiểm tra nguồn, thời gian, cache, lỗi và sửa cục bộ có giới hạn. Chạy node --test tests/knowledge.test.js và test restart.
