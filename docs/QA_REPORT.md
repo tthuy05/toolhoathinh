@@ -225,3 +225,9 @@ fixtures/knowledge/scope.txt, data/v4/scope-1/film.mp4, actual.jpg. 20,08 s, 720
 
 - Mở Tùy chỉnh phát âm. Mỗi dòng theo mẫu `AI = ây ai`, tối đa 100 mục mỗi ngôn ngữ, phân biệt hoa thường. Dùng đối chiếu lời đọc hoặc nghe thử trước khi lưu mặc định. Từ điển không sửa phụ đề hay tự dịch.
 - `node --test tests/lexicon.test.js` đạt. Chrome qua `tests/isolated-browser.js` với source-browser và variants-browser xác nhận sửa đổi phát âm, chặn dòng trùng, chuyển ngôn ngữ không lẫn từ điển, kiểm tra script gốc. Dựng MP4 đơn 5,04 s và cặp VI 7,33 s 1280×720 / EN 11,375 s 720×1280, tải MP4 thật, kiểm tra phụ đề, cả hai harness báo 0 fetch phía server.
+
+### V7.2 · Kiểm tra ngắt và mở lại trên Windows
+
+- `node --test tests/queue.test.js` đạt 3/3. Một bộ điều phối cho mỗi kho SQLite. Kiểm tra tiến trình đang sở hữu trước khi tiếp quản, heartbeat 5 giây. Bảo toàn thứ tự, phiên bản, trạng thái dừng, sự kiện theo lần chạy, chỉ ghi 100% khi đủ tệp. Đối chiếu kích thước và SHA256 MP4 có thông tin QA. File tạm có mã riêng theo lượt.
+- `node tests/restart.js --knowledge` chạy với từng cờ `--tts`, `--shot`, `--mux`. Đã ngắt ba máy chủ thử riêng tại Tổng hợp âm thanh, Dựng hình, Ghép và kiểm tra. SQLite ghi gián đoạn và đúng hai lần chạy cho mỗi video, kết thúc chỉ một bản xuất, dùng lại lần lượt 1, 1 và 3 cảnh. Hàng đợi tiếp tục chạy thoại, hủy và kiểm tra origin đạt. Nhật ký `data/v4/recovery-*.log`. Không tắt các phiên người dùng.
+- Khi tạm dừng hoặc hủy, công đoạn đồng bộ đang chạy có thể cần hoàn tất trước khi nhận cờ dừng. Hàng đợi không khởi động tác vụ tiếp theo trong thời gian này. Khi mở lại chỉ khôi phục cục bộ, không cấp lại quyền API.

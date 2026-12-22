@@ -4,14 +4,20 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
+const stage = process.argv.includes("--mux")
+  ? "mux"
+  : process.argv.includes("--tts")
+    ? "tts"
+    : "shot";
 const knowledge = process.argv.includes("--knowledge");
+const port = stage === "mux" ? 4192 : stage === "tts" ? 4191 : 4187;
 let cwd = fs.mkdtempSync("data/recovery-"),
   server;
-const url = "http://127.0.0.1:4187/api/jobs";
+const url = "http://127.0.0.1:" + port + "/api/jobs";
 async function start() {
   server = spawn(process.execPath, [path.resolve("server.js")], {
     cwd,
-    env: { ...process.env, STUDIO_PORT: 4187 },
+    env: { ...process.env, STUDIO_PORT: port },
     windowsHide: true,
     stdio: ["ignore", "pipe", "inherit"],
   });
@@ -35,7 +41,7 @@ async function until(id, check) {
     let j = await (await fetch(url + "/" + id)).json();
     if (check(j)) return j;
     if (j.status === "error") throw Error(j.error);
-    await delay(250);
+    await delay(j.status === "running" ? 45 : 250);
   }
   throw Error("timeout");
 }
@@ -66,7 +72,14 @@ try {
     },
   });
   await until(waiting.id, (j) => j.status === "queued");
-  await until(id, (j) => j.progress.index === 2);
+  await until(id, (j) =>
+    stage === "mux"
+      ? j.progress.stage === "Ghép và kiểm tra"
+      : j.progress.index === 2 &&
+        (stage === "tts"
+          ? j.progress.stage === "Tổng hợp âm thanh"
+          : j.progress.stage === "Dựng hình"),
+  );
   const preview = await fetch(new URL("/preview/" + id + "/0", url));
   assert.equal(preview.status, 200);
   assert.equal(preview.headers.get("content-type"), "image/jpeg");
@@ -74,7 +87,14 @@ try {
   await stop();
   await start();
   let j = await until(id, (j) => j.status === "done");
-  assert.ok(j.history[0].hits >= 1);
+  assert.ok(j.history[0].hits >= (stage === "mux" ? 3 : 1));
+  assert.ok(j.recovered.stage);
+  assert.equal(j.attempts.length, 2);
+  assert.equal(j.attempts[0].status, "interrupted");
+  assert.equal(j.attempts[1].status, "done");
+  assert.equal(j.history.length, 1);
+  console.log("Recovered", stage, j.recovered.stage, j.history[0].hits);
+
   if (knowledge) {
     assert.equal(j.history[0].qa.coverage, 100);
     assert.equal(j.history[0].qa.voice, "vi-piper-2");

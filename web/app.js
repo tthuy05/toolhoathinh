@@ -95,6 +95,11 @@ const C = config.catalog,
     voice: "Giọng đọc",
     transition: "Chuyển cảnh",
     queued: "Chờ dựng",
+    paused: "Tạm dừng",
+    pausing: "Đang tạm dừng",
+    cancelling: "Đang hủy",
+    interrupted: "Đang khôi phục",
+    retrying: "Chờ dựng lại",
     running: "Đang dựng",
     done: "Đã xong",
     error: "Lỗi",
@@ -832,7 +837,19 @@ async function projects() {
     '</div><div class="row"><input id="search" placeholder="Tìm dự án">' +
     select(
       "status",
-      ["Tất cả", "queued", "running", "done", "cancelled", "error"],
+      [
+        "Tất cả",
+        "queued",
+        "running",
+        "paused",
+        "retrying",
+        "interrupted",
+        "pausing",
+        "cancelling",
+        "done",
+        "cancelled",
+        "error",
+      ],
       "",
       "",
     ) +
@@ -868,7 +885,14 @@ async function view(id) {
   let path = "jobs/" + id,
     j = await api(path);
   if (location.hash !== "#job/" + id) return;
-  let busy = ["running", "queued"].includes(j.status),
+  let busy = [
+      "running",
+      "queued",
+      "pausing",
+      "cancelling",
+      "retrying",
+      "interrupted",
+    ].includes(j.status),
     p = j.progress,
     h = j.history[0],
     url = h ? base(id, h.rev) : "",
@@ -907,21 +931,25 @@ async function view(id) {
             Math.round((p.elapsed * (100 - p.percent)) / p.percent) +
             " s"
           : "") +
-        button("cancel", "Hủy") +
+        (["pausing", "cancelling"].includes(j.status)
+          ? ""
+          : button("pause", "Tạm dừng") + button("cancel", "Hủy")) +
         "</div>"
-      : '<div class="row">' +
-        button("retry", "Dựng lại") +
-        button("revise", "Sửa kịch bản") +
-        button("copy", "Nhân bản") +
-        button("rename", "Đổi tên") +
-        button(
-          "clean",
-          "Xóa cache (" +
-            (j.cacheBytes / 1e6).toFixed(1) +
-            " MB) và lịch sử API",
-        ) +
-        button("delete", "Xóa dự án", "danger") +
-        "</div>") +
+      : j.status === "paused"
+        ? button("resume", "Tiếp tục") + button("cancel", "Hủy")
+        : '<div class="row">' +
+          button("retry", "Dựng lại") +
+          button("revise", "Sửa kịch bản") +
+          button("copy", "Nhân bản") +
+          button("rename", "Đổi tên") +
+          button(
+            "clean",
+            "Xóa cache (" +
+              (j.cacheBytes / 1e6).toFixed(1) +
+              " MB) và lịch sử API",
+          ) +
+          button("delete", "Xóa dự án", "danger") +
+          "</div>") +
     (j.error ? '<p class="warn">' + esc(j.error) + "</p>" : "") +
     (b.warning.length
       ? "<details open><summary>Lưu ý</summary>" +
@@ -1096,7 +1124,15 @@ async function view(id) {
     if (a === "delete") location.hash = "projects";
     else view(id);
   }
-  for (let a of ["folder", "cancel", "retry", "delete", "clean"])
+  for (let a of [
+    "folder",
+    "pause",
+    "resume",
+    "cancel",
+    "retry",
+    "delete",
+    "clean",
+  ])
     on(a, () => {
       if (
         !["delete", "clean"].includes(a) ||
@@ -1126,6 +1162,7 @@ async function view(id) {
     duplicate = { ...j.o, seriesFrom: b.revision ? j.id : undefined };
     location.hash = "new";
   });
+  if (j.status === "paused") return;
   if (busy) {
     if (p.fpsMeasured)
       $("#result").innerHTML =

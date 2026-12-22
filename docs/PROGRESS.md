@@ -249,3 +249,7 @@ PUSHED · origin/main xác minh đến 6a8553f. Dựng lại và giải mã G01 
 ## TESTED · add pronunciation dictionaries to voice controls
 
 PUSHED · origin/main xác minh đến 6e0c3c7. Từ điển phát âm theo ngôn ngữ cho đối chiếu nguồn, nghe thử và xuất một hoặc nhiều phiên bản. Hai lượt Chrome đạt và không gọi mạng. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · persist queue stages and recover interrupted renders
+
+PUSHED · origin/main xác minh đến 7ad746b. V7.2, P8. Khóa SQLite theo tiến trình, lưu vị trí và giai đoạn, tạm dừng và hủy chờ worker xác nhận. Ba thử nghiệm ngắt máy chủ Windows đều khôi phục đúng một bản và chạy tiếp tác vụ khác. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

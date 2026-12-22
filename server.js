@@ -1,3 +1,8 @@
+import {
+  productionQueue,
+  running,
+  ownerLease,
+} from "./lib/production/queue.js";
 import express from "express";
 import { libraryEntries, thumbnail } from "./lib/science/catalog.js";
 import fs from "node:fs";
@@ -38,6 +43,7 @@ const port = Number(process.env.STUDIO_PORT || 4173),
   app = express();
 fs.mkdirSync("data/assets", { recursive: true });
 const { db, save, checkpoint } = openStore("data/studio.db", catalog);
+const lease = ownerLease(db);
 const jobs = new Map(
   db
     .prepare("SELECT body FROM jobs")
@@ -49,36 +55,18 @@ const jobs = new Map(
 );
 const root = (j) => "data/" + j.id,
   out = (j) => root(j) + "/" + j.rev;
-let queue = [],
-  busy = false,
-  permissions = new Map(),
-  active,
-  flag;
+const permissions = new Map();
 const guard = cloudGuard(permissions, process.env.OPENAI_API_KEY);
 delete process.env.OPENAI_API_KEY;
-function enqueue(j) {
-  if (queue.length >= 10 && !jobs.has(j.id)) throw Error("Hàng đợi đã đầy.");
-  j.status = "queued";
-  j.progress = { percent: 0 };
-  j.error = "";
-  save(j);
-  jobs.set(j.id, j);
-  queue.push(j);
-  setImmediate(pump);
-}
-function running(j) {
-  return ["queued", "running"].includes(j.status);
-}
-async function pump() {
-  if (busy || !queue.length) return;
-  busy = true;
-  let j = queue.shift();
-  active = j;
-  flag = new SharedArrayBuffer(4);
-  try {
-    j.status = "running";
-    j.progress.stage = "Lập phân cảnh";
-    save(j);
+const queue = productionQueue({
+  db,
+  jobs,
+  save,
+  checkpoint,
+  lease,
+  output: out,
+  cancel: (j) => guard.revoke(j.id),
+  run: async (j, flag, progress) => {
     let dir = root(j);
     fs.mkdirSync(out(j), { recursive: true });
     let p = permissions.get(j.id);
@@ -98,13 +86,13 @@ async function pump() {
       );
       permissions.delete(j.id);
     }
-    if (j.status === "cancelled") return;
+    if (j.status !== "running") return;
     fs.writeFileSync(
       out(j) + "/storyboard.json",
       JSON.stringify({ options: j.o, board: j.board }, null, 2),
     );
     save(j);
-    let info = await new Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
       let worker = new Worker(new URL("./worker.js", import.meta.url), {
         workerData: {
           o: j.o,
@@ -119,32 +107,20 @@ async function pump() {
         if (m.info) resolve(m.info);
         else if (m.error) reject(Error(m.error));
         else {
-          j.progress = m.progress;
-          if (m.progress.key) checkpoint(j, m.progress);
+          try {
+            progress(m.progress);
+          } catch (e) {
+            Atomics.store(new Int32Array(flag), 0, 1);
+            reject(e);
+          }
         }
       });
       worker.on("error", reject);
       worker.on("exit", () => reject(Error("Tiến trình dựng dừng đột ngột.")));
     });
-    if (j.status !== "cancelled") {
-      delete j.refresh;
-      j.status = "done";
-      j.progress.percent = 100;
-      j.history.unshift({ rev: j.rev, ...info });
-    }
-  } catch (e) {
-    if (j.status !== "cancelled") {
-      j.status = "error";
-      j.error = e.message.slice(0, 400);
-    }
-  } finally {
-    save(j);
-    permissions.delete(j.id);
-    active = null;
-    busy = false;
-    setImmediate(pump);
-  }
-}
+  },
+});
+const { enqueue } = queue;
 app.use((req, res, next) => {
   if (
     req.headers.host !== host ||
@@ -417,8 +393,6 @@ const roster = z
   )
   .max(20);
 function enqueueTogether(entries) {
-  if (queue.length + entries.length > 10)
-    throw Error("Hàng đợi không còn đủ chỗ.");
   const group = randomUUID();
   const all = entries.map((item) => ({
     ...item,
@@ -432,19 +406,7 @@ function enqueueTogether(entries) {
     history: [],
     usage: [],
   }));
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    for (const j of all) save(j);
-    db.exec("COMMIT");
-  } catch (e) {
-    db.exec("ROLLBACK");
-    throw e;
-  }
-  for (const j of all) {
-    jobs.set(j.id, j);
-    queue.push(j);
-  }
-  setImmediate(pump);
+  queue.enqueueAll(all);
   return { id: all[0].id, group, ids: all.map((j) => j.id) };
 }
 app.post("/api/variants/:action", (req, res) => {
@@ -569,17 +531,15 @@ function apply(j, edits, order, recipes, importing = false) {
 app.post("/api/jobs/:id/:action", (req, res) => {
   let j = job(req),
     a = req.params.action;
-  if (a === "cancel" && running(j)) {
-    guard.revoke(j.id);
-    queue = queue.filter((x) => x !== j);
-    if (active === j) Atomics.store(new Int32Array(flag), 0, 1);
-    j.status = "cancelled";
+  if (["cancel", "pause", "resume", "first"].includes(a)) {
+    queue.control(j, a);
+    return res.json({ id: j.id, status: j.status });
   } else if (a === "folder") {
     spawn("explorer.exe", [path.resolve(root(j))], { windowsHide: true }).on(
       "error",
       () => {},
     );
-  } else if (running(j) || active === j)
+  } else if (running(j) || j.status === "paused")
     throw Error("Đợi tác vụ dừng trước khi sửa.");
   else if (a === "refresh") {
     const index = z
@@ -654,9 +614,5 @@ app.use((e, req, res, next) =>
 );
 app.listen(port, "127.0.0.1", () => {
   console.log("http://" + host);
-  for (let j of jobs.values())
-    if (running(j)) {
-      j.board.warning.push("Khôi phục từ cache, dùng bộ quy tắc cục bộ.");
-      enqueue(j);
-    }
+  queue.recover();
 });
