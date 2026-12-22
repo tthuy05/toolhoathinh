@@ -137,3 +137,7 @@ PUSHED · origin/main xác minh đến 8681f4f. V4.4 TESTED. 58/58. node asset-d
 ## TESTED · reflow science diagrams for vertical video
 
 PUSHED · origin/main xác minh đến b056fe4. V4.5 TESTED. 61/61. Năm bố cục ngang và dọc, kiểm khung MP4 và Chrome với lề dưới 8%. Xem data/v4/framing/matrix.jpg và browser.png. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate duck feet preening and diving
+
+PUSHED · origin/main xác minh đến 5b93e6b. V4.6 · vịt. 64/64 rồi 6/6 sau sửa cuối bờ ao. Video duck3 19,67 s, đã xem đá, lông, chân và đường lặn, giữ 8/9 cảnh khi sửa. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
