@@ -410,11 +410,12 @@ function create() {
     for (const field of ["volume", "pacing"])
       $("[name=" + field + "]").closest("label").hidden = !k;
     $("#saveVoice").hidden = !k;
-    if (config.examples.length < 6 && k) {
+    const legacy = !config.knowledgeVersion && config.examples.length < 8;
+    if (legacy && k) {
       $("#narration .voice-note").textContent =
         "Máy chủ này đang chạy bản cũ. Hãy mở máy chủ V3 để dựng video kiến thức.";
     }
-    $("#make").disabled = k && (!config.piper || config.examples.length < 6);
+    $("#make").disabled = k && (!config.piper || legacy);
     draft();
   }
   $("[name=preset]").onchange = toggle;

@@ -101,3 +101,7 @@ Mốc trước đã xác minh origin/main (8b10050). M6a · data/k-ui.log xác n
 ## fix scene continuity and step labels
 
 Mốc trước đã xác minh origin/main (2719265). M6b · 51/51 node --test tests/*.test.js, node build.js đạt. Xem data/showDw.jpg xác nhận chỉ người làm vườn tưới rau, cận cảnh đủ ba nhãn. Giữ đúng hình chiếc lá trên trang. Tách chương bằng dòng trống, thêm mẫu E cửa và bánh xe. Kiểm tra giải mã PCM, nguồn, mốc cuối SRT bằng tests/qa-knowledge.js.
+
+## open the running knowledge studio
+
+Mốc trước đã xác minh origin/main (f0080cc). M6c · máy chủ V2 cũ trên cổng 4173 chưa dừng được. Khi không đặt STUDIO_PORT, launcher ưu tiên máy chủ V3 đang chạy cạnh cổng mặc định nếu phát hiện bản cũ. STUDIO_NO_BROWSER=1 node launch.js trả 127.0.0.1 cổng 4174. node build.js và kiểm tra kích thước trang trên Chrome 390 px đạt.

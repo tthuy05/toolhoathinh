@@ -175,6 +175,7 @@ app.get("/viet/:index/:view", (req, res) => {
 });
 app.get("/api/config", (req, res) =>
   res.json({
+    knowledgeVersion: 3,
     catalog,
     piper: installed(),
     voiceLabels: Object.fromEntries(
