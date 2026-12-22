@@ -221,3 +221,7 @@ PUSHED · origin/main xác minh đến 711646e. P4/P5 đầy đủ, sửa ngữ 
 ## TESTED · detect script language and preview narration
 
 PUSHED · origin/main xác minh đến f3129b8. V5.1 bảo toàn TXT BOM, CRLF và dấu, đối chiếu nguyên bản và lời đọc, nhận diện VI/EN, kiểm Chrome và 102 test. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · track subjects across actions and negation
+
+PUSHED · origin/main xác minh đến bf5268f. V5.2 nhận diện thực thể, vai, tham chiếu, số lượng và phạm vi phủ định. 105/105 test và phim kiểm trao sách, đá chìm độc lập. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

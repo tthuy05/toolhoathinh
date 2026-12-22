@@ -188,3 +188,9 @@ data/v4/g15-2/film.mp4, actual.jpg, sample.wav. 561 khung H.264/AAC 720p24, 23,3
 102/102 test. Kiểm TXT UTF-8 BOM/không BOM, Markdown, DOCX, từ chối tệp rỗng, nhị phân, sai mã, hỏng, XLSX và quá giới hạn. Ô nhập giữ câu hỏi mở đầu. Các vị trí tính theo chỉ số UTF-16, giữ CRLF trong tệp khi chưa sửa, chuẩn hóa NFC trong lời đọc. Dòng Markdown bắt đầu bằng # và khối mã có hàng rào được liệt kê ở phần đối chiếu, không đọc. Chỉ nhận lời thuyết minh, cảnh báo mốc phụ đề và chỉ dẫn dựng được nhận biết. DOCX dùng văn bản thuần do Mammoth tách ra, không suy luận chỉ dẫn từ kiểu chữ. Nhận diện VI/EN là ước lượng theo từ và dấu, có thể sai với tên riêng hoặc tiếng Việt không dấu. Ưu tiên ngôn ngữ chỉ định, không đổi giọng giữa câu.
 
 node tests/isolated-browser.js source-browser chạy Chrome, data/v4/source-en.png, data/ui-tBQIIu. Tự chọn Bryce, chuyển Quang Huy khi dán tiếng Việt, tôn trọng chọn tay, giữ nguồn CRLF khi dựng phim 5,04 s. node tests/isolated-browser.js variants-browser đạt ở data/ui-WLXqQG, VI 7,96 s và EN 11,38 s. Kiểm tải MP4, VTT, SRT và chiều rộng điện thoại.
+
+## V5.2 · chủ thể và trạng thái
+
+105/105 test gồm phủ định, đại từ, lượng từ, cụm từ nhiều nghĩa và tách hai hành động trong một câu. Giữ bằng chứng theo vị trí trong nguồn tại board.concepts. Kiểm đặt sách đúng chủ, hướng dòng từ rễ lên lá, vịt vẫn nổi và đá chìm độc lập ở VI và EN. Giới hạn là đại từ còn phụ thuộc vật thể gần nhất, không suy diễn được hết câu nhiều nghĩa.
+
+fixtures/knowledge/scope.txt, data/v4/scope-1/film.mp4, actual.jpg. 20,08 s, 720p24, giải mã hết, 0 fetch. 4,19 s chưa trao, 6,81 s chuyển quyền, 7,33–8,32 s An hạ sách, 9,94 s vẫn đúng vị trí. Sửa lỗi đổi sang cảnh vườn do từ dưới đất. 11,86–14,07 s viên đá chìm, 15,69–19,84 s vịt bơi rồi ngừng chèo. Cảnh quan sát ở 9,94 s vẫn ít cử động đầu.
