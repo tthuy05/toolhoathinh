@@ -4,6 +4,28 @@ import { articulate, shapeFor } from "../lib/visemes.js";
 import { synthesize } from "../lib/audio.js";
 import { perform } from "../lib/v2/motion.js";
 import { pack, rig } from "../lib/v2/pack.js";
+import { detailsAt } from "../web/lips.js";
+
+test("inspector tracks the selected speaker, closure and frame offset", () => {
+  const shot = {
+    speaker: "a",
+    cast: [{ id: "a", name: "An" }],
+    start: 10,
+    frames: 2,
+    phonemeRate: 22050,
+    phonemes: [
+      { ipa: "a", viseme: "A", start: 0, end: 805 },
+      { ipa: "m", viseme: "MBP", start: 805, end: 920 },
+    ],
+    visemes: ["MBP", ""],
+  };
+  assert.equal(detailsAt([shot], 9, 24), null);
+  const hit = detailsAt([shot], 10, 24);
+  assert.equal(hit.actor, "An");
+  assert.equal(hit.ipa, "m");
+  assert.match(hit.shape, /Khép môi/);
+  assert.equal(detailsAt([shot], 11, 24).shape, "Nghỉ");
+});
 
 test("Vietnamese IPA maps consonants, tones and vowels to existing mouth artwork", () => {
   const table = {

@@ -1,3 +1,4 @@
+import { attachInspector } from "./lips.js";
 const $ = (q) => document.querySelector(q),
   all = (q) => [...document.querySelectorAll(q)],
   main = $("main");
@@ -498,7 +499,7 @@ async function view(id) {
     '</strong><span class="tag">Skia · CPU</span><span class="tag">' +
     (j.o.voice
       ? j.o.tts === "piper" && b.lang === "vi"
-        ? "Piper · CPU"
+        ? "Cấu hình · Piper"
         : "Giọng cục bộ"
       : "Tắt giọng") +
     "</span>" +
@@ -594,6 +595,8 @@ async function view(id) {
         "Bản dựng",
       ) +
       "</div></div>";
+    if (b.revision)
+      attachInspector($("#result .panel"), $("#result video"), r, u, name);
     $("[name=revision]").onchange = () =>
       result(j.history.find((x) => x.rev === +val("revision")));
   }

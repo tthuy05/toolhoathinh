@@ -80,6 +80,19 @@ try {
     () => document.querySelector("video").currentTime > 0.3,
   );
   await p.screenshot({ path: "data/v2-result.png" });
+  await p.locator(".lipInspector summary").click();
+  await p.locator(".nextLine").click();
+  assert.match(
+    await p.locator(".lipValues output").first().textContent(),
+    /Ông lão/,
+  );
+  const current = () => p.locator("video").evaluate((v) => v.currentTime);
+  const at = await current();
+  await p.click('[data-step="1"]');
+  assert.ok(Math.abs((await current()) - at - 1 / 24) < 0.001);
+  await p.click('[data-step="-1"]');
+  assert.ok(Math.abs((await current()) - at) < 0.001);
+  await p.locator(".lipInspector summary").click();
   await p.locator(".shot [name=view]").first().selectOption("right");
   await p.click("#edit");
   await p.waitForFunction(

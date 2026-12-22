@@ -58,3 +58,6 @@ Mốc trước đã xác minh origin/main (f924d99). Âm vị lấy từ chính 
 
 Mốc trước đã xác minh origin/main (9a012f1). MP4 720p mới dài 65,29 giây và 30,75 giây. Đã trích 8 khung cận mặt An và làm clip so sánh 16,08 giây từ hai bản ngang. Độ lệch lớn nhất trong phép đối chiếu PCM với âm thanh giải mã là 2 mẫu ở 22.050 Hz. Cache dùng lại 20/20 và 9/9 cảnh. Đã phát cả bản 1 và 2 của dự án mẫu trong Chrome, kiểm tra lại nghe thử và khôi phục storyboard.
 
+## Kiểm tra khẩu hình trong trình phát
+
+Đã đối chiếu mốc 15188b2 trên origin/main. Trình phát V2 đọc timeline theo bản dựng khi mở mục kiểm tra. Có thể xem người nói, giọng, âm vị và khẩu hình, chuyển đến lời thoại và tiến lùi một khung. Chrome đã phát bản 2, về bản 1 rồi trở lại bản 2. Thử màn hình rộng và 390 px. 37/37 bài kiểm thử đạt. Kiểm thử trình duyệt riêng cũng xác nhận nghe thử, xuất video, sửa cảnh và nhập lại storyboard.

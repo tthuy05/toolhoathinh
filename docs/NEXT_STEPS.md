@@ -1,2 +1,3 @@
 # Giọng Việt và khẩu hình V2
-Kiểm tra khả năng xem khẩu hình theo từng khung trong dự án, hoàn thiện tài liệu và xác minh Git.
+
+Đã kiểm tra phần xem từng khung ở bản cũ và mới. Cập nhật hướng dẫn cài giọng, giới hạn và số đo MP4. Xác minh lại gói cài, Git và liên kết của phim mẫu.

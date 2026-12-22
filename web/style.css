@@ -236,6 +236,52 @@ details {
 summary {
   margin-bottom: 10px;
 }
+.lipInspector {
+  padding-bottom: 0;
+  font-variant-numeric: tabular-nums;
+}
+.lipInspector .row {
+  margin: 0;
+  gap: 8px;
+}
+.lipInspector button {
+  padding: 7px 11px;
+  font-size: 14px;
+}
+.lipInspector button:disabled {
+  cursor: default;
+}
+.lipInspector .nextLine {
+  background: #efedff;
+  color: #5244a3;
+  border-color: transparent;
+}
+.lipValues {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 10px;
+  padding: 14px 18px;
+  margin-top: 12px;
+  background: #f5f6fa;
+  color: #57657b;
+  font-size: 13px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.lipValues output {
+  display: block;
+  color: #202740;
+  font-weight: 600;
+  font-size: 16px;
+}
+@media (max-width: 600px) {
+  .lipValues {
+    grid-template-columns: 1fr 2fr;
+  }
+  .lipValues div:first-child {
+    grid-column: 1/-1;
+  }
+}
 progress {
   accent-color: #6249dc;
   width: 100%;
