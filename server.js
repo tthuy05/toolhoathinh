@@ -10,6 +10,7 @@ import { vietCatalog, seriesCast } from "./lib/v2/director.js";
 import { lockCast } from "./lib/v2/rig.js";
 import { refine, allowed } from "./lib/provider.js";
 import { assets, readScript } from "./lib/import.js";
+import { recipes, generate } from "./lib/knowledge/factory.js";
 import { normalize } from "./lib/knowledge/speech.js";
 import { synthesize, sampleEffect, effects } from "./lib/audio.js";
 import {
@@ -138,10 +139,25 @@ app.use((req, res, next) => {
 });
 app.use(express.json({ limit: "2mb" }), express.static("web"));
 const items = library();
-app.get("/api/library", (req, res) => res.json({ revision, items }));
+const diagrams = Object.keys(recipes).map((id) => {
+  const { meta } = generate(id);
+  return {
+    id: meta.id,
+    label: meta.label,
+    detail: "V3 · SVG minh họa · " + meta.hash.slice(0, 10),
+    files: [id],
+    group: "Hình kiến thức",
+  };
+});
+app.get("/api/library", (req, res) =>
+  res.json({ revision, items: [...items, ...diagrams] }),
+);
 app.get("/viet/:index/:view", (req, res) => {
   const item = items[Number(req.params.index)];
   const view = Number(req.params.view);
+  const diagram = diagrams[Number(req.params.index) - items.length];
+  if (diagram && view === 0)
+    return res.type("image/svg+xml").send(generate(diagram.files[0]).svg);
   const file = item?.files[view];
   if (!file) return res.sendStatus(404);
   let source = svg(file);

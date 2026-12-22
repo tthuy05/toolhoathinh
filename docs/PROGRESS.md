@@ -81,3 +81,7 @@ Mốc trước đã xác minh origin/main (0f1444b). M2 · node --test tests/kno
 ## stage group actions and prop handoffs
 
 Mốc trước đã xác minh origin/main (59d02e1). M3 · 6/6 test V3. node knowledge.js A 720 xuất data/samples/v3-a-720-wide/film.mp4 440 frame trong 47,82 s. Xem data/m3.jpg và kiểm tra khung dọc. Giữ rig V2, dùng slot tay để chuyển quyển sách, bố trí đến sáu vai. Chưa có inset trang sách.
+
+## add reusable vector diagram assets
+
+Mốc trước đã xác minh origin/main (f3e80b0). M4a · 7/7 test V3 với node --test tests/knowledge.test.js, xem PNG tại data/diagrams. Thêm ba hình giới hạn palette V2 có revision, hash, thumbnail và nhóm Hình kiến thức trong thư viện. Không nhận mã SVG từ input.

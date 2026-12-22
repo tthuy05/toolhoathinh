@@ -126,3 +126,30 @@ test("watering actor moves once, same prop in all three beats", () => {
   assert.equal(b.marks[0].x, c.marks[0].x);
   assert.ok([a, b, c].every((x) => x.shot.instance === "props/watering_can@1"));
 });
+import {
+  generate,
+  materialize,
+  resolveAsset,
+} from "../lib/knowledge/factory.js";
+test("finite SVG palette, deterministic recipe, cache and resolver", async () => {
+  assert.equal(resolveAsset("sách").id, "props/book");
+  assert.equal(resolveAsset("nhà ngói").origin, "variant");
+  assert.equal(resolveAsset("luống rau tưới").parts.length, 2);
+  assert.equal(resolveAsset("mô hình lạ").origin, "diagram");
+  assert.throws(() => generate("<script>"));
+  for (const id of ["leaf", "drop", "wheel"]) {
+    const { svg, meta } = generate(id);
+    assert.ok(!/script|href|!DOCTYPE|image|url\(/iu.test(svg));
+    assert.deepEqual(generate(id).meta, meta);
+    const a = await materialize(id),
+      b = await materialize(id);
+    assert.ok(b.hit);
+    assert.equal(a.image.width, 800);
+    assert.ok(fs.statSync("data/diagrams/" + meta.hash + ".png").size > 500);
+  }
+  assert.ok(
+    plan(fixture("B")).shots.some((s) =>
+      s.generated.some((x) => x.id === "diagram/drop"),
+    ),
+  );
+});
