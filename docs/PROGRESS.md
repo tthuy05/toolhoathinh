@@ -165,3 +165,7 @@ PUSHED · origin/main xác minh đến d9c0a02. G11 và G13 có clip thực, m�
 ## TESTED · animate individual ants along a trail
 
 PUSHED · origin/main xác minh đến df908ec. G02 có 5 cá thể, đường cong, ra vào tổ, râu, chân, thức ăn đi cùng kiến. Hai test mới và MP4 22,75 giây. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate swimming and gill exchange
+
+PUSHED · origin/main xác minh đến 39ece01. G03 cá chép 23,67 giây, kiểm bằng MP4, vây, đuôi, dừng, cận cảnh mang, xoay đầu và đàn cá bạc. 83/83 test. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

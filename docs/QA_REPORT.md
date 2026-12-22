@@ -114,3 +114,9 @@ Hai kịch bản minh họa tự viết, 1280×720, 24 fps, H.264/AAC, giọng V
 fixtures/knowledge/ants.txt. Bản thử data/v4/g02-1/actual.jpg bị mất cá thể lúc quay về. Sửa đường đi hai chiều, giữ từng cá thể theo quãng đường và pha chân riêng. Dời nhãn tránh đường đi, kiểm 61 thời điểm mỗi cảnh, cả hai khổ, lề 0 và 12. node --test tests/colony.test.js đạt 2/2.
 
 data/v4/g02-2/film.mp4, actual.jpg, quality.json và timeline.json. 546 khung, 22,75 s, 720p24, H.264/AAC, giải mã hết, 0 fetch. 1,50–6,60 s rời tổ, 8,85 s sáu chân và râu, 13,01–15,15 s lần lượt đổi hướng, 18,03–22,43 s về tổ. Điểm 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, tổng 80. Hình nhìn từ trên, thấy lá ở viền, chưa vẽ rõ gốc cây. Đường chấm biểu thị đường đi, không phải độ đậm hay số liệu hóa học.
+
+## V4.6 · G03
+
+fixtures/knowledge/gills.txt. Dùng giải thích về [cấu tạo và chức năng của cá, Đại học Hawaii](https://manoa.hawaii.edu/exploringourfluidearth/biological/fish/structure-and-function-fish) để kiểm chiều nước qua mang và ô xy từ nước vào máu. Các chấm biểu diễn quá trình định tính. Hình phóng to là sơ đồ, không mô phỏng vi thể theo tỷ lệ.
+
+data/v4/g03-1/actual.jpg còn hai nhãn rời. data/v4/g03-2/film.mp4 và actual.jpg thêm phần phóng to ở 16,48 s. 1,21–4,29 s vây và đuôi, 10,96 s nắp mang, 13,34–19,13 s chiều nước, 20,87–23,23 s xoay rồi bơi đi. H.264/AAC, 1280×720, 568 khung, 23,67 s. Giải mã toàn phim, không thiếu đoạn, 0 fetch. 83/83 test gồm hướng bơi sau khi quay, dừng, khác pha trong đàn và 51 mẫu vị trí mỗi khổ hình. Tự chấm 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, tổng 80. Tư thế chính diện khi quay là mẫu cách điệu ngắn.
