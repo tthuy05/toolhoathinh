@@ -2,7 +2,35 @@
 
 Môi trường thử ngày 21/12/2026 dùng Intel Core i5-12500H, Node 24.20.0, FFmpeg/ffprobe 9.0.2, Skia CPU và eSpeak NG WASM. Không dùng khóa API thật. Số đo phụ thuộc tải máy, không phải cam kết tốc độ.
 
-## Việt 2D V2
+## Giọng Việt Piper và khẩu hình V2
+
+Đã kiểm tra bản cài mới qua `npm.cmd ci` và `node install-voices.js` trong thư mục thử riêng. Sau khi tải và kiểm tra mô hình, các lượt dựng mẫu chạy trên CPU. Cả 37 bài kiểm thử đều đạt với mô hình đã cài. Trên máy thiếu mô hình, bài thử năm giọng sẽ được đánh dấu bỏ qua.
+
+~~~powershell
+npm.cmd run voices:install
+npm.cmd run build
+npm.cmd test
+npm.cmd run test:v2-ui
+node viet-smoke.js --piper
+node viet-smoke.js --piper --vertical
+node tests/qa-v2.js --piper
+node tests/qa-speech.js
+~~~
+
+| Tệp trong data/samples | Cảnh | Khung | Thời lượng | Dựng lần đầu | Dựng lại | Dung lượng |
+|---|---:|---:|---:|---:|---:|---:|
+| v2-village-piper/film.mp4 | 20 | 1.567 | 65,29 s | 119,12 s | 6,59 s, 20/20 clip | 64.485.057 byte |
+| v2-vertical-piper/film.mp4 | 9 | 738 | 30,75 s | 52,53 s | 3,75 s, 9/9 clip | 18.740.156 byte |
+| v2-village-piper/compare.mp4 | 2 đoạn lặp với mỗi bộ đọc | 386 | 16,08 s | | | 2.801.105 byte |
+
+Hai lần dựng mẫu chạy đồng thời trong hai thư mục riêng. Bản 2 dựng độc lập trong ứng dụng có 1.568 khung, dài 65,33 giây, 1280×720, 24 fps. Sai khác một khung giữa hai lần tổng hợp Piper đến từ nhịp đọc. Các lần dùng lại cùng cache giữ nguyên âm thanh và mốc. Bản 1 trong ứng dụng vẫn dài 76,17 giây ở 960×540.
+
+- Đã thử cả năm giọng, câu có dấu thanh và khoảng nghỉ, tốc độ, cao độ, cache hỏng, chặn mạng khi tổng hợp và nhánh âm vị eSpeak. Kiểm tra khép môi ngắn ở 24 và 30 fps, vai im lặng, góc sau, trả lại biểu cảm. Các cảnh thoại mẫu có lời bà, An và ông. Lời kể không điều khiển miệng diễn viên.
+- `tests/qa-speech.js` so sánh đoạn đầu từng cảnh của âm thanh AAC đã giải mã với PCM 22.050 Hz đã trộn trước khi ghép. Tương quan nhỏ nhất 0,99993. Độ lệch lớn nhất đo được là 2 mẫu ở phim ngang, 1 mẫu ở đoạn dọc. Số đo chỉ kiểm tra đồng bộ khi ghép âm thanh. Độ đúng của từng âm vị chưa được đối chiếu với bản gán nhãn thủ công của chuyên gia.
+- Đã nghe lời kể, lời bà, An và ông từ các MP4, xem ảnh `visemes.jpg` của cả hai tỷ lệ và xem khung đầu, giữa từng cảnh, khung cuối. Đã kiểm tra nút tiến lùi một khung, chuyển tới lời thoại và chuyển bản 2 → 1 → 2 trên Chrome, bao gồm màn hình rộng 390 px.
+- Khi đã có cả hai phim ngang, chạy `node tests/compare-voices.js` để tạo clip so sánh trong `v2-village-piper`. Máy thử giữ phim eSpeak trước nâng cấp. Nếu chưa có phim eSpeak, chạy `node viet-smoke.js` trước. Khi đó cả hai bản mới đều sử dụng dữ liệu âm vị V2.
+
+## Việt 2D V2 trước khi thêm Piper
 
 Chạy từ thư mục dự án sau khi thiết lập. Chạy hai lệnh restart lần lượt vì chúng dùng chung cổng 4187. Kiểm thử Chrome dùng cổng 4193 và cơ sở dữ liệu tạm.
 

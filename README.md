@@ -14,7 +14,15 @@ Trong PowerShell tại thư mục dự án, chạy lần lượt
 .\start.bat
 ~~~
 
-Lần đầu cần mạng để npm cài gói theo package-lock.json. Những lần sau chỉ cần nhấp đúp start.bat. Máy đã cài xong có thể dùng ngay. Mở [Mây Studio](http://127.0.0.1:4173) nếu trình duyệt chưa tự mở. Để đổi cổng, đặt $env:STUDIO_PORT='4180' trước khi chạy. Chỉ chạy một máy chủ cho cùng thư mục data. Ctrl+C ở cửa sổ chạy máy chủ để dừng. Đóng tab vẫn tiếp tục dựng.
+Lần đầu cần mạng để npm cài gói theo package-lock.json và tải mô hình Piper tiếng Việt khoảng 77 MB. Những lần sau chỉ cần nhấp đúp start.bat. Mở [Mây Studio](http://127.0.0.1:4173) nếu trình duyệt chưa tự mở. Để đổi cổng, đặt $env:STUDIO_PORT='4180' trước khi chạy. Chỉ chạy một máy chủ cho cùng thư mục data. Ctrl+C ở cửa sổ chạy máy chủ để dừng. Đóng tab vẫn tiếp tục dựng.
+
+## Giọng Việt và khẩu hình
+
+- Chọn **Piper · tự chia giọng theo vai** ở **Bộ đọc tiếng Việt**. Ứng dụng dùng CPU trên máy sau khi cài, không cần khóa API. Bản nháp mới dùng Piper nếu đã cài mô hình. Dự án cũ giữ cấu hình trước đó đến khi bạn lưu bản mới.
+- Mở **Giọng kể và hình ảnh** để thử câu đầu của kịch bản. Trong **Nhân vật**, chọn giọng cho từng vai và bấm **Nghe thử**. Lựa chọn ở từng cảnh được ưu tiên trước giọng của vai. Chọn **Tự động** cho cảnh và **Tiếng Việt** cho vai để dùng bộ đọc chung.
+- Trong mẫu làng quê, Ngọc Lan đọc lời kể, Minh Anh đọc lời bà, Quang Huy đọc lời ông và Thu Hà đọc lời An. Còn có giọng Yến Nhi để chọn. An dùng giọng đã nâng cao độ. Tốc độ mặc định 155 là mức tham chiếu, số từ thực tế phụ thuộc giọng, dấu câu và độ dài câu.
+- Với phim V2 mới, mở **Kiểm tra khẩu hình** bên dưới trình phát. Bấm **Đến lời thoại** để dừng ở khung bắt đầu nói, dùng **Khung trước** và **Khung sau** để so người nói, âm vị và dáng miệng. Số khung trong giao diện tính từ 1. Phim cũ vẫn phát được. Chọn **Lưu và dựng bản mới** để tạo dữ liệu âm vị cho phiên bản mới.
+- Nếu tải giọng thất bại, chạy `npm.cmd run voices:install` rồi tải lại trang. Có thể chọn **eSpeak NG** để dùng giọng cơ bản đi kèm.
 
 ## Dựng phim với thư viện Việt 2D V2
 
@@ -27,15 +35,16 @@ V2 có 20 nhân vật, mỗi nhân vật có ba góc nhìn. Góc trái dùng b�
 
 Khi viết lời dẫn cho sơ đồ, nêu rõ đối tượng và hướng. Ví dụ “Trong hình cắt lớp ngôi nhà mùa hè, luồng gió thổi từ trái sang phải.” Bộ dựng chỉ minh họa nội dung kịch bản. Nên kiểm tra hướng mũi tên và nhãn khi làm phim giải thích.
 
-### Xuất lại hai phim mẫu ở 720p
+### Xuất lại hai phim mẫu với Piper ở 720p
 
 ~~~powershell
-node viet-smoke.js
-node viet-smoke.js --vertical
-node tests/qa-v2.js
+node viet-smoke.js --piper
+node viet-smoke.js --piper --vertical
+node tests/qa-v2.js --piper
+node tests/qa-speech.js
 ~~~
 
-Mẫu ngang nằm ở `data/samples/v2-village/`, mẫu dọc rút gọn ở `data/samples/v2-vertical/`. Trong mỗi thư mục có `film.mp4`, `film.srt`, `storyboard.json`, `timeline.json` và `storyboard.jpg` trích từ MP4 sau bước kiểm tra. Chạy lại sẽ cập nhật đầu ra của hai mẫu này. Xem [kịch bản](fixtures/scripts/viet_v2_day.txt) và [kết quả đo](docs/TESTING.md).
+Mẫu ngang nằm ở `data/samples/v2-village-piper/`, mẫu dọc rút gọn ở `data/samples/v2-vertical-piper/`. Mỗi thư mục có MP4, SRT, storyboard và timeline. Sau khi kiểm tra có thêm `storyboard.jpg`, ảnh cận mặt `visemes.jpg` và số đo `sync.json`. Chạy lại sẽ cập nhật đầu ra của hai mẫu này. Bỏ `--piper` để dựng vào thư mục riêng bằng eSpeak NG. Lệnh `node tests/compare-voices.js` ghép các câu thoại từ hai phim ngang có sẵn thành `v2-village-piper/compare.mp4`. Xem [kịch bản](fixtures/scripts/viet_v2_day.txt) và [kết quả đo](docs/TESTING.md).
 
 ## Nhập kịch bản và quản lý bản xuất
 
@@ -54,10 +63,10 @@ Ví dụ
 
 ## Chế độ và dữ liệu
 
-- Local là mặc định. Giọng eSpeak NG đã đi kèm gói cài. Không gửi nội dung ra dịch vụ ở chế độ này. Thử giọng trước, chọn ngôn ngữ rõ ràng nếu văn bản không dấu.
+- Local là mặc định. Piper và eSpeak NG tổng hợp âm thanh trên máy. Không gửi nội dung ra dịch vụ ở chế độ này. Thử giọng trước, chọn ngôn ngữ rõ ràng nếu văn bản không dấu.
 - Ollama là tùy chọn. Dùng model đã cài cục bộ trên 127.0.0.1:11434. Nếu lỗi, ứng dụng dùng quy tắc.
 - OpenAI mặc định tắt. Backend chỉ đọc OPENAI_API_KEY từ môi trường lúc chạy. Không điền khóa vào mã, kịch bản hoặc file dự án. Để dùng, bật quyền trong Cài đặt, chọn Hybrid hoặc OpenAI, nhập model, giá trên một triệu token, ngày giá, ngân sách USD và giới hạn lượt, token rồi cho phép riêng lần dựng. Hybrid chỉ gửi cảnh có độ tin cậy thấp. OpenAI gửi từng cảnh để chọn chỉ dẫn minh họa. Chi phí hiển thị là ước tính. Tắt quyền sẽ chặn lượt mới, lượt đã gửi có thể tính phí. Dựng lại dùng phân cảnh hiện có, không tự gọi trả phí. Không hỗ trợ cloud TTS, ảnh hoặc video.
 - Dữ liệu dự án, bản nháp trình duyệt và SQLite lưu cục bộ dưới dạng đọc được. Thư mục làm việc này nằm trong OneDrive. Windows có thể đồng bộ các tệp theo cấu hình của bạn. Với kịch bản riêng tư, đặt cả thư mục ứng dụng ngoài vùng đồng bộ trước khi dùng. Chỉ dùng trên máy cá nhân tin cậy, tránh chia sẻ cổng qua proxy.
-- Giới hạn 30.000 ký tự, 400 cảnh, 30 phút đầu ra, một tác vụ dựng tại một thời điểm. V2 có 20 danh tính cho một loạt phim, tối đa bốn vai cùng cảnh. Bộ dựng cũ cho phép 50 vai, tối đa hai vai cùng cảnh. Chưa kiểm chứng sát ngưỡng 30 phút. Quy tắc có thể nhận nhầm vai và chọn một động tác chính khi câu có nhiều hành động. Giọng tổng hợp có âm sắc máy. Khẩu hình thay đổi theo biên độ tiếng nói, chưa phân tích từng âm vị.
+- Giới hạn 30.000 ký tự, 400 cảnh, 30 phút đầu ra, một tác vụ dựng tại một thời điểm. V2 có 20 danh tính cho một loạt phim, tối đa bốn vai cùng cảnh. Bộ dựng cũ cho phép 50 vai, tối đa hai vai cùng cảnh. Chưa kiểm chứng sát ngưỡng 30 phút. Quy tắc có thể nhận nhầm vai. Giọng tổng hợp có thể đọc sai chữ viết tắt và tên riêng. V2 ghép các âm vị có dáng môi gần nhau vào cùng một hình miệng. Bộ dựng cũ dùng biên độ.
 
 Xem [kiểm thử](docs/TESTING.md), [khắc phục sự cố](docs/TROUBLESHOOTING.md), [tài nguyên](docs/ASSET_LICENSES.md) và [kiến trúc](docs/ARCHITECTURE.md).

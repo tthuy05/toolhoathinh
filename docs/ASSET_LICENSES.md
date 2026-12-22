@@ -8,7 +8,9 @@
 | Hiệu ứng, nhạc | Sóng tổng hợp và giai điệu trong lib/audio.js. Không dùng bản thu ngoài. |
 | Các biểu tượng đạo cụ khác, chữ | Gọi Segoe UI Emoji và Arial cài trên Windows. Không kèm tệp font. Áp dụng điều khoản font hệ thống của máy sử dụng. |
 | Bốn kịch bản thử | Trích từ tài liệu đặc tả người dùng cung cấp, dùng kiểm tra dự án. |
-| Giọng đọc | @echogarden/espeak-ng-emscripten 0.3.5, GPL-3.0 theo metadata của gói. Xem node_modules/@echogarden/espeak-ng-emscripten/COPYING và https://github.com/echogarden-project/espeak-ng-emscripten. |
+| Giọng Việt Piper | Mô hình [CakeByVPBank, Piper v3 tiếng Việt](https://huggingface.co/CakeByVPBank/piper-pgl-v4-vi_VN-version39_epoch39), nguồn ghi MIT. Phiên bản `8ea50134bea762f6a1faac671e1a33c41871289c`. Trình cài tải ONNX và JSON vào data/voices và kiểm tra SHA-256 trong lib/voice-model.js. Git không lưu trọng số. |
+| Phát âm và giọng cơ bản | @echogarden/espeak-ng-emscripten 0.3.5, GPL-3.0 theo metadata của gói. Xem node_modules/@echogarden/espeak-ng-emscripten/COPYING và [nguồn](https://github.com/echogarden-project/espeak-ng-emscripten). |
+| Thực thi mô hình | onnxruntime-node 1.23.2 và @bufbuild/protobuf 2.17.0. Phiên bản và điều kiện phân phối ghi trong package-lock.json và giấy phép từng gói. |
 | Skia qua @napi-rs/canvas | Xem package.json và LICENSE của gói cài theo package-lock.json. |
 | FFmpeg và ffprobe | Dùng bản trên PATH của máy. Không kèm binary. Kiểm tra ffmpeg -L trước khi phân phối lại. |
 | Ảnh nhập | Người dùng quản lý quyền của ảnh và nội dung nhập. Không tự cấp phép lại. |

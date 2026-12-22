@@ -61,3 +61,7 @@ Mốc trước đã xác minh origin/main (9a012f1). MP4 720p mới dài 65,29 g
 ## Kiểm tra khẩu hình trong trình phát
 
 Đã đối chiếu mốc 15188b2 trên origin/main. Trình phát V2 đọc timeline theo bản dựng khi mở mục kiểm tra. Có thể xem người nói, giọng, âm vị và khẩu hình, chuyển đến lời thoại và tiến lùi một khung. Chrome đã phát bản 2, về bản 1 rồi trở lại bản 2. Thử màn hình rộng và 390 px. 37/37 bài kiểm thử đạt. Kiểm thử trình duyệt riêng cũng xác nhận nghe thử, xuất video, sửa cảnh và nhập lại storyboard.
+
+## Bàn giao giọng Việt
+
+Đã xác minh 32ecfcb trên origin/main. Cập nhật README, nguồn mô hình, kiến trúc, cách khắc phục lỗi và kết quả kiểm chứng. Kiểm tra bản cài riêng, năm giọng CPU, hai MP4 720p, clip nghe đối chiếu và dự án mẫu có đủ hai phiên bản. Hai lệnh kiểm tra video và âm thanh đều đạt sau lần xuất lại từ cache.
