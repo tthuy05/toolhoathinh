@@ -73,3 +73,7 @@ Mốc trước đã xác minh origin/main (bd8d906). M0. Xác nhận 37/37, buil
 ## add offline knowledge narration
 
 Mốc trước đã xác minh origin/main (4274728). M1 · node --test tests/knowledge.test.js đạt 2/2. node knowledge.js A 540 xuất data/samples/v3-a-540-wide/film.mp4 440 frame, 18,33 s, 8/8 đoạn vi-piper-2, không viseme. Xem data/m1.jpg thấy sách đến tay An quá sớm, giới hạn bốn người, sẽ sửa ở M2–3.
+
+## plan visual beats from Vietnamese narration
+
+Mốc trước đã xác minh origin/main (0f1444b). M2 · node --test tests/knowledge.test.js đạt 4/4. Kiểm tra tám ảnh data/showAw.jpg từ fixture A, sách đúng chủ và đủ năm vai. Mẫu B–D trong fixtures/knowledge, phân cảnh lưu ý, trích đoạn, offset, hành động và cảnh báo. Chỉ cho provider gợi ý góc máy ở V3.

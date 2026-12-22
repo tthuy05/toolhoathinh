@@ -187,7 +187,12 @@ app.get("/api/config", (req, res) =>
           Number(a.startsWith("viet_v2")) - Number(b.startsWith("viet_v2")) ||
           a.localeCompare(b),
       )
-      .map((x) => fs.readFileSync("fixtures/scripts/" + x, "utf8")),
+      .map((x) => fs.readFileSync("fixtures/scripts/" + x, "utf8"))
+      .concat(
+        ["A", "B", "C"].map((x) =>
+          fs.readFileSync("fixtures/knowledge/" + x + ".txt", "utf8"),
+        ),
+      ),
   }),
 );
 app.get("/api/doctor", (req, res) => res.json(diagnose()));

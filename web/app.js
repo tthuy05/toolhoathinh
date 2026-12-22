@@ -248,6 +248,9 @@ function create() {
         "Lớp học",
         "Ông và An",
         "Một ngày ở làng · V2",
+        "Trao sách · V3",
+        "Từ vườn đến ao · V3",
+        "Hướng chuyển động · V3",
       ],
       "",
       "",
@@ -670,7 +673,7 @@ async function view(id) {
         "Bản dựng",
       ) +
       "</div></div>";
-    if (b.revision)
+    if (b.revision && !b.preset)
       attachInspector($("#result .panel"), $("#result video"), r, u, name);
     $("[name=revision]").onchange = () =>
       result(j.history.find((x) => x.rev === +val("revision")));
@@ -740,6 +743,7 @@ async function view(id) {
     "transition",
   ];
   if (b.revision) fields.push("view", "diagramMode");
+  if (b.preset) fields = ["camera", "mood", "light", "transition", "view"];
   $("#board").innerHTML =
     "<h2>Phân cảnh · " +
     b.shots.length +
@@ -794,6 +798,24 @@ async function view(id) {
           esc(b.actors.find((x) => x.id === s.speaker)?.name || "Lời kể") +
           "</strong><p>" +
           esc(s.text) +
+          (s.beats
+            ? "</p><small>" +
+              esc(
+                "Nguồn " +
+                  s.sourceStart +
+                  "–" +
+                  s.sourceEnd +
+                  " · " +
+                  s.goal +
+                  " · " +
+                  s.beats.map((x) => name(x.action)).join(" → "),
+              ) +
+              "<br>" +
+              esc([s.place, ...s.assets].join(" · ")) +
+              "</small>" +
+              (s.warning ? '<p class="warn">' + esc(s.warning) + "</p>" : "") +
+              "<p>"
+            : "") +
           '</p><div class="fields">' +
           fields
             .map((k) =>
@@ -836,6 +858,11 @@ async function view(id) {
             Number(el.querySelector("input").value);
         }),
     );
+  if (b.preset) {
+    for (const e of all('#board [name="tts"],#board [name="voice_id"]'))
+      e.closest("label").hidden = true;
+    for (const e of all("#board .hear,.shot .up,.shot .down")) e.hidden = true;
+  }
   all(".shot").forEach((el) => {
     el.querySelector(".up").onclick = () =>
       el.previousElementSibling?.before(el);

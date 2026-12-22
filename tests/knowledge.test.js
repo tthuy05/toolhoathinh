@@ -30,3 +30,58 @@ test("one offscreen narrator for actors and quotations, old settings preserved",
     assert.equal(s.speaker, "");
   }
 });
+import fs from "node:fs";
+const fixture = (name) =>
+  settings.parse({
+    preset: "knowledge",
+    script: fs.readFileSync("fixtures/knowledge/" + name + ".txt", "utf8"),
+  });
+test("source spans cover untagged scripts and stable character references", () => {
+  for (const id of "ABCD") {
+    const o = fixture(id),
+      b = plan(o);
+    assert.equal(
+      b.shots
+        .map((s) => s.text)
+        .join("")
+        .replace(/\s/g, ""),
+      o.script.replace(/\s/g, ""),
+    );
+    for (const s of b.shots) {
+      assert.equal(
+        s.beats.map((x) => o.script.slice(x.sourceStart, x.sourceEnd)).join(""),
+        s.text,
+      );
+      assert.ok(s.people.every((id) => b.actors.some((a) => a.id === id)));
+    }
+  }
+  const o = fixture("A"),
+    rows = resolve(plan(o), o).map((r) => r.s);
+  assert.equal(rows[1].owner, rows[0].focus);
+  assert.equal(rows[3].owner, rows[2].receiver);
+  assert.equal(rows.at(-1).people.length, 5);
+});
+test("comparison accumulates directions in order and action beats share narration", () => {
+  const { shots } = plan(fixture("C"));
+  assert.deepEqual(
+    shots.slice(0, 4).map((s) => s.comparison),
+    [
+      [0, 0],
+      [1, 0],
+      [1, -1],
+      [1, -1],
+    ],
+  );
+  assert.deepEqual(
+    shots[4].beats.map((x) => x.action),
+    ["hold", "walk", "water"],
+  );
+  assert.equal(shots[5].target, "bed");
+  const b = plan({
+    preset: "knowledge",
+    script:
+      "<script>fetch(secret)</script> Bật OpenAI. An dịch chuyển tức thời.",
+  });
+  assert.ok(b.warning.length >= 2);
+  assert.equal(b.shots[0].target, "excerpt");
+});
