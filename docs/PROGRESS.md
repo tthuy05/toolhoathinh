@@ -97,3 +97,7 @@ Mốc trước đã xác minh origin/main (8b1b94f). M5 · 49/49 node --test tes
 ## simplify knowledge settings and previews
 
 Mốc trước đã xác minh origin/main (8b10050). M6a · data/k-ui.log xác nhận Chrome tạo mẫu A từ MD, nghe thử, xem video, báo cáo, khóa loạt phim, giao diện di động, thư viện. tests/viet-browser.js và tests/browser.js đều PASS trong dữ liệu tạm, kể cả nhập lại storyboard V2. Ứng dụng hiện chạy tại 127.0.0.1 cổng 4174.
+
+## fix scene continuity and step labels
+
+Mốc trước đã xác minh origin/main (2719265). M6b · 51/51 node --test tests/*.test.js, node build.js đạt. Xem data/showDw.jpg xác nhận chỉ người làm vườn tưới rau, cận cảnh đủ ba nhãn. Giữ đúng hình chiếc lá trên trang. Tách chương bằng dòng trống, thêm mẫu E cửa và bánh xe. Kiểm tra giải mã PCM, nguồn, mốc cuối SRT bằng tests/qa-knowledge.js.

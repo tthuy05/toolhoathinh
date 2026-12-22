@@ -5,7 +5,7 @@ const [name = "A", height = "720", aspect = "wide"] = process.argv.slice(2);
 if (!/^[A-Z]+$/.test(name)) throw Error("A, B, C, D");
 const script = [...name]
   .map((id) => fs.readFileSync("fixtures/knowledge/" + id + ".txt", "utf8"))
-  .join("\n");
+  .join("\n\n");
 if (!["wide", "vertical"].includes(aspect)) throw Error("wide/vertical");
 const started = performance.now();
 global.fetch = () => {
@@ -39,5 +39,8 @@ const stats = {
   planMs,
   peakRSS: process.resourceUsage().maxRSS * 1024,
 };
-fs.writeFileSync(out + "/benchmark.json", JSON.stringify(stats, null, 2));
+const log = out + "/benchmark.json";
+if (fs.existsSync(log) && !fs.existsSync(out + "/first-run.json"))
+  fs.copyFileSync(log, out + "/first-run.json");
+fs.writeFileSync(log, JSON.stringify(stats, null, 2));
 console.log(JSON.stringify(stats));

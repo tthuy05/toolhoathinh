@@ -316,3 +316,37 @@ test("local ignores an environment key, unavailable Ollama preserves the board",
     else process.env.OPENAI_API_KEY = prev;
   }
 });
+test("chapter boundaries release stage, keep identity and repair step labels without losing the diagram", () => {
+  const o = fixture("D"),
+    b = plan(o),
+    q = preflight(b, o),
+    rows = resolve(b, o);
+  assert.equal(rows[35].cast.length, 1);
+  assert.equal(rows[35].cast[0].character_id, "character/gardener");
+  assert.ok(rows[59].s.assets.includes("diagram/leaf"));
+  const { s, cast } = rows[38],
+    l = scene(s.place, "16x9");
+  s.beats.forEach((b, i) => {
+    b.from = i * 20;
+    b.end = (i + 1) * 20;
+  });
+  s.layout = compose(l, cast, s);
+  s.overlays = annotations(s, l, 60);
+  checkLayout(q, s, cast, l, 60);
+  assert.equal(q.fixes.length, 1);
+  assert.equal(s.overlays.length, 4);
+  const detail = s.overlays.find((a) => a.type === "detail");
+  assert.ok(
+    s.overlays
+      .filter((a) => a.type === "step")
+      .every((a) => a.bounds[1] + a.bounds[3] <= detail.bounds[1]),
+  );
+});
+test("entrance and exit cross the stage edge intentionally", () => {
+  const b = plan({ preset: "knowledge", script: "An đi vào sân. An rời sân." });
+  for (const [i, s] of b.shots.entries()) {
+    const [p] = compose(scene(s.place, "16x9"), b.actors, s);
+    assert.equal(p.crossing, i ? "exit" : "enter");
+    assert.ok(i ? p.x + p.travel > 1600 : p.x - p.travel < 0);
+  }
+});

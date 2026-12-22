@@ -1,3 +1,3 @@
 # Video kiến thức V3
 
-M6b · hoàn tất kiểm tra clip dài, thống kê nguồn, âm lượng và khung hình với node tests/qa-knowledge.js, cập nhật hướng dẫn.
+Xác nhận node tests/qa-knowledge.js trên A, B, C ngang/dọc, D và DEBCA. Ghi số đo dựng đầu, dựng lại, giới hạn và hướng dẫn.
