@@ -173,3 +173,7 @@ PUSHED · origin/main xác minh đến 39ece01. G03 cá chép 23,67 giây, kiể
 ## TESTED · add root uptake and germination scenes
 
 PUSHED · origin/main xác minh đến c5655f9. G04 và tua nhanh nảy mầm, hai khổ hình, hai phép thử chuyên biệt và hai phim ngoại tuyến. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate rice fields and fish trenches
+
+PUSHED · origin/main xác minh đến 27c9513. G05, 562 khung, mực nước động và chuyển động cá trong mương. Kiểm 4/4 test liên quan. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

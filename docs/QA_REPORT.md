@@ -126,3 +126,9 @@ data/v4/g03-1/actual.jpg còn hai nhãn rời. data/v4/g03-2/film.mp4 và actual
 fixtures/knowledge/roots.txt kiểm cơ chế theo [WSU](https://askdruniverse.wsu.edu/2024/03/14/plants-need-water/). Bản g04-1 thiếu chi tiết mạch dẫn. data/v4/g04-2/film.mp4 và actual.jpg có mặt cắt dần hiện rễ 3,42–6,13 s, dòng vào rễ 8,40 s, phóng to mạch gỗ 11,13 s, nước đến lá 14,52 s và thoát hơi 18,15 s. Cùng một cây. Mũi tên biểu thị chiều nước, không đo vận tốc. H.264/AAC 720p24, 553 khung, 23,04 s, giải mã hết, 0 fetch. Nghe mẫu 9–14 s. Điểm lần lượt 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, tổng 80. Hạn chế là vệt hơi nhỏ và nền đồi lặp lại.
 
 Thử bổ sung fixtures/knowledge/sprout.txt, data/v4/sprout-1/film.mp4 và actual.jpg, 335 khung, 13,96 s, 0 fetch. 1,42–13,80 s từ hạt đến hai lá. node --test tests/growth.test.js 2/2. Đối chiếu hướng đi mạch dẫn, cùng gốc cây, năm giai đoạn, lề phụ đề và nhãn tiếng Anh.
+
+## V4.6–7 · G05
+
+fixtures/knowledge/paddy.txt, đối chiếu [FAO, mô hình lúa cá](https://www.fao.org/4/a0823e/a0823e.pdf#page=19). Sửa mực nước che bông lúa khi dựng dọc, kiểm 61 thời điểm/cảnh mỗi khổ, hai mức lề. node --test tests/paddy.test.js tests/gills.test.js 4/4, kể cả khi ruộng không có cá.
+
+data/v4/g05-1/film.mp4, actual.jpg, sample.wav. 562 khung H.264/AAC, 720p24, 23,42 s, 0 fetch, giải mã toàn bộ. 2,21–6,50 s chênh độ sâu, 10,50 s rễ và cá, 12,70–14,93 s vây, đuôi và quãng bơi, 15,61–19,05 s nước rút, 21,33 s cùng thửa ruộng. Nghe mẫu 15–20 s. Tự chấm từng tiêu chí 4/5, tổng 80. Hình mặt cắt định tính, chỉ thấy một khóm khi chuyển cận và không minh họa người canh tác.
