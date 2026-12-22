@@ -201,3 +201,7 @@ PUSHED · origin/main xác minh đến 1c2f0da. G09 Hình bàn tay, ngâm, cận
 ## TESTED · compare drying shirts in moving air
 
 PUSHED · origin/main xác minh đến a0b2714. G10 Hai điều kiện phơi, gió và hình cận bay hơi. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate rice milling stages
+
+PUSHED · origin/main xác minh đến c58049e. G12 Từ hạt thóc đến gạo trắng. Kiểm thứ tự bóc trấu và xát cám. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

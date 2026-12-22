@@ -158,3 +158,7 @@ fixtures/knowledge/fingers.txt, node --test tests/fingers.test.js. Chỉ tái hi
 ## V4.6–7 · G10
 
 fixtures/knowledge/laundry.txt, node --test tests/laundry.test.js. Đối chiếu [West Texas A&M](https://www.wtamu.edu/~cbaird/sq/2015/03/06/when-hang-drying-clothes-which-is-faster-indoors-or-outdoors/). data/v4/g10-1/film.mp4, actual.jpg, sample.wav. 720p24 H.264/AAC, 514 khung, 21,42 s, giải mã hết, 0 fetch. 1,79–5,17 s cùng độ ướt, 7,48–9,68 s vải lay khi có gió, 11,94–14,98 s ký hiệu hơi ẩm, 21,12 s đối chiếu kết quả. Nghe 11–16 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Màu đậm nhạt và giọt biểu thị độ ẩm tương đối giữa hai áo, không đo thời gian khô.
+
+## V4.6–7 · G12
+
+fixtures/knowledge/milling.txt, node --test tests/milling.test.js. Đối chiếu [FAO](https://www.fao.org/4/ac344e/ac344e.htm). data/v4/g12-1/film.mp4, actual.jpg, sample.wav. H.264/AAC 720p24, 546 khung, 22,75 s, giải mã hết, 0 fetch. 1,40–4,38 s bông lúa và hạt, 7,81 s tách vỏ, 11,38 s gạo lứt, 14,58 s xát cám, 17,85–21,02 s gạo trắng và đối chiếu. Nghe 9–14 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Mô hình lớp hạt, không mô phỏng dây chuyền hay tỷ lệ khối lượng.
