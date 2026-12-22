@@ -4,7 +4,15 @@ import { catalog, plan } from "./lib/plan.js";
 import { effects } from "./lib/audio.js";
 import { validate } from "./lib/v2/pack.js";
 console.log(validate());
-for (let dir of [".", "web", "lib", "lib/v2", "lib/knowledge", "tests"])
+for (let dir of [
+  ".",
+  "web",
+  "lib",
+  "lib/v2",
+  "lib/knowledge",
+  "lib/science",
+  "tests",
+])
   for (let f of fs.readdirSync(dir).filter((x) => x.endsWith(".js")))
     execFileSync(process.execPath, ["--check", dir + "/" + f], {
       windowsHide: true,

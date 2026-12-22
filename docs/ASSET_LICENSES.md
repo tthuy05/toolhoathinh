@@ -18,3 +18,5 @@
 | Ảnh nhập | Người dùng quản lý quyền của ảnh và nội dung nhập. Không tự cấp phép lại. |
 
 Danh sách recipe nằm trong data/manifest.json sau build. Khi đóng gói phân phối cần rà soát điều khoản thư viện và tài sản đi kèm, đặc biệt GPL.
+
+Cảnh ao và họa tiết mới trong lib/science/pond.js và style.js do dự án vẽ bằng Canvas. Dùng lại SVG gốc và màu V2, giữ điều kiện sử dụng gốc. Mẫu pond.txt trích từ fixture B trong kho.

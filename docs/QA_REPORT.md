@@ -47,3 +47,9 @@ UNVERIFIED đến khi có minh chứng. Ghi kết quả kế tiếp theo mã, gi
 | V7.1–7.4 | UNVERIFIED | Hàng đợi, phục hồi, hiệu năng, Chrome và Windows |
 | V8.1–8.3 | UNVERIFIED | Gói xuất, ảnh bìa, nội dung đăng cục bộ |
 | FINAL | UNVERIFIED | P1–14, G01–15, 150 fixture, bản dài dựng mới, checklist mục 15 |
+
+## V4.1 · PASS kiểm tra phong cách
+
+Chạy node tests/style.js. Xem data/v4/style/proof.jpg và 12 PNG gốc, 3 cảnh × ngang/dọc × 720/1080. Vịt, nhà và ông ở ba hướng giữ mẫu V2. Bảy bảng màu chung viền mực, tương phản chữ trên nền đặc 13,02. Kích thước rig và tỉ lệ giữ nguyên theo pack. Cảnh xa giảm tương phản, vật chính rõ, mặt cắt đứng tách lớp dưới nước.
+
+node tests/film.js fixtures/knowledge/pond.txt pond2 tạo data/v4/pond2/film.mp4, 9,46 s, 227 khung 1280×720, H.264 và AAC, 0 fetch, 9,34 s có cache tiếng, vẽ mới bốn cảnh. Xem pond1/actual.jpg và pond2/actual.jpg trích từ MP4. So B 51,5 s với pond2 4,9 và 6,4 s, cá lớn hơn, nhãn đã đi cùng cá. Tách đường bơi khỏi chân vịt sau lần đầu và giảm nhảy vị trí ở đường cắt. Chân vẫn là lớp V2, chưa có chuyển động chèo và dừng. Chưa chấm G01.

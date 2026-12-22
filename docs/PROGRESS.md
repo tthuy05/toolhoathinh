@@ -117,3 +117,7 @@ Mốc trước đã xác minh origin/main (f0080cc). M6c · máy chủ V2 cũ tr
 ## TESTED · add isolated browser and video checks
 
 PUSHED · origin/main xác minh đến 955ea1e. R0 PASS. Xem docs/QA_REPORT.md, ASSET_COVERAGE.md và PERFORMANCE.md. 51/51, build, doctor, Chrome, 6 MP4 đã kiểm lại. Bản sao SQLite, G01 và 150 tiêu đề lưu riêng trong data/v4. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · add shared style and layered pond
+
+PUSHED · origin/main xác minh đến 11ace5d. V4.1 TESTED. 51/51, build, tests/style.js và video pond2. Xem docs/QA_REPORT.md. Không thay gói gốc. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
