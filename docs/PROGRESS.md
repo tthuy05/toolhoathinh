@@ -65,3 +65,7 @@ Mốc trước đã xác minh origin/main (9a012f1). MP4 720p mới dài 65,29 g
 ## Bàn giao giọng Việt
 
 Đã xác minh 32ecfcb trên origin/main. Cập nhật README, nguồn mô hình, kiến trúc, cách khắc phục lỗi và kết quả kiểm chứng. Kiểm tra bản cài riêng, năm giọng CPU, hai MP4 720p, clip nghe đối chiếu và dự án mẫu có đủ hai phiên bản. Hai lệnh kiểm tra video và âm thanh đều đạt sau lần xuất lại từ cache.
+
+## record explainer baseline
+
+Mốc trước đã xác minh origin/main (bd8d906). M0. Xác nhận 37/37, build.js kiểm 1.467 tệp, 926 lớp. Kiểm tra MP4 và nghe giọng số 2. Không có AGENTS.md ở gốc. Máy i5-12500H, RTX 3050 Laptop, RAM khoảng 16 GiB, trống 162 GB.
