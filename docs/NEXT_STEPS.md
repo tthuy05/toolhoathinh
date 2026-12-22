@@ -1,3 +1,3 @@
 # Video kiến thức V3
 
-M1. Giữ mã cũ. Thêm preset kiến thức một giọng nam và thử phim ngắn trong data/samples/v3-a.
+M2 · tách ý và trạng thái vật theo nguồn. Kiểm tra node --test tests/knowledge.test.js và node knowledge.js A 540.

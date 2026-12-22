@@ -69,3 +69,7 @@ Mốc trước đã xác minh origin/main (9a012f1). MP4 720p mới dài 65,29 g
 ## record explainer baseline
 
 Mốc trước đã xác minh origin/main (bd8d906). M0. Xác nhận 37/37, build.js kiểm 1.467 tệp, 926 lớp. Kiểm tra MP4 và nghe giọng số 2. Không có AGENTS.md ở gốc. Máy i5-12500H, RTX 3050 Laptop, RAM khoảng 16 GiB, trống 162 GB.
+
+## add offline knowledge narration
+
+Mốc trước đã xác minh origin/main (4274728). M1 · node --test tests/knowledge.test.js đạt 2/2. node knowledge.js A 540 xuất data/samples/v3-a-540-wide/film.mp4 440 frame, 18,33 s, 8/8 đoạn vi-piper-2, không viseme. Xem data/m1.jpg thấy sách đến tay An quá sớm, giới hạn bốn người, sẽ sửa ở M2–3.

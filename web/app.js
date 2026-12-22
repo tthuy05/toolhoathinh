@@ -43,6 +43,11 @@ async function api(path, data, raw = false) {
 config = await api("config");
 const C = config.catalog,
   labels = {
+    knowledge: "Video kiến thức · một giọng nam",
+    dialogue: "Nâng cao · hội thoại",
+    normal: "Vừa",
+    calm: "Chậm",
+    brisk: "Nhanh",
     ...config.vietLabels,
     ...config.voiceLabels,
     piper: "Piper · tự chia giọng theo vai",
@@ -197,7 +202,7 @@ function options() {
   let o = Object.fromEntries(new FormData($("#create")));
   for (let k of ["portrait", "voice", "music", "sfx", "subs"])
     o[k] = $('[name="' + k + '"]').checked;
-  for (let k of ["height", "fps", "rate", "seed"]) o[k] = +o[k];
+  for (let k of ["height", "fps", "rate", "seed", "volume"]) o[k] = +o[k];
   if (!o.image) delete o.image;
   return o;
 }
@@ -212,6 +217,12 @@ async function send(data, btn) {
 }
 function create() {
   let o = duplicate || JSON.parse(localStorage.draft || "{}");
+  if (!o.preset)
+    o = {
+      ...JSON.parse(localStorage.knowledgeDefaults || "{}"),
+      ...o,
+      preset: duplicate ? "dialogue" : "knowledge",
+    };
   const seriesFrom = duplicate?.seriesFrom;
   duplicate = null;
   main.innerHTML =
@@ -243,7 +254,9 @@ function create() {
     ) +
     '<small>TXT · MD · DOCX · JSON</small></div><textarea required class="wide" id="script" name="script" maxlength="30000" placeholder="Nhập lời kể và lời thoại. Ví dụ&#10;An bước ra sân.&#10;An: Chào ông ạ!">' +
     esc(o.script) +
-    '</textarea><div class="row between"><small id="count"></small><small>Tự lưu trên trình duyệt</small></div></form><section class="panel" id="prefs"><h2>Phong cách</h2><div class="two">' +
+    '</textarea><div class="row between"><small id="count"></small><small>Tự lưu trên trình duyệt</small></div></form><section class="panel" id="prefs"><h2>Thiết lập video</h2>' +
+    select("preset", ["knowledge", "dialogue"], o.preset, "Chế độ") +
+    '<div id="narration"><p>Quang Huy · nam miền Bắc · Piper offline</p><small>Đọc nguyên văn, kể cả lời thoại. Diễn viên minh họa không nhép theo lời kể.</small></div><div id="styles"><h2>Phong cách</h2><div class="two">' +
     ["viet_v2", ...C.style.filter((x) => x !== "viet_v2")]
       .map(
         (x, i) =>
@@ -260,7 +273,7 @@ function create() {
           "</label>",
       )
       .join("") +
-    '</div><div class="two">' +
+    '</div></div><div class="two">' +
     select("height", [1080, 720, 540], o.height, "Độ phân giải (p)") +
     select("fps", [24, 30], o.fps, "Khung hình / giây") +
     select("language", ["auto", "vi", "en"], o.language, "Ngôn ngữ") +
@@ -273,8 +286,21 @@ function create() {
     check("sfx", "Hiệu ứng", o.sfx !== false) +
     "</div>" +
     enginePicker(o.tts || (config.piper ? "piper" : "espeak")) +
-    '<details><summary>Giọng kể và hình ảnh</summary><div class="two">' +
+    '<details id="advanced"><summary>Giọng kể và hình ảnh</summary><div class="two">' +
     select("narrator", C.voice, o.narrator, "Giọng kể") +
+    input(
+      "volume",
+      o.volume || 100,
+      "Âm lượng (%)",
+      "number",
+      'min="20" max="120"',
+    ) +
+    select(
+      "pacing",
+      ["calm", "normal", "brisk"],
+      o.pacing || "normal",
+      "Nhịp hình",
+    ) +
     input(
       "rate",
       o.rate || 155,
@@ -292,6 +318,7 @@ function create() {
     select("image", ["", ...config.images], o.image, "Ảnh minh họa") +
     "</div>" +
     button("test", "Nghe thử") +
+    button("saveVoice", "Lưu mặc định") +
     '</details><div id="provider">' +
     select(
       "mode",
@@ -316,6 +343,49 @@ function create() {
       o.script.length +
       " / 30.000 ký tự";
   }
+  function toggle() {
+    const k = val("preset") === "knowledge";
+    $("#styles").hidden = k;
+    $("#narration").hidden = !k;
+    $("#advanced").open = k;
+    for (const field of ["language", "tts", "voice", "narrator", "image"])
+      $("[name=" + field + "]").closest("label").hidden = k;
+    for (const field of ["volume", "pacing"])
+      $("[name=" + field + "]").closest("label").hidden = !k;
+    $("#saveVoice").hidden = !k;
+    draft();
+  }
+  $("[name=preset]").onchange = toggle;
+  toggle();
+  on("saveVoice", () => {
+    const {
+      rate,
+      volume,
+      pacing,
+      height,
+      fps,
+      portrait,
+      seed,
+      subs,
+      music,
+      sfx,
+      quality,
+    } = options();
+    localStorage.knowledgeDefaults = JSON.stringify({
+      rate,
+      volume,
+      pacing,
+      height,
+      fps,
+      portrait,
+      seed,
+      subs,
+      music,
+      sfx,
+      quality,
+    });
+    notify("Đã lưu thiết lập video kiến thức");
+  });
   form.oninput = prefs.oninput = draft;
   form.onsubmit = (e) => e.preventDefault();
   draft();
@@ -323,6 +393,8 @@ function create() {
     let n = e.target.selectedIndex;
     if (n) {
       $("#script").value = config.examples[n - 1];
+      $("[name=preset]").value = n <= 5 ? "dialogue" : "knowledge";
+      toggle();
       if (n === 5) $("[name=style][value=viet_v2]").checked = true;
       draft();
     }
@@ -383,7 +455,8 @@ function create() {
     draft();
   };
   on("test", async (event) => {
-    const v = val("narrator"),
+    const k = val("preset") === "knowledge",
+      v = k ? "vi-piper-2" : val("narrator"),
       text = val("script").trim().split(/\n/)[0].slice(0, 150);
     const en =
       val("language") === "en" ||
@@ -392,7 +465,9 @@ function create() {
         !/[À-ỹ]/u.test(text.replace(/[^\p{L}]/gu, "")));
     await listen(event.currentTarget, {
       voice: v === "auto" ? (en ? "en-us" : "vi") : v,
-      tts: val("tts"),
+      tts: k ? "piper" : val("tts"),
+      preset: val("preset"),
+      volume: +val("volume"),
       rate: +val("rate"),
       text,
     });

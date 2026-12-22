@@ -10,6 +10,7 @@ import { vietCatalog, seriesCast } from "./lib/v2/director.js";
 import { lockCast } from "./lib/v2/rig.js";
 import { refine, allowed } from "./lib/provider.js";
 import { assets, readScript } from "./lib/import.js";
+import { normalize } from "./lib/knowledge/speech.js";
 import { synthesize, sampleEffect, effects } from "./lib/audio.js";
 import {
   installed,
@@ -205,6 +206,8 @@ app.get("/image/:id", (req, res) => {
 app.post("/api/voice", async (req, res) => {
   const input = z
     .object({
+      preset: settings.shape.preset,
+      volume: settings.shape.volume,
       voice: z.enum(catalog.voice.slice(1)),
       tts: settings.shape.tts,
       character: z.string().max(60).optional(),
@@ -219,7 +222,24 @@ app.post("/api/voice", async (req, res) => {
     (voice.startsWith("vi")
       ? "Xin chào, chúng ta cùng kể chuyện."
       : "Welcome to the studio.");
-  const { audio } = await synthesize(text, voice, input.pitch, input.rate);
+  const { audio } = await synthesize(
+    input.preset === "knowledge" ? normalize(text) : text,
+    voice,
+    input.pitch,
+    input.rate,
+  );
+  if (input.preset === "knowledge")
+    for (let i = 44; i < audio.length; i += 2)
+      audio.writeInt16LE(
+        Math.max(
+          -32767,
+          Math.min(
+            32767,
+            Math.round((audio.readInt16LE(i) * input.volume) / 100),
+          ),
+        ),
+        i,
+      );
   res.type("wav").send(audio);
 });
 app.get("/api/effect/:id", (req, res) =>
@@ -320,13 +340,18 @@ const roster = z
   .max(20);
 app.post("/api/jobs", (req, res) => {
   let { options, payment, edits, order, recipes } = req.body,
-    o = settings.parse(options);
+    o = settings.parse({
+      ...(!options?.style && { preset: "knowledge" }),
+      ...options,
+    });
   const parent =
     o.style === "viet_v2" && req.body.seriesFrom
       ? jobs.get(req.body.seriesFrom)
       : null;
   if (o.style === "viet_v2" && req.body.seriesFrom && !parent?.board.revision)
     throw Error("Không tìm thấy dự án gốc của loạt phim.");
+  if (parent?.o.preset === "knowledge" && o.preset === "knowledge")
+    Object.assign(o, { volume: parent.o.volume, rate: parent.o.rate });
   let previous = seriesCast(parent?.board);
   if (!parent && o.style === "viet_v2" && edits && req.body.roster) {
     previous = roster.parse(req.body.roster);
