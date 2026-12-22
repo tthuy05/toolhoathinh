@@ -85,3 +85,44 @@ test("comparison accumulates directions in order and action beats share narratio
   assert.ok(b.warning.length >= 2);
   assert.equal(b.shots[0].target, "excerpt");
 });
+import { scene, pack } from "../lib/v2/pack.js";
+import { compose, performanceAt } from "../lib/knowledge/composition.js";
+import { camera } from "../lib/v2/scene.js";
+test("one to six actors on ground with safe camera and non-overlapping silhouettes", () => {
+  const b = plan({
+    preset: "knowledge",
+    script:
+      "Ông lão, An, bà cụ, người nông dân, người làm vườn và cô giáo cùng đứng trong sân.",
+  });
+  assert.equal(b.actors.length, 6);
+  for (const aspect of ["16x9", "9x16"])
+    for (let n = 1; n <= 6; n++) {
+      const l = scene("village_yard", aspect),
+        [w, h] = l.canvas,
+        s = b.shots[0],
+        cast = b.actors.slice(0, n);
+      const positions = compose(l, cast, s);
+      for (let t of [0, 0.5, 1]) {
+        let cam = camera(l, s, t, positions);
+        positions.forEach((p, i) => {
+          assert.ok(pack.characters[cast[i].character_id]);
+          assert.equal(p.y, l.anchors.actor_2.xy[1]);
+          assert.ok(p.y < h - l.safe_area.caption_keepout_bottom);
+          if (i) assert.ok(p.x - positions[i - 1].x >= 76 * p.scale);
+          for (const d of [-1, 1]) {
+            const x = cam.x + (p.x + d * 46 * p.scale) * cam.zoom;
+            assert.ok(x >= 0 && x <= w);
+          }
+        });
+      }
+    }
+});
+test("watering actor moves once, same prop in all three beats", () => {
+  const o = fixture("C"),
+    { s, cast } = resolve(plan(o), o)[4];
+  const p = compose(scene(s.place, "16x9"), cast, s);
+  const [a, b, c] = s.beats.map((_, i) => performanceAt(s, p, i));
+  assert.ok(a.marks[0].x > b.marks[0].x);
+  assert.equal(b.marks[0].x, c.marks[0].x);
+  assert.ok([a, b, c].every((x) => x.shot.instance === "props/watering_can@1"));
+});

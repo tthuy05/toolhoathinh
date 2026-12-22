@@ -1,3 +1,3 @@
 # Video kiến thức V3
 
-M3 · điều chỉnh vị trí, tay, camera và chuyển động theo beat. Kiểm tra hai tỷ lệ bằng node knowledge.js A 720.
+M4 · triển khai SVG hữu hạn, phần giải thích trực quan và kiểm tra chuyển động từng vật. Chạy node --test tests/knowledge.test.js rồi dựng B, C.
