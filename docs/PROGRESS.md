@@ -125,3 +125,7 @@ PUSHED · origin/main xác minh đến 11ace5d. V4.1 TESTED. 51/51, build, tests
 ## TESTED · track actors props and ducks across cuts
 
 PUSHED · origin/main xác minh đến d29adde. V4.2 TESTED. 54/54, vidéo state2 và ảnh so sánh trong data/v4. Giao sách giữ vị trí, cập nhật người cầm, điểm đặt, nhận dạng vịt và trạng thái theo nhịp. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · add bilingual science asset library
+
+PUSHED · origin/main xác minh đến cfc895a. V4.3 TESTED cho catalog. Kiểm tra 132 hình ở 3 mốc, Chrome có 15 nhóm mới, MP4 catalog giải mã được. Mức minh họa theo từng kịch bản cần kiểm riêng. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

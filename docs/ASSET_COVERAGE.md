@@ -21,3 +21,7 @@ R0 đọc packs/viet-v2/ASSETS_V2.json qua lib/v2/pack.js và node build.js. vie
 | 15 Giả định | Có cây | Cặp trước và sau |
 
 Tệp data/v4/topics.json có 150 tiêu đề riêng tư. Chưa tính thành kịch bản hoặc kết quả kiểm thử. Hai TXT ở data/v4/001.vi.txt và 001.en.txt mỗi bản có 8 đoạn gốc.
+
+## V4.3 · Danh mục có hình thật
+
+node tests/atlas.js xuất data/v4/atlas/index.json, sheet-0.jpg đến sheet-2.jpg. 132 mục với alias VI và EN, nhãn, loại, nguồn, revision, viewBox và các mốc. 30 từ V2, 3 từ V3, 99 vector mới. Số mục của nhóm 01 đến 15 lần lượt là 10, 11, 7, 11, 9, 10, 9, 11, 7, 7, 11, 13, 6, 9, 1. Kịch bản giả định có thể dùng lại hình từ nhóm khác. Đây là kiểm tra tài nguyên. 150 kịch bản và vận động cơ chế phải nghiệm thu riêng. Còn thiếu một số chi tiết chuyên biệt như mang, lông tơ và chuyển động chân màng.

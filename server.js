@@ -1,4 +1,5 @@
 import express from "express";
+import { libraryEntries, thumbnail } from "./lib/science/catalog.js";
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -150,9 +151,15 @@ const diagrams = Object.keys(recipes).map((id) => {
   };
 });
 app.get("/api/library", (req, res) =>
-  res.json({ revision, items: [...items, ...diagrams] }),
+  res.json({ revision, items: [...items, ...diagrams, ...libraryEntries] }),
 );
-app.get("/viet/:index/:view", (req, res) => {
+app.get("/viet/:index/:view", async (req, res) => {
+  if (!/^\d{1,5}$/.test(req.params.index) || !/^\d$/.test(req.params.view))
+    return res.sendStatus(404);
+  const vector =
+    libraryEntries[Number(req.params.index) - items.length - diagrams.length];
+  if (vector && req.params.view === "0")
+    return res.type("png").send(await thumbnail(vector.id));
   const item = items[Number(req.params.index)];
   const view = Number(req.params.view);
   const diagram = diagrams[Number(req.params.index) - items.length];

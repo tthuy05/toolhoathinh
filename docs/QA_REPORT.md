@@ -57,3 +57,7 @@ node tests/film.js fixtures/knowledge/pond.txt pond2 tạo data/v4/pond2/film.mp
 ## V4.2 · PASS trên mẫu kiểm tra
 
 Chạy node tests/film.js fixtures/knowledge/continuity.txt state2. 28,21 s, 720p24, 13 cảnh, 49,41 s với cache tiếng, 0 fetch. So data/v4/state1/actual.jpg và data/v4/state2/actual.jpg. Trao lúc 6,14 s, An mở sách ở 8 s, sách trên nền tại 11,15 s, nhặt lại 13,63 s. 15,8 s đủ sáu người và giữ bàn sau khi sửa. Từ 19,7 đến 25 s giữ một con vịt qua bờ, xuống nước, cận và rộng. 27,4 s thấy hai cá thể. Kiểm identity hash, trạng thái ghế và điểm đặt bằng tests/continuity.test.js ở hai tỷ lệ cho cảnh bàn. 54/54. Chrome phát lại hai dự án cũ từ máy chủ V3 cổng 4174 (65,33 s và 18,75 s). Còn phải kiểm lại trên máy chủ mới khi đổi kho. Nhịp bước xuống nước hiện chỉ nội suy vị trí, cần khớp chân ở V4.6.
+
+## V4.3 · PASS catalog 15 nhóm
+
+node tests/atlas.js kiểm 396 lượt vẽ, viền và alias. Sửa lá trinh nữ vượt khung khi gập, phân biệt từ glass theo nhóm và làm rõ hình gương, kính, kim loại. node tests/isolated-browser.js atlas-browser mở Chrome, nạp đủ 132 PNG 384 px, tìm từ không dấu và English, kiểm khung 1280/390. Xem data/v4/atlas/library.png. node tests/atlas-film.js tạo và giải mã catalog.mp4 22,5 s, 540 khung 720p24. Xem frames.jpg đủ 15 nhóm. Video danh mục không có lời, không tính thay các tập G01–15.

@@ -1025,19 +1025,21 @@ async function library() {
   if (location.hash !== "#assets") return;
   const groups = [...new Set(items.map((x) => x.group))];
   main.innerHTML =
-    '<div class="row between"><h1>Thư viện · Việt 2D V2</h1>' +
+    '<div class="row between"><h1>Thư viện · Việt 2D và hình kiến thức</h1>' +
     button("original", "Thư viện cũ và ảnh nhập") +
     '</div><div class="row">' +
     select("kind", groups, groups[0], "") +
     '<input id="search" placeholder="Tên hoặc từ khóa"><small id="summary"></small></div><div class="cards viet"></div>';
   on("original", originalLibrary);
+  const fold = (s) =>
+    s.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "").replace(/đ/g, "d");
   function show() {
     const group = val("kind"),
-      query = $("#search").value.toLowerCase();
+      query = fold($("#search").value.trim());
     const subset = items.filter(
       (x) =>
         x.group === group &&
-        [x.id, x.label, x.detail].join(" ").toLowerCase().includes(query),
+        fold([x.id, x.label, x.detail, x.aliases].join(" ")).includes(query),
     );
     $("#summary").textContent = subset.length + " mục";
     $(".cards").innerHTML = subset
