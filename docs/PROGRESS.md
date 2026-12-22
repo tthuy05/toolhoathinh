@@ -245,3 +245,7 @@ PUSHED · origin/main xác minh đến 059f0b3. V5.5 118/118 test đạt. Đã �
 ## TESTED · illustrate preening and limit narration peaks
 
 PUSHED · origin/main xác minh đến 6a8553f. Dựng lại và giải mã G01 hai ngôn ngữ. Nhãn tuyến dầu và giới hạn loài theo nguồn. Đo sau AAC, nghe mẫu và kiểm tra khung hình, 0 fetch. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · add pronunciation dictionaries to voice controls
+
+PUSHED · origin/main xác minh đến 6e0c3c7. Từ điển phát âm theo ngôn ngữ cho đối chiếu nguồn, nghe thử và xuất một hoặc nhiều phiên bản. Hai lượt Chrome đạt và không gọi mạng. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

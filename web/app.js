@@ -1,3 +1,4 @@
+import { mountLexicon } from "./lexicon.js";
 import { mountVariants, variantLinks } from "./variants.js";
 import { attachInspector } from "./lips.js";
 const $ = (q) => document.querySelector(q),
@@ -229,6 +230,11 @@ function options() {
   const raw = $("#create").originalScript;
   if (raw && raw.replace(/\r\n?/g, "\n") === o.script) o.script = raw;
   if (!o.image) delete o.image;
+  if (o.preset === "knowledge" && $("#create").lexicon)
+    o.pronunciation = $("#create").lexicon.read(
+      languageOf(o.script, o.language),
+      false,
+    );
   return o;
 }
 async function send(data, btn) {
@@ -388,6 +394,7 @@ function create() {
   source.innerHTML =
     '<summary>Đối chiếu lời đọc</summary><small>Vị trí ký tự tính từ 0 trong văn bản gốc. Máy giữ câu mở đầu và câu hỏi. Dòng tiêu đề Markdown và khối mã có dấu phân cách sẽ không được đọc.</small><div id="source-lines"></div>';
   form.append(source);
+  form.lexicon = mountLexicon(form, o, languageOf);
   function showSource() {
     if (!source.open || source.hidden) return;
     const data = options();
@@ -395,6 +402,7 @@ function create() {
       const parts = narration(
         data.script,
         languageOf(data.script, data.language),
+        data.pronunciation,
       );
       const skipped = voiceSource(data.script).notes;
       $("#source-lines").innerHTML =
@@ -439,7 +447,10 @@ function create() {
   function draft() {
     let o = options();
     delete o.sample;
-    localStorage.draft = JSON.stringify(o);
+    localStorage.draft = JSON.stringify({
+      ...o,
+      lexicons: form.lexicon.snapshot(),
+    });
     $("#count").textContent =
       (o.script.trim().match(/\S+/gu) || []).length +
       " từ · " +
@@ -482,6 +493,8 @@ function create() {
     lastLocale = n?.language;
     const info = sourceLanguage(script.value);
     source.hidden = !k || !narration;
+    form.lexicon.panel.hidden = source.hidden;
+    for (const el of form.lexicon.fields) el.disabled = source.hidden;
     if (k && n) {
       $("#narration .voice-note").innerHTML =
         "<strong>" +
@@ -599,6 +612,7 @@ function create() {
       music,
       sfx,
       quality,
+      lexicons: form.lexicon.snapshot(),
     });
     notify("Đã lưu thiết lập video kiến thức");
   });
@@ -680,7 +694,7 @@ function create() {
       v = k ? currentVoice()?.voice || "vi-piper-2" : val("narrator"),
       text = (
         k && narration
-          ? narration(script.value, currentVoice()?.language)[0]?.spoken || ""
+          ? narration(script.value, currentVoice()?.language)[0]?.text || ""
           : script.value.trim().split(/\n/)[0]
       ).slice(0, 150);
     const en =
@@ -690,6 +704,9 @@ function create() {
         !/[À-ỹ]/u.test(text.replace(/[^\p{L}]/gu, "")));
     await listen(event.currentTarget, {
       voice: v === "auto" ? (en ? "en-us" : "vi") : v,
+      pronunciation: k
+        ? form.lexicon.read(currentVoice()?.language)
+        : undefined,
       tts: k ? "piper" : val("tts"),
       preset: val("preset"),
       volume: +val("volume"),

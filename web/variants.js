@@ -42,6 +42,7 @@ export function mountVariants({
   }
   function body() {
     const opts = options();
+    parent.lexicon.read("vi");
     if (!opts.script.trim()) throw Error("Nhập kịch bản gốc tiếng Việt.");
     if (!targets().length) throw Error("Chọn ít nhất một phiên bản.");
     if ($("[name=mode]").value !== "local")
@@ -55,6 +56,7 @@ export function mountVariants({
       translation: text.replaceAll("|", " "),
       alignment: alignment.length ? alignment : undefined,
       englishRate: +$("#en-rate").value,
+      englishPronunciation: parent.lexicon.read("en"),
     };
   }
   details.addEventListener("input", refresh);
@@ -72,6 +74,7 @@ export function mountVariants({
     listen(e.currentTarget, {
       preset: "knowledge",
       voice: "en-piper-bryce",
+      pronunciation: parent.lexicon.read("en"),
       rate: +$("#en-rate").value,
       volume: options().volume,
       tts: "piper",

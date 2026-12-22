@@ -220,3 +220,8 @@ fixtures/knowledge/scope.txt, data/v4/scope-1/film.mp4, actual.jpg. 20,08 s, 720
 
 - Gắn chú thích tuyến dầu vào gốc đuôi, minh họa dầu phân bố trên lông. Chỉ hiển thị khi nguồn nêu rõ. Gắn giới hạn theo loài trước khi chuyển sang cá thể lặn. `node --test tests/pond-cue.test.js tests/duck.test.js` 5/5. Kiểm tra thủ công `g01-vi8/cues.jpg` và `g01-en3/cues.jpg`. Ba trang motion mỗi bản giống hệt bản ghép cuối.
 - Tăng mức lời và giảm đỉnh lớn trước khi ghép. True peak bản EN ban đầu chạm 0 dBTP sau AAC. Thêm bộ giới hạn lấy mẫu 192 kHz có bù trễ, ghép lại từ 23 đoạn hình đã xác thực mỗi bản. `node tests/compare-variants.js g01-vi9 g01-en4 pond` đạt. VI 92,958 s 1280×720, 24 cue, -16,1 LUFS, -2,8 dBTP. EN 122 s 1080×1920, 37 cue, -16,5 LUFS, -2,7 dBTP. Đều có 23 cảnh, chênh lệch kết thúc 0 ms và 0 fetch. Đã nghe đoạn chải lông hai ngôn ngữ. Âm cuối từ “vịt” trong câu này khá nhẹ. Không thay đổi lời nguồn. Lưu `pair.json` tại bản Anh. Chỉ số ánh xạ đủ 23 nhịp là kiểm tra theo quy tắc.
+
+### V6 · Từ điển theo ngôn ngữ
+
+- Mở Tùy chỉnh phát âm. Mỗi dòng theo mẫu `AI = ây ai`, tối đa 100 mục mỗi ngôn ngữ, phân biệt hoa thường. Dùng đối chiếu lời đọc hoặc nghe thử trước khi lưu mặc định. Từ điển không sửa phụ đề hay tự dịch.
+- `node --test tests/lexicon.test.js` đạt. Chrome qua `tests/isolated-browser.js` với source-browser và variants-browser xác nhận sửa đổi phát âm, chặn dòng trùng, chuyển ngôn ngữ không lẫn từ điển, kiểm tra script gốc. Dựng MP4 đơn 5,04 s và cặp VI 7,33 s 1280×720 / EN 11,375 s 720×1280, tải MP4 thật, kiểm tra phụ đề, cả hai harness báo 0 fetch phía server.

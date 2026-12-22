@@ -28,9 +28,18 @@ try {
     ),
   );
   await page.screenshot({ path: "data/v4/source-en.png", fullPage: true });
+  await page.click("#lexicon summary");
+  await page.fill("#pronounce-en", "duck = mallard");
+  assert.match(await page.innerText("#source-lines"), /mallard/);
+  await page.fill("#pronounce-en", "duck = mallard\nduck = duplicate");
+  assert.ok(
+    await page.locator("#pronounce-en").evaluate((e) => !e.validity.valid),
+  );
+  await page.fill("#pronounce-en", "duck = duck");
+  await page.fill("#pronounce-vi", "cm = xen ti mét");
   await page.fill("#script", "Nước trong lọ cao 2,5 cm.\nTại sao?");
   await page.waitForSelector(".voice-note:has-text('Quang Huy')");
-  assert.match(await page.innerText("#source-lines"), /2 phẩy 5 xăng ti mét/);
+  assert.match(await page.innerText("#source-lines"), /2 phẩy 5 xen ti mét/);
   await page.selectOption("[name=language]", "vi");
   await page.fill("#script", source);
   assert.match(await page.innerText(".voice-note"), /Quang Huy/);
@@ -50,6 +59,8 @@ try {
     await page.request.get(base + "/api/jobs/" + page.url().split("/").at(-1))
   ).json();
   assert.equal(job.o.script, source);
+  assert.deepEqual(job.o.pronunciation, { duck: "duck" });
+  assert.ok(job.board.shots[0].text.includes("duck"));
   assert.equal(job.o.narrator, "en-piper-bryce");
   assert.equal(job.status, "done");
   assert.deepEqual(errors, []);

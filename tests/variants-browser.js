@@ -19,6 +19,9 @@ try {
     "#script",
     fs.readFileSync("fixtures/knowledge/lift.vi.txt", "utf8"),
   );
+  await page.click("#lexicon summary");
+  await page.fill("#pronounce-en", "rope = rope");
+  await page.fill("#pronounce-vi", "dây = dây");
   await page.click("#variants summary");
   await page.check('#variants [value="en-tall"]');
   await page.setInputFiles("#peer-file", "fixtures/knowledge/lift.en.txt");
@@ -48,6 +51,10 @@ try {
     assert.equal(j.status, "done");
     assert.equal(j.usage.length, 0);
     masters.add(j.board.master.id);
+    assert.deepEqual(
+      j.o.pronunciation,
+      j.o.language === "vi" ? { dây: "dây" } : { rope: "rope" },
+    );
     const q = j.history[0].qa;
     assert.equal(q.decode, true);
     const url = base + "/file/" + id + "/1/film.";
