@@ -108,3 +108,9 @@ Hai kịch bản minh họa tự viết, 1280×720, 24 fps, H.264/AAC, giọng V
 
 - G11 fixtures/knowledge/pulley.txt → data/v4/g11-1, 24,25 s, dựng 22,49 s. So với bản lift-en.jpg, bánh xe đứng yên lúc giới thiệu, khoanh trục 4,77 s, dây chạy và vật đi lên 11,03–16,40 s, giữ cao tại 17,63–22,48 s. Điểm 5/5, 5/5, 4/5, 4/5, 4/5, 4/5, 4/5, tổng 88. Sơ đồ giữ cùng góc nhìn, chủ đích cho thấy độ dời của hai đầu dây. Không mô phỏng lực. Kiểm lại cặp diễn đạt khác nhau trên Chrome bằng tests/isolated-browser.js variants-browser, data/ui-P7q7ud, 7,42 s Việt và 11,38 s Anh.
 - G13 fixtures/knowledge/eclipse.txt → data/v4/g13-1, 29,04 s, dựng 27,38 s. Mặt Trăng lệch rồi đi vào giữa ở 14,08–17,10 s, điểm tối khoanh trên phần Trái Đất hướng về Mặt Trời tại 19,69–23,13 s, ra khỏi hàng tại 28,91 s. Điểm 4/5, 5/5, 4/5, 4/5, 4/5, 4/5, 4/5, tổng 83. Sơ đồ định tính không theo tỉ lệ, không phân biệt vùng nửa tối, có nhãn giới hạn minh họa. Kiểm 25 thời điểm mỗi cảnh ở cả hai bố cục và lề cực trị.
+
+## V4.6 · G02
+
+fixtures/knowledge/ants.txt. Bản thử data/v4/g02-1/actual.jpg bị mất cá thể lúc quay về. Sửa đường đi hai chiều, giữ từng cá thể theo quãng đường và pha chân riêng. Dời nhãn tránh đường đi, kiểm 61 thời điểm mỗi cảnh, cả hai khổ, lề 0 và 12. node --test tests/colony.test.js đạt 2/2.
+
+data/v4/g02-2/film.mp4, actual.jpg, quality.json và timeline.json. 546 khung, 22,75 s, 720p24, H.264/AAC, giải mã hết, 0 fetch. 1,50–6,60 s rời tổ, 8,85 s sáu chân và râu, 13,01–15,15 s lần lượt đổi hướng, 18,03–22,43 s về tổ. Điểm 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, tổng 80. Hình nhìn từ trên, thấy lá ở viền, chưa vẽ rõ gốc cây. Đường chấm biểu thị đường đi, không phải độ đậm hay số liệu hóa học.

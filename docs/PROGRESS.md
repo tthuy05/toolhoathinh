@@ -161,3 +161,7 @@ PUSHED · origin/main xác minh đến 23fe62b. Đối chiếu lời Anh Việt,
 ## TESTED · track pulley travel and eclipse shadows
 
 PUSHED · origin/main xác minh đến d9c0a02. G11 và G13 có clip thực, mốc chuyển động và ảnh kiểm tra. 8/8 test liên kết, hình học và bố cục, Chrome dựng lại cặp ròng rọc. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate individual ants along a trail
+
+PUSHED · origin/main xác minh đến df908ec. G02 có 5 cá thể, đường cong, ra vào tổ, râu, chân, thức ăn đi cùng kiến. Hai test mới và MP4 22,75 giây. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
