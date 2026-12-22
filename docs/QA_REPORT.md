@@ -142,3 +142,7 @@ data/v4/g06-1/film.mp4, actual.jpg, sample.wav. H.264/AAC 720p24, 547 khung, 22,
 ### G06 · cân dòng phụ đề
 
 node --test tests/caption.test.js 1/1. Đổi phiên bản cache video có phụ đề, giữ cache giọng. data/v4/g06-2/film.mp4, actual.jpg. Cùng 547 khung, hai dòng cân bằng ở 16,69 s, SHA-256 của film.srt không đổi. Điểm giữ 80, hạn chế còn lại là kết cấu sỏi lặp.
+
+## V4.6–7 · G07
+
+fixtures/knowledge/rainbow.txt, node --test tests/rainbow.test.js. Đối chiếu [Met Office](https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/rainbows). Kiểm giao điểm với mặt giọt và đối xứng qua pháp tuyến. data/v4/g07-1/film.mp4, actual.jpg, sample.wav. 720p24 H.264/AAC, 24,29 s, 583 khung, giải mã hết, 0 fetch. 4,63 s nắng chiếu vào giọt, 7,71–14,40 s đổi hướng rồi phản xạ trong, 16,85–19,18 s tách màu, 21,92 s cung màu. Nghe đoạn 12–17 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Độ tách màu được phóng đại để nhìn rõ, hình định tính, không dùng để đọc góc hay chiết suất.

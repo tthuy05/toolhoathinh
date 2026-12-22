@@ -185,3 +185,7 @@ PUSHED · origin/main xác minh đến aa5f9b4. G06 mặt cắt nước ngầm, 
 ## TESTED · balance burned subtitle lines
 
 PUSHED · origin/main xác minh đến 92a7836. Sửa ngắt dòng phụ đề, kiểm cảnh G06 cùng mốc 16,69 s. Hai tệp SRT trùng SHA-256. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate light paths through raindrops
+
+PUSHED · origin/main xác minh đến d7328dc. G07 Khúc xạ, phản xạ và tách màu, 583 khung. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
