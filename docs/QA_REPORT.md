@@ -162,3 +162,9 @@ fixtures/knowledge/laundry.txt, node --test tests/laundry.test.js. Đối chiế
 ## V4.6–7 · G12
 
 fixtures/knowledge/milling.txt, node --test tests/milling.test.js. Đối chiếu [FAO](https://www.fao.org/4/ac344e/ac344e.htm). data/v4/g12-1/film.mp4, actual.jpg, sample.wav. H.264/AAC 720p24, 546 khung, 22,75 s, giải mã hết, 0 fetch. 1,40–4,38 s bông lúa và hạt, 7,81 s tách vỏ, 11,38 s gạo lứt, 14,58 s xát cám, 17,85–21,02 s gạo trắng và đối chiếu. Nghe 9–14 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Mô hình lớp hạt, không mô phỏng dây chuyền hay tỷ lệ khối lượng.
+
+## V4.6–7 · G14
+
+fixtures/knowledge/gecko.txt. Đối chiếu [Berkeley](https://people.eecs.berkeley.edu/~ronf/zesch/project/gecko.html). node --test tests/gecko.test.js kiểm 61 thời điểm mỗi cảnh, hai chân chéo bám tại chỗ, khi dừng cả bốn chân không trượt. Hình bàn chân và các đầu tiếp xúc mang tính sơ đồ, số lượng và tỉ lệ chỉ minh họa.
+
+data/v4/g14-1/film.mp4, actual.jpg, sample.wav. 569 khung H.264/AAC 720p24, 23,71 s, giải mã hết, 0 fetch. 0,11–2,72 s leo, 4,35 s dừng, 7,23 s bàn chân, 10,83–16,38 s đầu sợi tiếp xúc, 19,08–23,43 s giữ vị trí rồi tiếp tục leo. Nghe mẫu 10–15 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Cảnh giữ vị trí tĩnh có chủ đích.

@@ -205,3 +205,7 @@ PUSHED · origin/main xác minh đến a0b2714. G10 Hai điều kiện phơi, gi
 ## TESTED · animate rice milling stages
 
 PUSHED · origin/main xác minh đến c58049e. G12 Từ hạt thóc đến gạo trắng. Kiểm thứ tự bóc trấu và xát cám. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate gecko steps and toe contact
+
+PUSHED · origin/main xác minh đến e8ffe29. G14 chuyển động tắc kè, kiểm cặp chân bám tường và điểm tiếp xúc. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
