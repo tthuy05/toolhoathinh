@@ -327,7 +327,8 @@ function create() {
     ) +
     input(
       "rate",
-      o.rate || 155,
+      o.rate ||
+        (o.preset === "knowledge" ? (o.language === "en" ? 152 : 129) : 155),
       "Tốc độ đọc",
       "number",
       'min="100" max="240"',
@@ -379,11 +380,40 @@ function create() {
   more.className = "two";
   $("#advanced").append(more);
   const engine = $("#provider");
-  if (!config.piper)
-    $("#narration .voice-note").insertAdjacentHTML(
-      "beforeend",
-      '<p class="warn">Chưa cài giọng Piper. Chạy <code>npm.cmd run voices:install</code> rồi tải lại trang.</p>',
+  const currentVoice = () =>
+    config.narrators?.find(
+      (n) => n.language === (val("language") === "en" ? "en" : "vi"),
     );
+  const languageField = field("language"),
+    languageHome = languageField.parentElement;
+  const language = $("[name=language]");
+  const legacy = !config.knowledgeVersion && config.examples.length < 8;
+  function refreshVoice() {
+    const k = val("preset") === "knowledge",
+      n = currentVoice();
+    const ready = n?.installed ?? config.piper;
+    if (k && n) {
+      $("#narration .voice-note").innerHTML =
+        "<strong>" +
+        esc(n.name) +
+        "</strong> · " +
+        (n.language === "en" ? "Nam · Anh Mỹ" : "Nam miền Bắc · Tiếng Việt") +
+        ' <span class="tag">Piper offline</span><br><small>Dùng kịch bản đúng ngôn ngữ đã chọn. Nhân vật không nhép theo lời kể.</small>' +
+        (!ready
+          ? '<p class="warn">Chưa cài giọng. Để đồng ý tải mô hình, chạy <code>npm.cmd run voices:install' +
+            (n.language === "en" ? ":en" : "") +
+            "</code> rồi tải lại trang.</p>"
+          : "");
+    }
+    $("#test").disabled = k && !ready;
+    $("#make").disabled = k && (!ready || legacy);
+  }
+  language.onchange = () => {
+    if (val("preset") === "knowledge" && !seriesFrom)
+      $("[name=rate]").value = currentVoice()?.preset.rate || 129;
+    refreshVoice();
+    draft();
+  };
   const advancedFields = $("#advanced .two"),
     format = field("height").parentElement,
     checks = field("voice").parentElement;
@@ -413,17 +443,20 @@ function create() {
       for (const key of ["volume", "rate"])
         $("[name=" + key + "]").readOnly = k;
     }
-    for (const field of ["language", "tts", "voice", "narrator", "image"])
+    (k ? $("#voice-primary") : languageHome).prepend(languageField);
+    language.querySelector('[value="auto"]').hidden = k;
+    if (k && val("language") === "auto") language.value = "vi";
+    for (const field of ["tts", "voice", "narrator", "image"])
       $("[name=" + field + "]").closest("label").hidden = k;
     for (const field of ["volume", "pacing"])
       $("[name=" + field + "]").closest("label").hidden = !k;
     $("#saveVoice").hidden = !k;
-    const legacy = !config.knowledgeVersion && config.examples.length < 8;
+    refreshVoice();
     if (legacy && k) {
       $("#narration .voice-note").textContent =
         "Máy chủ này đang chạy bản cũ. Hãy mở máy chủ V3 để dựng video kiến thức.";
     }
-    $("#make").disabled = k && (!config.piper || legacy);
+
     draft();
   }
   $("[name=preset]").onchange = toggle;
@@ -431,6 +464,7 @@ function create() {
   on("saveVoice", () => {
     const {
       rate,
+      language,
       volume,
       pacing,
       height,
@@ -445,6 +479,7 @@ function create() {
     } = options();
     localStorage.knowledgeDefaults = JSON.stringify({
       rate,
+      language,
       volume,
       pacing,
       height,
@@ -530,7 +565,7 @@ function create() {
   };
   on("test", async (event) => {
     const k = val("preset") === "knowledge",
-      v = k ? "vi-piper-2" : val("narrator"),
+      v = k ? currentVoice()?.voice || "vi-piper-2" : val("narrator"),
       text = val("script").trim().split(/\n/)[0].slice(0, 150);
     const en =
       val("language") === "en" ||
@@ -762,7 +797,12 @@ async function view(id) {
           q.beats +
           " nhịp · " +
           q.warnings.length +
-          " lưu ý</summary><p>Quang Huy · " +
+          " lưu ý</summary><p>" +
+          esc(
+            config.narrators?.find((n) => n.voice === q.voice)?.name ||
+              "Quang Huy",
+          ) +
+          " · " +
           esc(q.voice) +
           " · H.264/AAC · Đã giải mã kiểm tra</p><p>Thiếu đoạn " +
           q.missing.length +

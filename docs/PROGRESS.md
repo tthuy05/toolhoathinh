@@ -145,3 +145,7 @@ PUSHED · origin/main xác minh đến 5b93e6b. V4.6 · vịt. 64/64 rồi 6/6 s
 ## TESTED · add feather and displacement diagrams
 
 PUSHED · origin/main xác minh đến 01bf789. V4.7 phần mặt cắt ao, lớp lông, so sánh thể tích và giọt nước. Bản Việt thử dài 87,71 giây, cần kiểm lại nhịp đọc. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · add offline English narration
+
+PUSHED · origin/main xác minh đến bd382dd. V6.1 Piper Bryce cùng Quang Huy, kiểm mã mô hình, âm thanh và dấu câu. 72/72, build và Chrome hai giọng. P2 đủ 92,96 s. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

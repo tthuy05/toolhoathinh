@@ -13,9 +13,16 @@ import { refine, allowed } from "./lib/provider.js";
 import { assets, readScript } from "./lib/import.js";
 import { recipes, generate } from "./lib/knowledge/factory.js";
 import { normalize } from "./lib/knowledge/speech.js";
-import { synthesize, sampleEffect, effects } from "./lib/audio.js";
+import {
+  synthesize,
+  previewNarration,
+  sampleEffect,
+  effects,
+} from "./lib/audio.js";
 import {
   installed,
+  voiceRegistry,
+  englishId,
   neuralIds,
   voiceNames,
   voiceFor,
@@ -185,9 +192,11 @@ app.get("/api/config", (req, res) =>
     knowledgeVersion: 3,
     catalog,
     piper: installed(),
-    voiceLabels: Object.fromEntries(
-      neuralIds.map((v, i) => [v, "Piper · " + voiceNames[i]]),
-    ),
+    narrators: voiceRegistry(),
+    voiceLabels: Object.fromEntries([
+      ...neuralIds.map((v, i) => [v, "Piper · " + voiceNames[i]]),
+      [englishId, "Piper · Bryce"],
+    ]),
     vietCatalog: {
       ...vietCatalog,
       action: [...catalog.action, "shrug", "celebrate"],
@@ -245,11 +254,12 @@ app.post("/api/voice", async (req, res) => {
     .object({
       preset: settings.shape.preset,
       volume: settings.shape.volume,
-      voice: z.enum(catalog.voice.slice(1)),
+      voice: z.enum([...catalog.voice.slice(1), englishId]),
       tts: settings.shape.tts,
       character: z.string().max(60).optional(),
       pitch: z.number().int().min(0).max(99).default(50),
       rate: settings.shape.rate,
+      pronunciation: settings.shape.pronunciation,
       text: z.string().max(160).optional(),
     })
     .parse(req.body);
@@ -259,12 +269,16 @@ app.post("/api/voice", async (req, res) => {
     (voice.startsWith("vi")
       ? "Xin chào, chúng ta cùng kể chuyện."
       : "Welcome to the studio.");
-  const { audio } = await synthesize(
-    input.preset === "knowledge" ? normalize(text) : text,
+  const sample = await synthesize(
+    input.preset === "knowledge"
+      ? normalize(text, voice === englishId ? "en" : "vi", input.pronunciation)
+      : text,
     voice,
     input.pitch,
     input.rate,
   );
+  const audio =
+    input.preset === "knowledge" ? previewNarration(sample) : sample.audio;
   if (input.preset === "knowledge")
     for (let i = 44; i < audio.length; i += 2)
       audio.writeInt16LE(

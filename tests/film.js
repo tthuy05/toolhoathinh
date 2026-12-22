@@ -26,6 +26,7 @@ const options = settings.parse({
   preset: "knowledge",
   script,
   height: +height,
+  language: process.argv[8] || "vi",
   rate: process.argv[7] ? Number(process.argv[7]) : undefined,
   portrait: aspect === "vertical",
 });

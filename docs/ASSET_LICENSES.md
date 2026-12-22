@@ -24,3 +24,9 @@ Cảnh ao và họa tiết mới trong lib/science/pond.js và style.js do dự 
 lib/science/drawings.js chứa các mẫu gốc vẽ cho dự án bằng lệnh Canvas, dùng trong video và ảnh bìa của dự án. Không nhúng ảnh, font hoặc mã bên ngoài trong các mẫu. catalog.js phân biệt mẫu gốc với các mục review-pack để người xuất bản kiểm tra quyền của bộ tài nguyên đã nhập.
 
 lib/science/duck.js sử dụng đường viền thân, cánh và mốc cánh từ gói V2 do người dùng cung cấp. Khớp cổ, chân màng, cận cảnh, vịt lặn cách điệu và chuyển động được vẽ cho dự án. Cùng điều kiện xem xét quyền của gói nguồn.
+
+### Giọng đọc ngoại tuyến
+
+Bản Việt chọn [speaker 2, Quang Huy](https://huggingface.co/CakeByVPBank/piper-pgl-v4-vi_VN-version39_epoch39), nam miền Bắc theo metadata. Bản Mỹ chọn [Bryce](https://huggingface.co/rhasspy/piper-voices/blob/97f2183611472245675bc257b5849a85ad0e853e/en/en_US/bryce/medium/MODEL_CARD). [Tác giả Bryce Beattie](https://brycebeattie.com/files/tts/) xác nhận thu giọng nam của chính mình và công bố public domain. Không thấy hạn chế thương mại cho đầu ra trong các điều kiện công bố đó. Cần kiểm tra riêng quyền kịch bản, hình ảnh, nhạc và yêu cầu phân phối phần mềm.
+
+Bộ cài tùy chọn. Chỉ chạy npm.cmd run voices:install:en khi đồng ý tải riêng 63.536.345 byte từ Hugging Face. Cần khoảng 130 MB trống. Không cần khóa, mạng hay GPU sau khi cài. JSON và ONNX có phiên bản và SHA-256 tại lib/voice-model.js. Ứng dụng không tải khi thiếu mô hình. Tạo video kiến thức, chọn ngôn ngữ đúng với lời đã nhập và nghe thử. Thay đổi tốc độ trong khoảng 100–240. Tùy chọn pronunciation của dự án ánh xạ cụm từ sang cách phát âm, phân biệt hoa thường, không sửa phụ đề. Bản Việt đo âm vị bằng VITS, bản Anh chỉ đo chính xác thời lượng WAV. Cả hai ước lượng mốc phụ đề bên trong câu.
