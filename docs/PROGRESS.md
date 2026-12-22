@@ -149,3 +149,7 @@ PUSHED · origin/main xác minh đến 01bf789. V4.7 phần mặt cắt ao, lớ
 ## TESTED · add offline English narration
 
 PUSHED · origin/main xác minh đến bd382dd. V6.1 Piper Bryce cùng Quang Huy, kiểm mã mô hình, âm thanh và dấu câu. 72/72, build và Chrome hai giọng. P2 đủ 92,96 s. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · share visual plans across translated scripts
+
+PUSHED · origin/main xác minh đến f4b8bb2. G01 P2–P3. Cùng 23 cảnh, hai giọng, hai thời lượng và hai tỷ lệ hình. Đã so sánh nhận dạng, bản chữ, nhãn, sự kiện và giải mã toàn bộ hai MP4. 75/75. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
