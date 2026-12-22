@@ -1,0 +1,49 @@
+# Nghiệm thu Mây Studio
+
+## R0 · PASS tại 955ea1e
+
+Windows, node 24.20.0. Đã sao lưu SQLite qua backup sang data/v4/v3-baseline.db, xác nhận 3 dự án đã hoàn thành. Chạy node --test tests/*.test.js (51/51), node build.js (1.467 file) và node doctor.js (errors rỗng). Log trong data/v4/{tests0,build0,doctor0}.log. Chạy node tests/qa-knowledge.js kiểm tra lại sáu MP4 A/B/C/C dọc/D/DEBCA, có giải mã, đối chiếu nguồn và timeline. Xem data/v4/regression.log và [báo cáo gốc](QA_V3.md). D còn một thẻ chữ ở cảnh 61.
+
+node tests/isolated-browser.js mở máy chủ riêng với SQLite mới, web cùng revision và giọng local dùng chung. Chrome nhập mẫu A dưới dạng MD, thử giọng, tạo và phát video thật, kiểm báo cáo, trình sửa, sao chép, màn hình 390 và 1320 px, thư viện. PASS, usage rỗng. Giữ MP4 tại data/ui-3XvyEq/data/a48a43f3-2814-42d7-8f5a-37d8ef98a982/1/film.mp4. Chỉ dừng tiến trình thử nghiệm do test tạo.
+
+## Xem và nghe mẫu V3
+
+Trích khung từ H.264 ở giây ghi dưới mỗi ô. Nghe mẫu A 4,1–9,1 s, B 43–49 s. Giọng nam rõ, có tiếng lấy hơi giữa câu. Các điểm đánh giá dưới đây dựa vào mẫu trích, có tính chủ quan.
+
+```
+node tests/film-frames.js data/samples/v3-a-720-wide/film.mp4 data/v4/A.jpg 0.2 3.6 4.75 5.55 6.3 8.4 10.3 13.4 18.1
+node tests/film-frames.js data/samples/v3-b-720-wide/film.mp4 data/v4/B.jpg 0.1 19.8 35 43.4 44.5 46.8 49.1 51.5 54.8 58.5 61 68.8
+```
+
+| Mẫu | Khớp lời | Nhất quán | Bố cục | Chuyển động | Giải thích | Nhịp | Âm thanh và chữ | Điểm |
+|---|---|---|---|---|---|---|---|---|
+| A | 3 | 3 | 3 | 3 | 4 | 3 | 4 | 64 |
+| B | 3 | 4 | 3 | 2 | 3 | 2 | 4 | 60 |
+
+Tính theo trọng số 25/15/15/15/10/10/10, mỗi cột 0–5. Cả hai còn dưới 80.
+
+| Mốc | Quan sát | Việc cần sửa |
+|---|---|---|
+| A 0,2–3,6 | Bàn dịch sang trái so với cửa và che chum dù sân không đổi | Giữ tọa độ trong cảnh |
+| A 6,3–8,4 | Sau khi trao sách, ông và An đột ngột cách xa hơn | Lưu điểm đứng qua nhịp |
+| A 10,3 | Bà đi phía phải xa khung cửa trong lúc lời kể nói đi từ cửa | Neo đường đi vào cửa |
+| A 18,1 | Hai người quay ra khán giả, mắt chưa hướng vào sách | Khóa mục tiêu nhìn |
+| B 44,5–46,8 | Vịt nhỏ giữa hàng rào, gợn nước rất khó phân biệt | Tách tương phản và phóng chi tiết |
+| B 51,5 | Nhãn cá đặt trên đất, đuôi cá được khoanh rất nhỏ | Neo nhãn theo cá, cận cảnh đuôi |
+| B 58,5 | Kể góc nhìn từ dưới lên nhưng vẫn mặt cắt ngang | Thay góc theo ý |
+| B 68,8 | Trở về toàn cảnh vườn nhà nhưng hình chỉ cho thấy một phần nhà sát mép trái | Đổi khuôn hình kết |
+
+## Các cổng còn lại
+
+UNVERIFIED đến khi có minh chứng. Ghi kết quả kế tiếp theo mã, giữ mốc R0 để đối chiếu.
+
+| Mốc | Trạng thái | Điều kiện |
+|---|---|---|
+| V4.1–4.2 | UNVERIFIED | Đồng nhất nét, vị trí, người, loài và chuyển đồ |
+| V4.3–4.5 | UNVERIFIED | 15 nhóm, tạo và kiểm tra tài nguyên, bố cục ngang dọc |
+| V4.6–4.7 | UNVERIFIED | Chuyển động, sơ đồ, tám ý của tập 001 |
+| V5.1–5.5 | UNVERIFIED | Import, diễn giải theo ngữ cảnh, giới hạn AI, QA và sửa |
+| V6.1–6.3 | UNVERIFIED | Hai giọng, bản dịch, dùng lại hình và căn theo âm thanh |
+| V7.1–7.4 | UNVERIFIED | Hàng đợi, phục hồi, hiệu năng, Chrome và Windows |
+| V8.1–8.3 | UNVERIFIED | Gói xuất, ảnh bìa, nội dung đăng cục bộ |
+| FINAL | UNVERIFIED | P1–14, G01–15, 150 fixture, bản dài dựng mới, checklist mục 15 |

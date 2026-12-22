@@ -1,8 +1,5 @@
-# Checkpoint V3
+# Mây Studio · tiếp tục từ V3
 
-M0 đến M6 đã hoàn tất và đã dựng thử các mẫu. Kết quả, giới hạn và lệnh tái lập trong [QA_V3.md](QA_V3.md). Thư mục data không đi theo Git.
+V4.1 DOING. Nối palette và rig trong lib/v2/pack.js vào cấu hình phong cách, vẽ bộ so sánh nhiều cỡ. Sau đó V4.2 kiểm nhân vật và vật cầm theo nhịp. Giữ git sạch cho packs/viet-v2.
 
-- Mở `start.bat` để dùng ứng dụng. Phiên kiểm thử V3 hiện tại dùng cổng 4174. Máy chưa cài thư viện chạy `setup.bat` trước.
-- Kiểm tra nhanh bằng `node build.js`, `node --test tests/*.test.js` và `node tests/qa-knowledge.js` nếu đã có sáu tệp.
-- Để dựng lại từ đầu, xem [các lệnh mẫu](../README.md). Tên thư mục đầu ra nằm trong bảng benchmark. Dùng cổng đang chạy khi thử trình duyệt.
-- Khi mở rộng sau này, ưu tiên phân biệt đại từ, hỗ trợ nhiều vật cầm cùng lúc và tăng số minh họa cho câu hỏi trừu tượng. Chưa thử tới giới hạn 30 phút.
+Đối chiếu [các cổng chưa đạt](QA_REPORT.md), trạng thái Git và data/v4/git.jsonl trước khi tiếp tục. Bản yêu cầu, 150 tiêu đề và hai kịch bản 001 ở data/v4, chỉ dùng cục bộ. Chạy node --test tests/*.test.js, node build.js, node doctor.js và node tests/isolated-browser.js cho hồi quy. Mỗi chức năng lớn cần minh chứng thực tế rồi commit và push origin/main.

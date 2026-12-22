@@ -113,3 +113,7 @@ Mốc trước đã xác minh origin/main (f0080cc). M6c · máy chủ V2 cũ tr
 ## M6 · Nghiệm thu trên Windows
 
 Đã kiểm tra các mốc đến b0bb2a9 trên origin/main. Tệp data/acceptance.log ghi đủ sáu kết quả, data/acceptance-err.log rỗng. A 18,33 s, B 69,08 s, C 21,17 s ở cả hai tỷ lệ, D 192,25 s, DEBCA 316,29 s. Các tệp cuối có đủ lời gốc và SRT, một giọng Quang Huy, không nhép theo lời kể. Mẫu D và bản ghép có một cảnh báo dùng thẻ trích đoạn cho câu hỏi mở, một lần tự căn lại nhãn ở cảnh 39. Chi tiết thời gian và giới hạn trong [báo cáo](QA_V3.md).
+
+## TESTED · add isolated browser and video checks
+
+PUSHED · origin/main xác minh đến 955ea1e. R0 PASS. Xem docs/QA_REPORT.md, ASSET_COVERAGE.md và PERFORMANCE.md. 51/51, build, doctor, Chrome, 6 MP4 đã kiểm lại. Bản sao SQLite, G01 và 150 tiêu đề lưu riêng trong data/v4. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
