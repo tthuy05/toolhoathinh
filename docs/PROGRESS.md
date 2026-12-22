@@ -225,3 +225,7 @@ PUSHED · origin/main xác minh đến f3129b8. V5.1 bảo toàn TXT BOM, CRLF v
 ## TESTED · track subjects across actions and negation
 
 PUSHED · origin/main xác minh đến bf5268f. V5.2 nhận diện thực thể, vai, tham chiếu, số lượng và phạm vi phủ định. 105/105 test và phim kiểm trao sách, đá chìm độc lập. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · separate hypothetical and real moon orbits
+
+PUSHED · origin/main xác minh đến 19ddcad. Sơ đồ quỹ đạo song ngữ có trạng thái giả định và số vệ tinh theo lời. 4/4 test quỹ đạo và nhật thực đạt, kiểm tra 8 ảnh từ MP4. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

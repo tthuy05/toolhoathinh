@@ -194,3 +194,7 @@ node tests/isolated-browser.js source-browser chạy Chrome, data/v4/source-en.p
 105/105 test gồm phủ định, đại từ, lượng từ, cụm từ nhiều nghĩa và tách hai hành động trong một câu. Giữ bằng chứng theo vị trí trong nguồn tại board.concepts. Kiểm đặt sách đúng chủ, hướng dòng từ rễ lên lá, vịt vẫn nổi và đá chìm độc lập ở VI và EN. Giới hạn là đại từ còn phụ thuộc vật thể gần nhất, không suy diễn được hết câu nhiều nghĩa.
 
 fixtures/knowledge/scope.txt, data/v4/scope-1/film.mp4, actual.jpg. 20,08 s, 720p24, giải mã hết, 0 fetch. 4,19 s chưa trao, 6,81 s chuyển quyền, 7,33–8,32 s An hạ sách, 9,94 s vẫn đúng vị trí. Sửa lỗi đổi sang cảnh vườn do từ dưới đất. 11,86–14,07 s viên đá chìm, 15,69–19,84 s vịt bơi rồi ngừng chèo. Cảnh quan sát ở 9,94 s vẫn ít cử động đầu.
+
+### V5.3 · Quỹ đạo và giả định
+
+`node --test tests/orbit.test.js tests/mechanics.test.js` đạt 4/4. `orbit-1/film.mp4` 22,375 s, 537 hình 720p, AAC. Đã đối chiếu 8 mốc trong `orbit-1/actual.jpg` với 6 câu. Vệ tinh chuyển vị trí, dừng lúc nói về tỷ lệ, xuất hiện hai vật có nhãn giả định rồi còn một ở đoạn thực tế. Chỉ là hình minh họa vị trí, không mô phỏng động lực học nhiều vật. Các cảnh vùng bóng của G13 giữ sơ đồ nhật thực.
