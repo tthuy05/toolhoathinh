@@ -1,3 +1,3 @@
 # Video kiến thức V3
 
-M5 · kiểm tra nguồn, thời gian, cache, lỗi và sửa cục bộ có giới hạn. Chạy node --test tests/knowledge.test.js và test restart.
+M6 · kiểm thử trình duyệt, kiểm tra video D và B, benchmark dài, cập nhật README và bằng chứng QA. node knowledge.js D 720.

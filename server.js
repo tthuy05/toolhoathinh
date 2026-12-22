@@ -197,16 +197,24 @@ app.get("/api/config", (req, res) =>
       .map((x) => x.slice(0, -4)),
     key: !!process.env.OPENAI_API_KEY,
     examples: fs
-      .readdirSync("fixtures/scripts")
+      .readdirSync(path.join(import.meta.dirname, "fixtures/scripts"))
       .sort(
         (a, b) =>
           Number(a.startsWith("viet_v2")) - Number(b.startsWith("viet_v2")) ||
           a.localeCompare(b),
       )
-      .map((x) => fs.readFileSync("fixtures/scripts/" + x, "utf8"))
+      .map((x) =>
+        fs.readFileSync(
+          path.join(import.meta.dirname, "fixtures/scripts", x),
+          "utf8",
+        ),
+      )
       .concat(
         ["A", "B", "C"].map((x) =>
-          fs.readFileSync("fixtures/knowledge/" + x + ".txt", "utf8"),
+          fs.readFileSync(
+            path.join(import.meta.dirname, "fixtures/knowledge", x + ".txt"),
+            "utf8",
+          ),
         ),
       ),
   }),
@@ -494,7 +502,7 @@ app.get("/file/:id/:rev/:name", (req, res) => {
   if (
     !/^\d+$/.test(rev) ||
     !j.history.some((x) => x.rev === +rev) ||
-    !/^(\d+\.jpg|film\.mp4|film\.srt|storyboard\.json|timeline\.json)$/.test(
+    !/^(\d+\.jpg|film\.mp4|film\.srt|storyboard\.json|timeline\.json|quality\.json|frames\.jpg)$/.test(
       name,
     )
   )

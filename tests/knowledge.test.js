@@ -213,3 +213,106 @@ test("localized motion at fixed camera in pond, wheel, page and water detail", a
     assert.ok(a.filter((q, i) => Math.abs(q - b[i]) > 12).length > 50, text);
   }
 });
+import {
+  preflight,
+  checkLayout,
+  repair,
+  timelineQA,
+} from "../lib/knowledge/qa.js";
+import { refine } from "../lib/provider.js";
+test("preflight repairs one asset, bad action, camera, collision and fails on missing source", () => {
+  const o = fixture("C"),
+    b = plan(o);
+  b.shots[1].assets.push("invalid");
+  b.shots[5].beats[0].action = "arbitrary";
+  const q = preflight(b, o);
+  assert.equal(q.fixes.length, 2);
+  assert.deepEqual(b.shots, plan(o).shots);
+  const { s, cast } = resolve(b, o)[1],
+    l = scene(s.place, "16x9");
+  s.camera = "bad";
+  s.layout = [];
+  s.overlays = annotations(s, l, 40);
+  s.overlays.push(s.overlays[0]);
+  checkLayout(q, s, cast, l, 40);
+  assert.equal(q.fixes.length, 4);
+  assert.equal(s.camera, "wide");
+  assert.equal(s.overlays.length, 2);
+  b.shots[0].text = "Sai";
+  assert.throws(() => preflight(b, o), /thiếu lời/);
+  const v = plan(o);
+  v.shots[1].voice = "vi-piper-0";
+  assert.throws(() => preflight(v, o), /Giọng/);
+  let count = 0;
+  assert.throws(() =>
+    repair(
+      q,
+      0,
+      "hỏng",
+      () => false,
+      () => count++,
+    ),
+  );
+  assert.equal(count, 2);
+});
+test("reject gaps, early cut, conflicting visemes and actions past end", () => {
+  const o = fixture("A"),
+    t = resolve(plan(o), o).map(({ s }, i) => ({
+      ...s,
+      start: 30 * i,
+      frames: 30,
+      mouth: [],
+      speechSamples: 21000,
+      lead: 900,
+      sampleRate: 22050,
+      beats: [{ from: 0, end: 30 }],
+    }));
+  assert.equal(timelineQA(t, o), t.length * 30);
+  for (const bad of [
+    { start: 31 },
+    { speechSamples: 40000 },
+    { visemes: ["A"] },
+    { beats: [{ from: 0, end: 31 }] },
+  ]) {
+    const clone = structuredClone(t);
+    Object.assign(clone[1], bad);
+    assert.throws(() => timelineQA(clone, o));
+  }
+});
+test("local ignores an environment key, unavailable Ollama preserves the board", async () => {
+  const prev = process.env.OPENAI_API_KEY;
+  try {
+    process.env.OPENAI_API_KEY = "mock-for-offline-test";
+    let calls = 0;
+    const b = plan(fixture("B")),
+      shots = structuredClone(b.shots);
+    const mock = async (url) => {
+      calls++;
+      assert.ok(url.startsWith("http://127.0.0.1:11434/"));
+      throw Error("offline");
+    };
+    await refine(
+      b,
+      { mode: "local" },
+      "data",
+      () => true,
+      () => {},
+      mock,
+    );
+    assert.equal(calls, 0);
+    await refine(
+      b,
+      { mode: "ollama", model: "offline-test" },
+      "data",
+      () => true,
+      () => {},
+      mock,
+    );
+    assert.equal(calls, 1);
+    assert.deepEqual(b.shots, shots);
+    assert.match(b.warning.at(-1), /Ollama/);
+  } finally {
+    if (prev === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = prev;
+  }
+});

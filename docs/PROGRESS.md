@@ -89,3 +89,7 @@ Mốc trước đã xác minh origin/main (f3e80b0). M4a · 7/7 test V3 với no
 ## animate cross sections and comparisons
 
 Mốc trước đã xác minh origin/main (86d1a95). M4b · 9/9 test V3, gồm chuyển động theo vùng ảnh khi khóa camera. node knowledge.js C 1080 vertical xuất data/samples/v3-c-1080-vertical/film.mp4, H.264/AAC, 508 frame, 21,17 s, dựng 96,54 s. Soát ảnh dọc data/m4c.jpg và mẫu đất, ao, lá data/showBw.jpg. Đang chạy lần lượt D B A C 720p.
+
+## validate narration and repair cached shots
+
+Mốc trước đã xác minh origin/main (8b1b94f). M5 · 49/49 node --test tests/*.test.js và node build.js đạt. node tests/knowledge-export.js kiểm thử ghi đè một clip cache hỏng, sửa một cảnh, giữ bản trước. node tests/restart.js --knowledge đạt queue, restart, resume, cancel. data/samples/v3-c-1080-vertical/quality.json đủ nguồn 100%, chạy nóng 3,66 s. Xem log data/v3all2.log, v3export.log, v3restart.log. App V3 chạy riêng cổng 4174 do chính sách chặn dừng server V2 trên 4173.

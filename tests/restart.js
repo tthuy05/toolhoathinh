@@ -4,6 +4,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
+const knowledge = process.argv.includes("--knowledge");
 let cwd = fs.mkdtempSync("data/recovery-"),
   server;
 const url = "http://127.0.0.1:4187/api/jobs";
@@ -30,7 +31,7 @@ async function post(s, data) {
   return r.json();
 }
 async function until(id, check) {
-  for (let n = 0; n < 240; n++) {
+  for (let n = 0; n < (knowledge ? 600 : 240); n++) {
     let j = await (await fetch(url + "/" + id)).json();
     if (check(j)) return j;
     if (j.status === "error") throw Error(j.error);
@@ -52,6 +53,7 @@ try {
   let { id } = await post("", {
     options: {
       style: process.argv.includes("--viet") ? "viet_v2" : "vietnamese_story",
+      ...(knowledge ? { preset: "knowledge" } : {}),
       script: "An bước ra sân. An chạy vào nhà. An: Xin chào ông!",
       height: 540,
     },
@@ -73,6 +75,11 @@ try {
   await start();
   let j = await until(id, (j) => j.status === "done");
   assert.ok(j.history[0].hits >= 1);
+  if (knowledge) {
+    assert.equal(j.history[0].qa.coverage, 100);
+    assert.equal(j.history[0].qa.voice, "vi-piper-2");
+    assert.equal(j.usage.length, 0);
+  }
   const next = await until(waiting.id, (j) => j.status === "done");
   assert.equal(next.history.length, 1);
   assert.equal(next.usage.length, 0);

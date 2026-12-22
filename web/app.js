@@ -660,6 +660,12 @@ async function view(id) {
         ["film.srt", "Phụ đề SRT"],
         ["storyboard.json", "Phân cảnh JSON"],
         ["timeline.json", "Timeline"],
+        ...(r.qa
+          ? [
+              ["quality.json", "Báo cáo QA"],
+              ["frames.jpg", "Ảnh các cảnh"],
+            ]
+          : []),
       ]
         .map(
           ([f, l]) =>
@@ -673,6 +679,40 @@ async function view(id) {
         "Bản dựng",
       ) +
       "</div></div>";
+    if (r.qa) {
+      const q = r.qa;
+      $("#result .panel").insertAdjacentHTML(
+        "beforeend",
+        '<details id="quality"><summary>Kiểm tra chất lượng · ' +
+          q.coverage +
+          "% lời gốc · " +
+          q.shots +
+          " cảnh · " +
+          q.beats +
+          " nhịp · " +
+          q.warnings.length +
+          " lưu ý</summary><p>Quang Huy · " +
+          esc(q.voice) +
+          " · H.264/AAC · Đã giải mã kiểm tra</p><p>Thiếu đoạn " +
+          q.missing.length +
+          " · Chưa có hình " +
+          q.unresolved.length +
+          " · Đã sửa " +
+          q.fixes.length +
+          " · Dùng lại " +
+          q.hits +
+          " cảnh</p>" +
+          q.warnings.map((x) => '<p class="warn">' + esc(x) + "</p>").join("") +
+          q.fixes
+            .map((x) => "<p>Cảnh " + x.shot + " · " + esc(x.issue) + "</p>")
+            .join("") +
+          '<a href="' +
+          u +
+          'frames.jpg" target="_blank"><img style="width:100%" loading="lazy" src="' +
+          u +
+          'frames.jpg"></a></details>',
+      );
+    }
     if (b.revision && !b.preset)
       attachInspector($("#result .panel"), $("#result video"), r, u, name);
     $("[name=revision]").onchange = () =>
