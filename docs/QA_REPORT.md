@@ -146,3 +146,7 @@ node --test tests/caption.test.js 1/1. Đổi phiên bản cache video có phụ
 ## V4.6–7 · G07
 
 fixtures/knowledge/rainbow.txt, node --test tests/rainbow.test.js. Đối chiếu [Met Office](https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/rainbows). Kiểm giao điểm với mặt giọt và đối xứng qua pháp tuyến. data/v4/g07-1/film.mp4, actual.jpg, sample.wav. 720p24 H.264/AAC, 24,29 s, 583 khung, giải mã hết, 0 fetch. 4,63 s nắng chiếu vào giọt, 7,71–14,40 s đổi hướng rồi phản xạ trong, 16,85–19,18 s tách màu, 21,92 s cung màu. Nghe đoạn 12–17 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Độ tách màu được phóng đại để nhìn rõ, hình định tính, không dùng để đọc góc hay chiết suất.
+
+## V4.6–7 · G08
+
+fixtures/knowledge/oil.txt, node --test tests/oil.test.js. Đối chiếu [ACS](https://www.acs.org/middleschoolchemistry/lessonplans/chapter5/lesson7.html). data/v4/g08-1/film.mp4, actual.jpg, sample.wav. 720p24 H.264/AAC, 563 khung, 23,46 s, giải mã hết, 0 fetch. 1,50–7,65 s hai lớp, 10,60–12,70 s lắc, 15,10 s phóng to giọt dầu, 17,78–21,92 s nổi lên và tách lớp. Nghe 10–15 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Mô hình hạt định tính, kích thước và thời gian tách lớp chỉ minh họa.

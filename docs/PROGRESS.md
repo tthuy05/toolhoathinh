@@ -189,3 +189,7 @@ PUSHED · origin/main xác minh đến 92a7836. Sửa ngắt dòng phụ đề, 
 ## TESTED · animate light paths through raindrops
 
 PUSHED · origin/main xác minh đến d7328dc. G07 Khúc xạ, phản xạ và tách màu, 583 khung. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate oil and water separation
+
+PUSHED · origin/main xác minh đến fa7b4b1. G08 Ổn định hai lớp, lắc nhẹ, giọt dầu và nhập lớp. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
