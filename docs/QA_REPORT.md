@@ -198,3 +198,7 @@ fixtures/knowledge/scope.txt, data/v4/scope-1/film.mp4, actual.jpg. 20,08 s, 720
 ### V5.3 · Quỹ đạo và giả định
 
 `node --test tests/orbit.test.js tests/mechanics.test.js` đạt 4/4. `orbit-1/film.mp4` 22,375 s, 537 hình 720p, AAC. Đã đối chiếu 8 mốc trong `orbit-1/actual.jpg` với 6 câu. Vệ tinh chuyển vị trí, dừng lúc nói về tỷ lệ, xuất hiện hai vật có nhãn giả định rồi còn một ở đoạn thực tế. Chỉ là hình minh họa vị trí, không mô phỏng động lực học nhiều vật. Các cảnh vùng bóng của G13 giữ sơ đồ nhật thực.
+
+### V5.3 · Câu hỏi, phạm vi và đối chiếu
+
+`focus-1/film.mp4` 19,167 s, 460 hình, AAC, 0 fetch. Kiểm tra ảnh giữa từng câu trong `focus-1/actual.jpg`. Một con cá minh họa ngoại lệ, câu hỏi về bạch tuộc không tự khẳng định nguyên nhân đổi màu, hai vật liệu đặt cạnh nhau. Phạm vi giới hạn và câu hỏi có nhãn VI/EN. Khi thiếu cơ chế hoặc chỉ lấy chủ thể đầu tiên, báo cảnh cần xem. Sửa ba lỗi hồi quy phát hiện khi chạy lần đầu gồm phủ định và hai chương dài. `node --test tests/*.test.js` đạt 110/110.

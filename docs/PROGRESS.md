@@ -229,3 +229,7 @@ PUSHED · origin/main xác minh đến bf5268f. V5.2 nhận diện thực thể,
 ## TESTED · separate hypothetical and real moon orbits
 
 PUSHED · origin/main xác minh đến 19ddcad. Sơ đồ quỹ đạo song ngữ có trạng thái giả định và số vệ tinh theo lời. 4/4 test quỹ đạo và nhật thực đạt, kiểm tra 8 ảnh từ MP4. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · keep open questions tied to their subjects
+
+PUSHED · origin/main xác minh đến 1b51835. 110/110 kiểm thử đạt. Tách ví dụ có giới hạn, câu hỏi mở và minh họa so sánh. Bảo toàn ngữ cảnh hai phim dài. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
