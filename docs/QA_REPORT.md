@@ -150,3 +150,7 @@ fixtures/knowledge/rainbow.txt, node --test tests/rainbow.test.js. Đối chiế
 ## V4.6–7 · G08
 
 fixtures/knowledge/oil.txt, node --test tests/oil.test.js. Đối chiếu [ACS](https://www.acs.org/middleschoolchemistry/lessonplans/chapter5/lesson7.html). data/v4/g08-1/film.mp4, actual.jpg, sample.wav. 720p24 H.264/AAC, 563 khung, 23,46 s, giải mã hết, 0 fetch. 1,50–7,65 s hai lớp, 10,60–12,70 s lắc, 15,10 s phóng to giọt dầu, 17,78–21,92 s nổi lên và tách lớp. Nghe 10–15 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Mô hình hạt định tính, kích thước và thời gian tách lớp chỉ minh họa.
+
+## V4.6–7 · G09
+
+fixtures/knowledge/fingers.txt, node --test tests/fingers.test.js. Chỉ tái hiện hiện tượng quan sát [Library of Congress](https://www.loc.gov/everyday-mysteries/browse-all-questions/item/why-do-fingers-and-toes-wrinkle-in-the-bathtub/), không diễn giải cơ chế hay tư vấn y khoa. data/v4/g09-1/film.mp4, actual.jpg, sample.wav. 720p24 H.264/AAC, 595 khung, 24,79 s, giải mã hết, 0 fetch. 2,02–7,15 s hạ bàn tay, 7,94–11,47 s nếp nhăn dần hiện, 14,02 s cận, 16,48–23,77 s đối chiếu. Nghe 8–13 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Hai cảnh cuối giữ hình so sánh, chuyển nhấn từng bên.

@@ -193,3 +193,7 @@ PUSHED · origin/main xác minh đến d7328dc. G07 Khúc xạ, phản xạ và 
 ## TESTED · animate oil and water separation
 
 PUSHED · origin/main xác minh đến fa7b4b1. G08 Ổn định hai lớp, lắc nhẹ, giọt dầu và nhập lớp. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · show fingertip changes after soaking
+
+PUSHED · origin/main xác minh đến 1c2f0da. G09 Hình bàn tay, ngâm, cận cảnh và so sánh trước sau. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
