@@ -10,6 +10,7 @@
     "voices:install": "node install-voices.js",
     "test": "node --test tests/*.test.js",
     "doctor": "node doctor.js",
+    "doctor:assets": "node asset-doctor.js",
     "smoke": "node smoke.js",
     "build": "node build.js",
     "smoke:v2": "node viet-smoke.js",

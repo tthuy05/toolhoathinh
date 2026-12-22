@@ -129,3 +129,7 @@ PUSHED · origin/main xác minh đến d29adde. V4.2 TESTED. 54/54, vidéo state
 ## TESTED · add bilingual science asset library
 
 PUSHED · origin/main xác minh đến cfc895a. V4.3 TESTED cho catalog. Kiểm tra 132 hình ở 3 mốc, Chrome có 15 nhóm mới, MP4 catalog giải mã được. Mức minh họa theo từng kịch bản cần kiểm riêng. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · validate assets and build missing illustrations
+
+PUSHED · origin/main xác minh đến 8681f4f. V4.4 TESTED. 58/58. node asset-doctor.js xác nhận 132 tài nguyên, 30 mục có lưu ý về quyền. MP4 objects2 dùng lại 4/5 cảnh. Chi tiết trong QA_REPORT. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

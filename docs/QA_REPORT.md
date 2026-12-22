@@ -61,3 +61,9 @@ Chạy node tests/film.js fixtures/knowledge/continuity.txt state2. 28,21 s, 720
 ## V4.3 · PASS catalog 15 nhóm
 
 node tests/atlas.js kiểm 396 lượt vẽ, viền và alias. Sửa lá trinh nữ vượt khung khi gập, phân biệt từ glass theo nhóm và làm rõ hình gương, kính, kim loại. node tests/isolated-browser.js atlas-browser mở Chrome, nạp đủ 132 PNG 384 px, tìm từ không dấu và English, kiểm khung 1280/390. Xem data/v4/atlas/library.png. node tests/atlas-film.js tạo và giải mã catalog.mp4 22,5 s, 540 khung 720p24. Xem frames.jpg đủ 15 nhóm. Video danh mục không có lời, không tính thay các tập G01–15.
+
+## V4.4 · PASS cho các mẫu kiểm thử
+
+node asset-doctor.js đối chiếu gói V2 và 132 bản ghi, 7 mốc mỗi hình, 0 lỗi. data/v4/asset-doctor.json có biên ảnh thực, key và 30 nguồn review-pack. tests/factory.test.js kiểm 8 yêu cầu đồng thời, sửa cache hỏng, đổi seed, dùng lại VI/EN, từ chối SVG ngoài tập con, nguồn không rõ, pivot sai và đường dẫn giả. 58/58 toàn bộ.
+
+node tests/film.js fixtures/knowledge/objects.txt objects2. data/v4/objects2/film.mp4 dài 10,375 s, 4/5 cảnh dùng lại sau khi đổi nền thẻ chữ. actual.jpg ở objects1 và objects2. 0,6 và 2,9 s sinh bãi sỏi và khóm hoa. 4,85 s tắc kè, 6,5 s chỉ minh họa tổng thể mắt, 9,8 s giữ chữ có cảnh báo. Đây là bài kiểm tra fallback và không đủ xác nhận khớp lời cho các cơ chế.
