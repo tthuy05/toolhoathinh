@@ -44,6 +44,20 @@ config = await api("config");
 const C = config.catalog,
   labels = {
     knowledge: "Video kiến thức · một giọng nam",
+    actor_action: "Diễn xuất",
+    detail_zoom: "Cận chi tiết",
+    flow_diagram: "Hướng chuyển động",
+    object_focus: "Vật thể",
+    compare_two_conditions: "So sánh",
+    step_by_step: "Từng bước",
+    cross_section_reveal: "Mặt cắt",
+    environment_wide: "Toàn cảnh",
+    summary_icons: "Tổng kết",
+    cause_effect_visual: "Nguyên nhân và kết quả",
+    stand: "Đứng",
+    water: "Tưới",
+    lean: "Cúi",
+    work: "Làm việc",
     dialogue: "Nâng cao · hội thoại",
     normal: "Vừa",
     calm: "Chậm",
@@ -210,6 +224,7 @@ async function send(data, btn) {
   btn.disabled = true;
   try {
     let j = await api("jobs", data);
+    localStorage.removeItem("draft");
     location.hash = "job/" + j.id;
   } finally {
     btn.disabled = false;
@@ -228,7 +243,7 @@ function create() {
   main.innerHTML =
     "<h1>Tạo video mới</h1>" +
     (seriesFrom
-      ? "<p>V2 sẽ giữ ngoại hình và giọng đọc của các nhân vật cùng tên trong dự án gốc.</p>"
+      ? "<p>Loạt phim giữ ngoại hình nhân vật cùng tên và giọng đọc của dự án gốc.</p>"
       : "") +
     '<div class="grid"><form id="create" class="panel">' +
     input(
@@ -259,7 +274,7 @@ function create() {
     esc(o.script) +
     '</textarea><div class="row between"><small id="count"></small><small>Tự lưu trên trình duyệt</small></div></form><section class="panel" id="prefs"><h2>Thiết lập video</h2>' +
     select("preset", ["knowledge", "dialogue"], o.preset, "Chế độ") +
-    '<div id="narration"><p>Quang Huy · nam miền Bắc · Piper offline</p><small>Đọc nguyên văn, kể cả lời thoại. Diễn viên minh họa không nhép theo lời kể.</small></div><div id="styles"><h2>Phong cách</h2><div class="two">' +
+    '<div id="narration"><div class="voice-note"><strong>Quang Huy</strong> · Nam miền Bắc <span class="tag">Piper offline</span><br><small>Đọc nguyên văn, kể cả lời thoại. Nhân vật không nhép theo lời kể.</small></div><div id="voice-primary" class="two"></div><div class="row" id="preview-controls"></div></div><div id="styles"><h2>Phong cách</h2><div class="two">' +
     ["viet_v2", ...C.style.filter((x) => x !== "viet_v2")]
       .map(
         (x, i) =>
@@ -277,7 +292,12 @@ function create() {
       )
       .join("") +
     '</div></div><div class="two">' +
-    select("height", [1080, 720, 540], o.height, "Độ phân giải (p)") +
+    select(
+      "height",
+      [1080, 720, 540],
+      o.height || (o.preset === "knowledge" ? 720 : 1080),
+      "Độ phân giải (p)",
+    ) +
     select("fps", [24, 30], o.fps, "Khung hình / giây") +
     select("language", ["auto", "vi", "en"], o.language, "Ngôn ngữ") +
     select("quality", ["fast", "fine"], o.quality, "Chế độ dựng") +
@@ -346,16 +366,55 @@ function create() {
       o.script.length +
       " / 30.000 ký tự";
   }
+  const field = (k) => $("[name=" + k + "]").closest("label");
+  const more = document.createElement("div");
+  more.className = "two";
+  $("#advanced").append(more);
+  const engine = $("#provider");
+  if (!config.piper)
+    $("#narration .voice-note").insertAdjacentHTML(
+      "beforeend",
+      '<p class="warn">Chưa cài giọng Piper. Chạy <code>npm.cmd run voices:install</code> rồi tải lại trang.</p>',
+    );
+  const advancedFields = $("#advanced .two"),
+    format = field("height").parentElement,
+    checks = field("voice").parentElement;
   function toggle() {
     const k = val("preset") === "knowledge";
     $("#styles").hidden = k;
     $("#narration").hidden = !k;
-    $("#advanced").open = k;
+    $("#advanced").open = false;
+    $("#advanced summary").textContent = k
+      ? "Nâng cao · hình ảnh, âm thanh và phân cảnh"
+      : "Giọng kể và hình ảnh";
+    $("#script").placeholder = k
+      ? "Nhập lời thuyết minh hoặc chọn kịch bản mẫu.\nVí dụ, khi trời mưa, giọt nước rơi xuống và đọng trên lá."
+      : "Nhập lời kể và lời thoại.\nAn bước ra sân.\nAn: Chào ông ạ!";
+    for (const key of ["rate", "volume"])
+      (k ? $("#voice-primary") : advancedFields).append(field(key));
+    for (const key of ["fps", "quality"])
+      (k ? more : format).append(field(key));
+    for (const key of ["music", "sfx"]) (k ? more : checks).append(field(key));
+    (k ? $("#preview-controls") : $("#advanced")).append(
+      $("#test"),
+      $("#saveVoice"),
+    );
+    if (k) $("#advanced").append(engine);
+    else $("#advanced").after(engine);
+    if (seriesFrom && o.preset === "knowledge") {
+      for (const key of ["volume", "rate"])
+        $("[name=" + key + "]").readOnly = k;
+    }
     for (const field of ["language", "tts", "voice", "narrator", "image"])
       $("[name=" + field + "]").closest("label").hidden = k;
     for (const field of ["volume", "pacing"])
       $("[name=" + field + "]").closest("label").hidden = !k;
     $("#saveVoice").hidden = !k;
+    if (config.examples.length < 6 && k) {
+      $("#narration .voice-note").textContent =
+        "Máy chủ này đang chạy bản cũ. Hãy mở máy chủ V3 để dựng video kiến thức.";
+    }
+    $("#make").disabled = k && (!config.piper || config.examples.length < 6);
     draft();
   }
   $("[name=preset]").onchange = toggle;
@@ -395,6 +454,7 @@ function create() {
   $("[name=sample]").onchange = (e) => {
     let n = e.target.selectedIndex;
     if (n) {
+      if (!config.examples[n - 1]) return notify("Máy chủ chưa có mẫu V3.");
       $("#script").value = config.examples[n - 1];
       $("[name=preset]").value = n <= 5 ? "dialogue" : "knowledge";
       toggle();
@@ -846,7 +906,7 @@ async function view(id) {
                   "–" +
                   s.sourceEnd +
                   " · " +
-                  s.goal +
+                  name(s.goal) +
                   " · " +
                   s.beats.map((x) => name(x.action)).join(" → "),
               ) +

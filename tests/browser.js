@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+const site = "http://127.0.0.1:" + (Number(process.env.STUDIO_PORT) || 4173);
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   const p = await browser.newPage({ viewport: { width: 1366, height: 920 } });
@@ -9,7 +10,7 @@ try {
   p.on("response", (r) => {
     if (r.status() >= 400) errors.push(r.url());
   });
-  await p.goto("http://127.0.0.1:4173/");
+  await p.goto(site);
   await p.selectOption("[name=sample]", { index: 3 });
   await p.selectOption("[name=height]", "540");
   await p.fill("[name=title]", "Lớp học của Minh");
@@ -34,7 +35,7 @@ try {
   let j = await (
     await p.request
       .get("/api/jobs/" + id)
-      .catch(() => p.request.get("http://127.0.0.1:4173/api/jobs/" + id))
+      .catch(() => p.request.get(site + "/api/jobs/" + id))
   ).json();
   console.log(j.history);
   assert.equal(j.history[0].hits, 4);

@@ -432,3 +432,38 @@ hr {
   width: 49%;
   margin: 0;
 }
+.voice-note {
+  margin: 14px 0;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #f2f1ff;
+  color: #3b3273;
+}
+.voice-note .tag {
+  background: white;
+  color: #315949;
+}
+.voice-note small {
+  display: block;
+  margin-top: 5px;
+}
+#preview-controls {
+  margin-bottom: 20px;
+}
+#advanced summary {
+  padding-bottom: 10px;
+}
+#prefs .two {
+  margin-bottom: 10px;
+}
+#quality {
+  margin-top: 16px;
+}
+#quality img {
+  max-height: 520px;
+  object-fit: contain;
+  object-position: left top;
+}
+#prefs .two label[hidden] + label[hidden] {
+  margin: 0;
+}
