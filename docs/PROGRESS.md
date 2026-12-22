@@ -133,3 +133,7 @@ PUSHED · origin/main xác minh đến cfc895a. V4.3 TESTED cho catalog. Kiểm 
 ## TESTED · validate assets and build missing illustrations
 
 PUSHED · origin/main xác minh đến 8681f4f. V4.4 TESTED. 58/58. node asset-doctor.js xác nhận 132 tài nguyên, 30 mục có lưu ý về quyền. MP4 objects2 dùng lại 4/5 cảnh. Chi tiết trong QA_REPORT. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · reflow science diagrams for vertical video
+
+PUSHED · origin/main xác minh đến b056fe4. V4.5 TESTED. 61/61. Năm bố cục ngang và dọc, kiểm khung MP4 và Chrome với lề dưới 8%. Xem data/v4/framing/matrix.jpg và browser.png. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

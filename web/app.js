@@ -216,7 +216,8 @@ function options() {
   let o = Object.fromEntries(new FormData($("#create")));
   for (let k of ["portrait", "voice", "music", "sfx", "subs"])
     o[k] = $('[name="' + k + '"]').checked;
-  for (let k of ["height", "fps", "rate", "seed", "volume"]) o[k] = +o[k];
+  for (let k of ["height", "fps", "rate", "seed", "volume", "safeBottom"])
+    o[k] = +o[k];
   if (!o.image) delete o.image;
   return o;
 }
@@ -332,6 +333,13 @@ function create() {
       'min="100" max="240"',
     ) +
     input(
+      "safeBottom",
+      o.safeBottom || 0,
+      "Lề dưới bổ sung cho sơ đồ (%)",
+      "number",
+      'min="0" max="12"',
+    ) +
+    input(
       "seed",
       o.seed || 0,
       "Mã tạo nhân vật",
@@ -429,6 +437,7 @@ function create() {
       fps,
       portrait,
       seed,
+      safeBottom,
       subs,
       music,
       sfx,
@@ -442,6 +451,7 @@ function create() {
       fps,
       portrait,
       seed,
+      safeBottom,
       subs,
       music,
       sfx,

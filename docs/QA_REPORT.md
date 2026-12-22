@@ -67,3 +67,9 @@ node tests/atlas.js kiểm 396 lượt vẽ, viền và alias. Sửa lá trinh n
 node asset-doctor.js đối chiếu gói V2 và 132 bản ghi, 7 mốc mỗi hình, 0 lỗi. data/v4/asset-doctor.json có biên ảnh thực, key và 30 nguồn review-pack. tests/factory.test.js kiểm 8 yêu cầu đồng thời, sửa cache hỏng, đổi seed, dùng lại VI/EN, từ chối SVG ngoài tập con, nguồn không rõ, pivot sai và đường dẫn giả. 58/58 toàn bộ.
 
 node tests/film.js fixtures/knowledge/objects.txt objects2. data/v4/objects2/film.mp4 dài 10,375 s, 4/5 cảnh dùng lại sau khi đổi nền thẻ chữ. actual.jpg ở objects1 và objects2. 0,6 và 2,9 s sinh bãi sỏi và khóm hoa. 4,85 s tắc kè, 6,5 s chỉ minh họa tổng thể mắt, 9,8 s giữ chữ có cảnh báo. Đây là bài kiểm tra fallback và không đủ xác nhận khớp lời cho các cơ chế.
+
+## V4.5 · PASS với năm bố cục
+
+node --test tests/layout.test.js thử transform cha con, vùng cắt, va chạm, khung chữ, lề 0, 6, 12% cho bốn sơ đồ với hai ngôn ngữ. data/v4/framing/matrix.jpg ghép ảnh ngang và dọc. Chạy node tests/film.js fixtures/knowledge/framing.txt frames-tall 720 vertical và frames-wide2 ở 720 ngang. Hai video trong data/v4, mỗi bản 15,25 s, 366 khung, H.264/AAC. Bản dọc 21,71 s, bản ngang 6,65 s với 2/5 cảnh dùng lại. Đã xem actual.jpg của cả hai. Sửa thùng quá sát trục cuối đường kéo, giảm hành trình trong tọa độ mẫu từ 65 còn 39 và dời mũi tên. Đối chiếu 9,35 và 12,3 s. Nhật thực đổi trục đặt ba thiên thể, không cắt hình ngang để làm dọc.
+
+node tests/isolated-browser.js framing-browser dựng và phát thật từ Chrome, xem data/v4/framing/browser.png. Kho thử riêng data/ui-sLa66Z. Lề 8% cho sơ đồ được ghi vào snapshot. 61/61 hồi quy. Phạm vi nhãn tiếng Anh hiện là thử bố cục, chưa xác nhận giọng Anh. Mẫu ao thường và sáu người tiếp tục dùng bộ dựng V2 với bố cục riêng.
