@@ -141,3 +141,7 @@ PUSHED · origin/main xác minh đến b056fe4. V4.5 TESTED. 61/61. Năm bố c�
 ## TESTED · animate duck feet preening and diving
 
 PUSHED · origin/main xác minh đến 5b93e6b. V4.6 · vịt. 64/64 rồi 6/6 sau sửa cuối bờ ao. Video duck3 19,67 s, đã xem đá, lông, chân và đường lặn, giữ 8/9 cảnh khi sửa. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · add feather and displacement diagrams
+
+PUSHED · origin/main xác minh đến 01bf789. V4.7 phần mặt cắt ao, lớp lông, so sánh thể tích và giọt nước. Bản Việt thử dài 87,71 giây, cần kiểm lại nhịp đọc. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

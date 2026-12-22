@@ -26,6 +26,7 @@ const options = settings.parse({
   preset: "knowledge",
   script,
   height: +height,
+  rate: process.argv[7] ? Number(process.argv[7]) : undefined,
   portrait: aspect === "vertical",
 });
 const board = plan(options);

@@ -77,3 +77,7 @@ node tests/isolated-browser.js framing-browser dựng và phát thật từ Chro
 ## V4.6 · vịt
 
 node tests/film.js fixtures/knowledge/duck.txt duck3. File data/v4/duck3/film.mp4 có tiếng Việt, 472 khung, 19,67 s, 1280×720, 24 fps, decode thành công. Lần đầu 18,45 s. Sau khi sửa tiếp xúc với thức ăn, giữ đá ở đáy, thêm hình phóng to chân, lần sửa cuối giữ đường bờ khi lặn chỉ dựng lại cảnh 8, hết 4,56 s. Xem actual.jpg của duck1, duck2, duck3. Đá chìm 4,8–6,4 s. Mỏ về cánh 7,7 s, phóng to chân 9,22 s, hai chân thay đổi 10,55–12,41 s và ngừng tại 13,7–14,31 s. 16,26 s mỏ vịt lặn chạm thức ăn, 18,42 s về vịt trắng. Mốc động tác nằm trong đoạn tiếng, phân pha theo tỷ lệ, chưa phải căn từ chính xác. Chưa thay cho G01 đủ tám ý.
+
+## V4.7 · lớp lông và thể tích
+
+G01, bản nháp Việt. 23 cảnh theo đúng file riêng. Bộ thử plumage + duck 6/6, gồm hai khổ hình và cả hai ngôn ngữ cho nhãn. Lần đầu lỗi tham chiếu nút mũi tên khi không có hình phóng to, đã sửa và kiểm bằng cách vẽ cả tám loại. Ảnh từ video ở data/v4/g01-vi2/actual.jpg (79,04 s), g01-vi3/actual.jpg và g01-vi4/actual.jpg (87,71 s). Nhãn ở bản đầu che một phần viên đá, đã đổi vị trí và thêm kiểm tra giao nhau. Bản cuối kiểm lại vùng nước tô sáng ở 24,23 s, lông giữ khí 34 s, hai thể tích 37,67 s, sợi đan 46,19 s, giọt trượt 54,27–56,41 s. H.264/AAC 1280×720, 24 fps, 2105 khung, không mất đoạn nguồn. Chạy lại mất 33,46 s với 14/23 cảnh và 23/23 mốc thời gian từ cache, 0 fetch. P2 còn thiếu nhịp đoạn và xử lý tiếng lấy hơi, P3 chưa chạy.
