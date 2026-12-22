@@ -1,3 +1,4 @@
+import { mountVariants, variantLinks } from "./variants.js";
 import { attachInspector } from "./lips.js";
 const $ = (q) => document.querySelector(q),
   all = (q) => [...document.querySelectorAll(q)],
@@ -461,6 +462,7 @@ function create() {
   }
   $("[name=preset]").onchange = toggle;
   toggle();
+  mountVariants({ $, api, options, esc, listen, seriesFrom, config });
   on("saveVoice", () => {
     const {
       rate,
@@ -739,6 +741,7 @@ async function view(id) {
         "</pre></details>"
       : "") +
     '</div><div id="result"></div><div id="board"></div>';
+  if (j.group) variantLinks({ $, api, job: j, esc, name, base });
   function result(r) {
     let u = base(id, r.rev);
     $("#result").innerHTML =
@@ -764,6 +767,7 @@ async function view(id) {
       [
         ["film.mp4", "Lưu MP4"],
         ["film.srt", "Phụ đề SRT"],
+        ...(r.qa?.vtt ? [["film.vtt", "WebVTT"]] : []),
         ["storyboard.json", "Phân cảnh JSON"],
         ["timeline.json", "Timeline"],
         ...(r.qa
@@ -775,7 +779,22 @@ async function view(id) {
       ]
         .map(
           ([f, l]) =>
-            '<a class="btn" download href="' + u + f + '">' + l + "</a>",
+            '<a class="btn" download="may-' +
+            id.slice(0, 8) +
+            "-" +
+            (r.qa?.locale || b.lang) +
+            "-" +
+            (r.width > r.height ? "wide" : "tall") +
+            "-r" +
+            r.rev +
+            "-" +
+            f +
+            '" href="' +
+            u +
+            f +
+            '">' +
+            l +
+            "</a>",
         )
         .join("") +
       select(

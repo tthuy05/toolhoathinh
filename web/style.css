@@ -467,3 +467,13 @@ hr {
 #prefs .two label[hidden] + label[hidden] {
   margin: 0;
 }
+
+#variants {margin-top:16px; border-top:1px solid #8884; padding-top:16px}
+#variants summary {font-weight:650;cursor:pointer}
+#variants .two, #peer {margin:14px 0}
+#english {height:178px;min-height:115px}
+#mapping {max-height:400px;overflow:auto;overflow-wrap:anywhere}
+#mapping article {padding:10px 0;border-top:1px solid #8884}
+#mapping p {margin:4px 0}
+#editions .row {padding:6px 0}
+#editions .row a:first-child {min-width:110px;font-weight:bold}

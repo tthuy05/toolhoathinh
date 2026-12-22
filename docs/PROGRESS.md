@@ -153,3 +153,7 @@ PUSHED · origin/main xác minh đến bd382dd. V6.1 Piper Bryce cùng Quang Huy
 ## TESTED · share visual plans across translated scripts
 
 PUSHED · origin/main xác minh đến f4b8bb2. G01 P2–P3. Cùng 23 cảnh, hai giọng, hai thời lượng và hai tỷ lệ hình. Đã so sánh nhận dạng, bản chữ, nhãn, sự kiện và giải mã toàn bộ hai MP4. 75/75. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · export language and aspect variants
+
+PUSHED · origin/main xác minh đến 23fe62b. Đối chiếu lời Anh Việt, chọn bốn biến thể, tạo chung một lượt, tải riêng MP4/SRT/VTT. Kiểm Chrome hai bản thiết bị nâng và 5 test căn lời. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

@@ -12,6 +12,7 @@ import { lockCast } from "./lib/v2/rig.js";
 import { refine, allowed } from "./lib/provider.js";
 import { assets, readScript } from "./lib/import.js";
 import { recipes, generate } from "./lib/knowledge/factory.js";
+import { variants, previewVariants } from "./lib/knowledge/variants.js";
 import { normalize } from "./lib/knowledge/speech.js";
 import {
   synthesize,
@@ -389,6 +390,69 @@ const roster = z
     }),
   )
   .max(20);
+function enqueueTogether(entries) {
+  if (queue.length + entries.length > 10)
+    throw Error("Hàng đợi không còn đủ chỗ.");
+  const group = randomUUID();
+  const all = entries.map((item) => ({
+    ...item,
+    id: randomUUID(),
+    group,
+    mode: "local",
+    rev: 1,
+    date: new Date().toISOString(),
+    status: "queued",
+    progress: { percent: 0 },
+    history: [],
+    usage: [],
+  }));
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    for (const j of all) save(j);
+    db.exec("COMMIT");
+  } catch (e) {
+    db.exec("ROLLBACK");
+    throw e;
+  }
+  for (const j of all) {
+    jobs.set(j.id, j);
+    queue.push(j);
+  }
+  setImmediate(pump);
+  return { id: all[0].id, group, ids: all.map((j) => j.id) };
+}
+app.post("/api/variants/:action", (req, res) => {
+  const { seriesFrom, ...body } = req.body;
+  const parent = seriesFrom ? jobs.get(seriesFrom) : null;
+  if (seriesFrom && !parent?.board.revision)
+    throw Error("Thiếu tập gốc của loạt phim.");
+  const entries = variants(body, seriesCast(parent?.board));
+  if (req.params.action === "preview")
+    return res.json(previewVariants(entries));
+  if (req.params.action !== "create") return res.sendStatus(404);
+  const available = voiceRegistry();
+  for (const { o } of entries)
+    if (!available.some((n) => n.voice === o.narrator && n.installed))
+      throw Error("Chưa cài giọng " + o.language.toUpperCase());
+  res.json(enqueueTogether(entries));
+});
+app.get("/api/variants/:group", (req, res) => {
+  const items = [...jobs.values()].filter((j) => j.group === req.params.group);
+  res.json(
+    items.map(
+      ({ id, variant, status, history, progress, error, o, board }) => ({
+        id,
+        variant,
+        status,
+        rev: history[0]?.rev,
+        percent: progress.percent,
+        error,
+        master: board.master?.id,
+        title: o.title,
+      }),
+    ),
+  );
+});
 app.post("/api/jobs", (req, res) => {
   let { options, payment, edits, order, recipes } = req.body,
     o = settings.parse({
@@ -524,7 +588,7 @@ app.get("/file/:id/:rev/:name", (req, res) => {
   if (
     !/^\d+$/.test(rev) ||
     !j.history.some((x) => x.rev === +rev) ||
-    !/^(\d+\.jpg|film\.mp4|film\.srt|storyboard\.json|timeline\.json|quality\.json|frames\.jpg)$/.test(
+    !/^(\d+\.jpg|film\.mp4|film\.srt|film\.vtt|storyboard\.json|timeline\.json|quality\.json|frames\.jpg)$/.test(
       name,
     )
   )
