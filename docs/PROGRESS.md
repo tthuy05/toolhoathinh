@@ -197,3 +197,7 @@ PUSHED · origin/main xác minh đến fa7b4b1. G08 Ổn định hai lớp, lắ
 ## TESTED · show fingertip changes after soaking
 
 PUSHED · origin/main xác minh đến 1c2f0da. G09 Hình bàn tay, ngâm, cận cảnh và so sánh trước sau. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · compare drying shirts in moving air
+
+PUSHED · origin/main xác minh đến a0b2714. G10 Hai điều kiện phơi, gió và hình cận bay hơi. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

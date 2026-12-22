@@ -154,3 +154,7 @@ fixtures/knowledge/oil.txt, node --test tests/oil.test.js. Đối chiếu [ACS](
 ## V4.6–7 · G09
 
 fixtures/knowledge/fingers.txt, node --test tests/fingers.test.js. Chỉ tái hiện hiện tượng quan sát [Library of Congress](https://www.loc.gov/everyday-mysteries/browse-all-questions/item/why-do-fingers-and-toes-wrinkle-in-the-bathtub/), không diễn giải cơ chế hay tư vấn y khoa. data/v4/g09-1/film.mp4, actual.jpg, sample.wav. 720p24 H.264/AAC, 595 khung, 24,79 s, giải mã hết, 0 fetch. 2,02–7,15 s hạ bàn tay, 7,94–11,47 s nếp nhăn dần hiện, 14,02 s cận, 16,48–23,77 s đối chiếu. Nghe 8–13 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Hai cảnh cuối giữ hình so sánh, chuyển nhấn từng bên.
+
+## V4.6–7 · G10
+
+fixtures/knowledge/laundry.txt, node --test tests/laundry.test.js. Đối chiếu [West Texas A&M](https://www.wtamu.edu/~cbaird/sq/2015/03/06/when-hang-drying-clothes-which-is-faster-indoors-or-outdoors/). data/v4/g10-1/film.mp4, actual.jpg, sample.wav. 720p24 H.264/AAC, 514 khung, 21,42 s, giải mã hết, 0 fetch. 1,79–5,17 s cùng độ ướt, 7,48–9,68 s vải lay khi có gió, 11,94–14,98 s ký hiệu hơi ẩm, 21,12 s đối chiếu kết quả. Nghe 11–16 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Màu đậm nhạt và giọt biểu thị độ ẩm tương đối giữa hai áo, không đo thời gian khô.
