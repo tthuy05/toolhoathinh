@@ -53,3 +53,7 @@ UNVERIFIED đến khi có minh chứng. Ghi kết quả kế tiếp theo mã, gi
 Chạy node tests/style.js. Xem data/v4/style/proof.jpg và 12 PNG gốc, 3 cảnh × ngang/dọc × 720/1080. Vịt, nhà và ông ở ba hướng giữ mẫu V2. Bảy bảng màu chung viền mực, tương phản chữ trên nền đặc 13,02. Kích thước rig và tỉ lệ giữ nguyên theo pack. Cảnh xa giảm tương phản, vật chính rõ, mặt cắt đứng tách lớp dưới nước.
 
 node tests/film.js fixtures/knowledge/pond.txt pond2 tạo data/v4/pond2/film.mp4, 9,46 s, 227 khung 1280×720, H.264 và AAC, 0 fetch, 9,34 s có cache tiếng, vẽ mới bốn cảnh. Xem pond1/actual.jpg và pond2/actual.jpg trích từ MP4. So B 51,5 s với pond2 4,9 và 6,4 s, cá lớn hơn, nhãn đã đi cùng cá. Tách đường bơi khỏi chân vịt sau lần đầu và giảm nhảy vị trí ở đường cắt. Chân vẫn là lớp V2, chưa có chuyển động chèo và dừng. Chưa chấm G01.
+
+## V4.2 · PASS trên mẫu kiểm tra
+
+Chạy node tests/film.js fixtures/knowledge/continuity.txt state2. 28,21 s, 720p24, 13 cảnh, 49,41 s với cache tiếng, 0 fetch. So data/v4/state1/actual.jpg và data/v4/state2/actual.jpg. Trao lúc 6,14 s, An mở sách ở 8 s, sách trên nền tại 11,15 s, nhặt lại 13,63 s. 15,8 s đủ sáu người và giữ bàn sau khi sửa. Từ 19,7 đến 25 s giữ một con vịt qua bờ, xuống nước, cận và rộng. 27,4 s thấy hai cá thể. Kiểm identity hash, trạng thái ghế và điểm đặt bằng tests/continuity.test.js ở hai tỷ lệ cho cảnh bàn. 54/54. Chrome phát lại hai dự án cũ từ máy chủ V3 cổng 4174 (65,33 s và 18,75 s). Còn phải kiểm lại trên máy chủ mới khi đổi kho. Nhịp bước xuống nước hiện chỉ nội suy vị trí, cần khớp chân ở V4.6.

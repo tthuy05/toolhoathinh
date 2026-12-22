@@ -121,3 +121,7 @@ PUSHED · origin/main xác minh đến 955ea1e. R0 PASS. Xem docs/QA_REPORT.md, 
 ## TESTED · add shared style and layered pond
 
 PUSHED · origin/main xác minh đến 11ace5d. V4.1 TESTED. 51/51, build, tests/style.js và video pond2. Xem docs/QA_REPORT.md. Không thay gói gốc. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · track actors props and ducks across cuts
+
+PUSHED · origin/main xác minh đến d29adde. V4.2 TESTED. 54/54, vidéo state2 và ảnh so sánh trong data/v4. Giao sách giữ vị trí, cập nhật người cầm, điểm đặt, nhận dạng vịt và trạng thái theo nhịp. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

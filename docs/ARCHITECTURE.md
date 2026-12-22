@@ -29,3 +29,5 @@ Trình duyệt ở web/ gọi Express cùng origin trên loopback. POST yêu c�
 ## Mốc chuyển tiếp R0
 
 server.js nhận nguồn qua lib/import.js, kiểm lib/plan.js, lưu lib/store.js và giao worker.js dựng qua lib/render.js. Kiến thức dùng lib/knowledge/{director,speech,composition,illustrate,factory,qa}.js, dùng chung lib/v2/{pack,rig,motion,scene,director}.js với hội thoại. Giữ các tệp gốc và model ngoài luồng cập nhật project. tests/isolated-browser.js tạo kho riêng trong data/ui-* để thử web và worker. tests/film-frames.js giải mã MP4 tại mốc yêu cầu. Xem [lệnh và kết quả](QA_REPORT.md).
+
+lib/science/style.js lấy palette và kích thước từ V2. styleId phụ thuộc toàn cấu hình. lib/science/pond.js vẽ hồ bằng các lớp và sprite gốc. resolveViet gọi continuity.js cho dự án kiến thức, giữ nhận dạng theo mẫu và revision, lưu s.states theo beat trong timeline. s.resting chứa vật đã đặt tại địa điểm. Khi tạo cache bỏ chỉ số nhịp và trạng thái khuất không ảnh hưởng hình.
