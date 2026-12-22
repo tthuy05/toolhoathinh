@@ -147,6 +147,12 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json({ limit: "2mb" }), express.static("web"));
+for (const mod of ["language", "speech"])
+  app.get("/source/" + mod + ".js", (req, res) =>
+    res.sendFile(
+      path.join(import.meta.dirname, "lib", "knowledge", mod + ".js"),
+    ),
+  );
 const items = library();
 const diagrams = Object.keys(recipes).map((id) => {
   const { meta } = generate(id);
@@ -191,6 +197,7 @@ app.get("/viet/:index/:view", async (req, res) => {
 app.get("/api/config", (req, res) =>
   res.json({
     knowledgeVersion: 3,
+    sourceVersion: 1,
     catalog,
     piper: installed(),
     narrators: voiceRegistry(),

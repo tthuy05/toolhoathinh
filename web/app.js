@@ -42,6 +42,12 @@ async function api(path, data, raw = false) {
   return r.json();
 }
 config = await api("config");
+const { sourceLanguage, languageOf } = config.sourceVersion
+  ? await import("/source/language.js")
+  : { languageOf: (_, lang) => lang, sourceLanguage: () => ({}) };
+const { narration, voiceSource } = config.sourceVersion
+  ? await import("/source/speech.js")
+  : {};
 const C = config.catalog,
   labels = {
     knowledge: "Video kiến thức · một giọng nam",
@@ -219,6 +225,8 @@ function options() {
     o[k] = $('[name="' + k + '"]').checked;
   for (let k of ["height", "fps", "rate", "seed", "volume", "safeBottom"])
     o[k] = +o[k];
+  const raw = $("#create").originalScript;
+  if (raw && raw.replace(/\r\n?/g, "\n") === o.script) o.script = raw;
   if (!o.image) delete o.image;
   return o;
 }
@@ -366,6 +374,62 @@ function create() {
     prefs = $("#prefs");
   for (let e of prefs.querySelectorAll("input,select"))
     if (!e.closest("#provider")) e.setAttribute("form", "create");
+  form.originalScript = o.script;
+  const script = $("#script");
+  if (o.script) script.value = o.script;
+  const source = document.createElement("details");
+  source.id = "source-preview";
+  source.innerHTML =
+    '<summary>Đối chiếu lời đọc</summary><small>Vị trí ký tự tính từ 0 trong văn bản gốc. Máy giữ câu mở đầu và câu hỏi. Dòng tiêu đề Markdown và khối mã có dấu phân cách sẽ không được đọc.</small><div id="source-lines"></div>';
+  form.append(source);
+  function showSource() {
+    if (!source.open || source.hidden) return;
+    const data = options();
+    try {
+      const parts = narration(
+        data.script,
+        languageOf(data.script, data.language),
+      );
+      const skipped = voiceSource(data.script).notes;
+      $("#source-lines").innerHTML =
+        (skipped.length
+          ? '<p class="warn">Không đọc ' +
+            skipped.length +
+            " dòng chỉ dẫn</p>" +
+            skipped
+              .map(
+                (n) =>
+                  "<small>" +
+                  n.sourceStart +
+                  "–" +
+                  n.sourceEnd +
+                  " · " +
+                  esc(n.text) +
+                  "</small><br>",
+              )
+              .join("")
+          : "") +
+          parts
+            .map(
+              (s, i) =>
+                "<article><small>Đoạn " +
+                (i + 1) +
+                " · " +
+                s.sourceStart +
+                "–" +
+                s.sourceEnd +
+                "</small><p>" +
+                esc(s.text) +
+                "</p><strong>" +
+                esc(s.spoken) +
+                "</strong></article>",
+            )
+            .join("") || "<p>Nhập lời thuyết minh để xem trước.</p>";
+    } catch (e) {
+      $("#source-lines").textContent = e.message;
+    }
+  }
+  source.ontoggle = showSource;
   function draft() {
     let o = options();
     delete o.sample;
@@ -375,6 +439,7 @@ function create() {
       " từ · " +
       o.script.length +
       " / 30.000 ký tự";
+    showSource();
   }
   const field = (k) => $("[name=" + k + "]").closest("label");
   const more = document.createElement("div");
@@ -383,16 +448,34 @@ function create() {
   const engine = $("#provider");
   const currentVoice = () =>
     config.narrators?.find(
-      (n) => n.language === (val("language") === "en" ? "en" : "vi"),
+      (n) => n.language === languageOf(script.value, val("language")),
     );
   const languageField = field("language"),
     languageHome = languageField.parentElement;
   const language = $("[name=language]");
   const legacy = !config.knowledgeVersion && config.examples.length < 8;
+  let lastLocale = languageOf(script.value, val("language"));
   function refreshVoice() {
     const k = val("preset") === "knowledge",
       n = currentVoice();
     const ready = n?.installed ?? config.piper;
+    if (
+      k &&
+      n &&
+      lastLocale !== n.language &&
+      !seriesFrom &&
+      val("language") === "auto"
+    ) {
+      const field = $("[name=rate]");
+      if (
+        +field.value ===
+        config.narrators.find((x) => x.language === lastLocale)?.preset.rate
+      )
+        field.value = n.preset.rate;
+    }
+    lastLocale = n?.language;
+    const info = sourceLanguage(script.value);
+    source.hidden = !k || !narration;
     if (k && n) {
       $("#narration .voice-note").innerHTML =
         "<strong>" +
@@ -400,6 +483,9 @@ function create() {
         "</strong> · " +
         (n.language === "en" ? "Nam · Anh Mỹ" : "Nam miền Bắc · Tiếng Việt") +
         ' <span class="tag">Piper offline</span><br><small>Dùng kịch bản đúng ngôn ngữ đã chọn. Nhân vật không nhép theo lời kể.</small>' +
+        (info.mixed
+          ? '<p class="warn">Có cả tiếng Việt và tiếng Anh. Một giọng sẽ đọc toàn bộ lời kể.</p>'
+          : "") +
         (!ready
           ? '<p class="warn">Chưa cài giọng. Để đồng ý tải mô hình, chạy <code>npm.cmd run voices:install' +
             (n.language === "en" ? ":en" : "") +
@@ -445,8 +531,10 @@ function create() {
         $("[name=" + key + "]").readOnly = k;
     }
     (k ? $("#voice-primary") : languageHome).prepend(languageField);
-    language.querySelector('[value="auto"]').hidden = k;
-    if (k && val("language") === "auto") language.value = "vi";
+    language.querySelector('[value="auto"]').hidden =
+      k && !config.sourceVersion;
+    if (k && !config.sourceVersion && val("language") === "auto")
+      language.value = "vi";
     for (const field of ["tts", "voice", "narrator", "image"])
       $("[name=" + field + "]").closest("label").hidden = k;
     for (const field of ["volume", "pacing"])
@@ -462,7 +550,19 @@ function create() {
   }
   $("[name=preset]").onchange = toggle;
   toggle();
-  mountVariants({ $, api, options, esc, listen, seriesFrom, config });
+  mountVariants({
+    $,
+    api,
+    options,
+    esc,
+    listen,
+    seriesFrom,
+    config,
+    languageOf,
+  });
+  script.addEventListener("input", () => {
+    refreshVoice();
+  });
   on("saveVoice", () => {
     const {
       rate,
@@ -503,7 +603,9 @@ function create() {
     let n = e.target.selectedIndex;
     if (n) {
       if (!config.examples[n - 1]) return notify("Máy chủ chưa có mẫu V3.");
+      form.originalScript = undefined;
       $("#script").value = config.examples[n - 1];
+      script.dispatchEvent(new Event("input", { bubbles: true }));
       $("[name=preset]").value = n <= 5 ? "dialogue" : "knowledge";
       toggle();
       if (n === 5) $("[name=style][value=viet_v2]").checked = true;
@@ -561,14 +663,20 @@ function create() {
       create();
       return;
     }
-    $("#script").value = (await api("import?type=" + type, f, true)).script;
+    form.originalScript = (await api("import?type=" + type, f, true)).script;
+    script.value = form.originalScript;
+    script.dispatchEvent(new Event("input", { bubbles: true }));
     $("[name=title]").value = f.name.replace(/\.[^.]+$/, "");
     draft();
   };
   on("test", async (event) => {
     const k = val("preset") === "knowledge",
       v = k ? currentVoice()?.voice || "vi-piper-2" : val("narrator"),
-      text = val("script").trim().split(/\n/)[0].slice(0, 150);
+      text = (
+        k && narration
+          ? narration(script.value, currentVoice()?.language)[0]?.spoken || ""
+          : script.value.trim().split(/\n/)[0]
+      ).slice(0, 150);
     const en =
       val("language") === "en" ||
       (val("language") === "auto" &&

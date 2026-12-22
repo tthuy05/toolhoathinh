@@ -217,3 +217,7 @@ PUSHED · origin/main xác minh đến 1b4793c. G15 hoàn thành phim giả đ�
 ## TESTED · reset scene context across long stories
 
 PUSHED · origin/main xác minh đến 711646e. P4/P5 đầy đủ, sửa ngữ cảnh chuyển chủ đề, đối chiếu các bản dựng mới và dùng lại cache. 98/98 kiểm thử. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · detect script language and preview narration
+
+PUSHED · origin/main xác minh đến f3129b8. V5.1 bảo toàn TXT BOM, CRLF và dấu, đối chiếu nguyên bản và lời đọc, nhận diện VI/EN, kiểm Chrome và 102 test. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

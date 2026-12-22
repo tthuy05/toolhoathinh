@@ -7,6 +7,7 @@ export function mountVariants({
   listen,
   seriesFrom,
   config,
+  languageOf,
 }) {
   const parent = $("#create"),
     details = document.createElement("details");
@@ -48,7 +49,7 @@ export function mountVariants({
     const text = $("#english").value,
       alignment = Array.from(text.matchAll(/\|/gu), (m) => m.index + 1);
     return {
-      options: opts,
+      options: { ...opts, language: languageOf(opts.script, opts.language) },
       seriesFrom,
       targets: targets(),
       translation: text.replaceAll("|", " "),
@@ -124,10 +125,11 @@ export function mountVariants({
   const visible = () => {
     details.hidden =
       $("[name=preset]").value !== "knowledge" ||
-      $("[name=language]").value !== "vi";
+      languageOf($("#script").value, $("[name=language]").value) !== "vi";
     $("#en-rate").disabled = details.hidden || $("#peer").hidden;
   };
   details.addEventListener("change", visible);
+  $("#script").addEventListener("input", visible);
   for (const input of [$("[name=language]"), $("[name=preset]")])
     input.addEventListener("change", visible);
   visible();
