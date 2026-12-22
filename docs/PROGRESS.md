@@ -241,3 +241,7 @@ PUSHED · origin/main xác minh đến 9600b51. V5.4 và P11. 115/115 test đạ
 ## TESTED · audit decoded motion and visual coverage
 
 PUSHED · origin/main xác minh đến 059f0b3. V5.5 118/118 test đạt. Đã đo 17 MP4, Chrome dựng lại riêng cảnh hai và dùng lại cảnh một. Có ba hồ sơ chất lượng, ảnh đối chiếu từ MP4 và báo cáo theo từng nhịp. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · illustrate preening and limit narration peaks
+
+PUSHED · origin/main xác minh đến 6a8553f. Dựng lại và giải mã G01 hai ngôn ngữ. Nhãn tuyến dầu và giới hạn loài theo nguồn. Đo sau AAC, nghe mẫu và kiểm tra khung hình, 0 fetch. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

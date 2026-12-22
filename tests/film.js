@@ -26,6 +26,7 @@ const options = settings.parse({
   preset: "knowledge",
   script,
   height: +height,
+  quality: process.env.STUDIO_TEST_PROFILE || undefined,
   visualSource: process.argv[9]
     ? fs.readFileSync(process.argv[9], "utf8")
     : undefined,
