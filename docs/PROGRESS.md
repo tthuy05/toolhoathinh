@@ -233,3 +233,7 @@ PUSHED · origin/main xác minh đến 19ddcad. Sơ đồ quỹ đạo song ng�
 ## TESTED · keep open questions tied to their subjects
 
 PUSHED · origin/main xác minh đến 1b51835. 110/110 kiểm thử đạt. Tách ví dụ có giới hạn, câu hỏi mở và minh họa so sánh. Bảo toàn ngữ cảnh hai phim dài. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · guard storyboard requests with per-job consent
+
+PUSHED · origin/main xác minh đến 9600b51. V5.4 và P11. 115/115 test đạt và Chrome dựng MP4 với đúng một phản hồi mô phỏng cho câu khó. Không gọi OpenAI thật. Đã sửa giữ cảnh ao khi sang chủ đề mới. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

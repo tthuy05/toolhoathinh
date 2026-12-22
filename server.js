@@ -9,7 +9,8 @@ import { spawn } from "node:child_process";
 import { plan, settings, patch, catalog, vietPatch } from "./lib/plan.js";
 import { vietCatalog, seriesCast } from "./lib/v2/director.js";
 import { lockCast } from "./lib/v2/rig.js";
-import { refine, allowed } from "./lib/provider.js";
+import { refine } from "./lib/provider.js";
+import { cloudGuard } from "./lib/cloud-guard.js";
 import { assets, readScript } from "./lib/import.js";
 import { recipes, generate } from "./lib/knowledge/factory.js";
 import { variants, previewVariants } from "./lib/knowledge/variants.js";
@@ -53,6 +54,8 @@ let queue = [],
   permissions = new Map(),
   active,
   flag;
+const guard = cloudGuard(permissions, process.env.OPENAI_API_KEY);
+delete process.env.OPENAI_API_KEY;
 function enqueue(j) {
   if (queue.length >= 10 && !jobs.has(j.id)) throw Error("Hàng đợi đã đầy.");
   j.status = "queued";
@@ -82,13 +85,16 @@ async function pump() {
     if (p) {
       await refine(
         j.board,
-        p,
+        p.payment,
         dir,
         () => permissions.get(j.id) === p && j.status === "running",
         (ledger) => {
           j.usage = ledger;
           save(j);
         },
+        fetch,
+        guard.key(),
+        { signal: p.controller.signal },
       );
       permissions.delete(j.id);
     }
@@ -220,7 +226,7 @@ app.get("/api/config", (req, res) =>
       .readdirSync("data/assets")
       .filter((x) => /^[a-f0-9]{64}\.png$/.test(x))
       .map((x) => x.slice(0, -4)),
-    key: !!process.env.OPENAI_API_KEY,
+    key: !!guard.key(),
     examples: fs
       .readdirSync(path.join(import.meta.dirname, "fixtures/scripts"))
       .sort(
@@ -378,8 +384,13 @@ app.get("/preview/:id/:index", (req, res) => {
     return res.sendStatus(404);
   res.sendFile(path.resolve(out(j), n + ".jpg"));
 });
+app.post("/api/provider/key", (req, res) => res.json(guard.change(req.body)));
+app.post("/api/provider/on", (req, res) => res.json(guard.enable()));
+app.post("/api/provider/estimate", (req, res) =>
+  res.json(guard.quote(req.body)),
+);
 app.post("/api/off", (req, res) => {
-  permissions.clear();
+  guard.off();
   res.json({ ok: true });
 });
 const castMember = z.object({
@@ -495,13 +506,17 @@ app.post("/api/jobs", (req, res) => {
     usage: [],
   };
   if (edits) apply(j, edits, order, recipes, true);
-  if (payment?.mode === "ollama" || allowed(payment)) {
-    permissions.set(j.id, payment);
+  if (payment && payment.mode !== "local") {
+    guard.authorize(j.id, req.body);
     j.mode = payment.mode;
     j.budget = payment.budget || 0;
-  } else if (payment && payment.mode !== "local")
-    throw Error("Thiếu khóa máy chủ, quyền, ngày giá hoặc ngân sách.");
-  enqueue(j);
+  }
+  try {
+    enqueue(j);
+  } catch (e) {
+    guard.revoke(j.id);
+    throw e;
+  }
   res.json({ id: j.id });
 });
 function apply(j, edits, order, recipes, importing = false) {
@@ -547,7 +562,7 @@ app.post("/api/jobs/:id/:action", (req, res) => {
   let j = job(req),
     a = req.params.action;
   if (a === "cancel" && running(j)) {
-    permissions.delete(j.id);
+    guard.revoke(j.id);
     queue = queue.filter((x) => x !== j);
     if (active === j) Atomics.store(new Int32Array(flag), 0, 1);
     j.status = "cancelled";
@@ -605,9 +620,11 @@ app.get("/file/:id/:rev/:name", (req, res) => {
 app.use((e, req, res, next) =>
   res.status(400).json({
     error:
-      e instanceof z.ZodError
-        ? "Thông số không hợp lệ. Kiểm tra kịch bản và các lựa chọn."
-        : e.message.slice(0, 280),
+      req.path === "/api/provider/key"
+        ? "Khóa phiên không hợp lệ."
+        : e instanceof z.ZodError
+          ? "Thông số không hợp lệ. Kiểm tra kịch bản và các lựa chọn."
+          : e.message.slice(0, 280),
   }),
 );
 app.listen(port, "127.0.0.1", () => {

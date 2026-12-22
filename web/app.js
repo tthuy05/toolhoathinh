@@ -123,7 +123,7 @@ const C = config.catalog,
     local: "Local · Quy tắc",
     ollama: "Ollama trên máy",
     hybrid: "Hybrid",
-    openai: "OpenAI",
+    openai: "AI · OpenAI",
   };
 const name = (x) => labels[x] || x || "Không",
   select = (k, opts, value, title = name(k)) =>
@@ -691,21 +691,71 @@ function create() {
       text,
     });
   });
-  $("[name=mode]").onchange = () => {
-    let mode = val("mode");
+
+  let quote = null;
+  const modeField = $("[name=mode]");
+  function resetConsent() {
+    quote = null;
+    const box = $("[name=allow]");
+    if (box) {
+      box.checked = false;
+      box.disabled = true;
+      $("#estimate").textContent = "";
+    }
+  }
+  for (const e of [form, prefs])
+    e.addEventListener("input", (event) => {
+      if (event.target.name !== "allow") resetConsent();
+    });
+  language.addEventListener("change", () => {
+    modeField.value = "local";
+    modeField.onchange();
+  });
+  function payload() {
+    const mode = modeField.value,
+      payment = { mode };
+    if (mode !== "local") payment.model = val("model");
+    if (["hybrid", "openai"].includes(mode)) {
+      for (const k of [
+        "input",
+        "output",
+        "inputTokens",
+        "budget",
+        "max",
+        "tokens",
+      ])
+        payment[k] = +val(k);
+      Object.assign(payment, {
+        enabled,
+        date: val("date"),
+        strict: $("[name=strict]").checked,
+        allow: $("[name=allow]").checked,
+      });
+    }
+    return { options: options(), seriesFrom, payment };
+  }
+  modeField.onchange = () => {
+    quote = null;
+    let mode = modeField.value;
+    localStorage.plannerMode = mode;
     $("#cost").innerHTML =
       mode === "local"
         ? ""
         : input("model", "", "Model") +
           (mode === "ollama"
             ? "<small>127.0.0.1 · cổng 11434</small>"
-            : '<p class="warn">Gửi nội dung từng cảnh tới OpenAI. Ước tính theo giá bạn nhập, có thể khác hóa đơn.</p><div class="two">' +
+            : '<p class="warn">' +
+              (mode === "hybrid"
+                ? "Chỉ gửi các câu khó cần phân tích tới OpenAI."
+                : "Gửi lần lượt từng câu tới OpenAI. Video kiến thức gửi kèm câu liền trước và sau.") +
+              ' Chi phí tính theo giá bạn nhập, có thể khác hóa đơn.</p><div class="two">' +
               [
                 ["input", "", "USD / 1M đầu vào"],
                 ["output", "", "USD / 1M đầu ra"],
                 ["budget", 0, "Ngân sách USD"],
                 ["max", 0, "Số lượt tối đa"],
-                ["tokens", 512, "Token đầu ra"],
+                ["inputTokens", 8192, "Token vào tối đa / lượt"],
+                ["tokens", 512, "Token ra tối đa / lượt"],
               ]
                 .map(([k, v, l]) =>
                   input(k, v, l, "number", 'min="0" step="any"'),
@@ -713,24 +763,42 @@ function create() {
                 .join("") +
               input("date", "", "Ngày giá", "date") +
               "</div>" +
+              check("strict", "Dừng nếu API lỗi hoặc vượt giới hạn") +
+              button("quote", "Tính dự trù tại máy") +
+              '<p id="estimate" role="status"></p>' +
               check("allow", "Cho phép trả phí riêng lần dựng này"));
+    resetConsent();
+    on("quote", async () => {
+      resetConsent();
+      const data = payload();
+      const r = await api("provider/estimate", data);
+      if (JSON.stringify(data) !== JSON.stringify(payload())) return;
+      quote = r.id;
+      $("#estimate").textContent =
+        r.count +
+        " câu cần phân tích · dự trù " +
+        r.estimate.toFixed(6) +
+        " USD trước khi áp giới hạn · tối đa " +
+        data.payment.max +
+        " lượt trong ngân sách " +
+        data.payment.budget +
+        " USD." +
+        (r.peak > data.payment.inputTokens
+          ? " Có câu vượt giới hạn đầu vào."
+          : "");
+      $("[name=allow]").disabled = false;
+    });
   };
   on("make", async (e) => {
     if (!form.reportValidity()) return;
-    let mode = val("mode"),
-      payment = { mode };
-    if (mode !== "local") payment.model = val("model");
-    if (["hybrid", "openai"].includes(mode)) {
-      for (let k of ["input", "output", "budget", "max", "tokens"])
-        payment[k] = +val(k);
-      Object.assign(payment, {
-        enabled,
-        allow: $("[name=allow]").checked,
-        date: val("date"),
-      });
-      if (!payment.allow) throw Error("Chưa cấp quyền cho lần dựng này.");
+    const data = payload();
+    if (["hybrid", "openai"].includes(data.payment.mode)) {
+      if (!quote || !data.payment.allow)
+        throw Error("Hãy xem dự trù và cấp quyền cho lần dựng này.");
+      data.quote = quote;
+      resetConsent();
     }
-    await send({ options: options(), payment, seriesFrom }, e.target);
+    await send(data, e.target);
   });
 }
 async function projects() {
@@ -839,12 +907,23 @@ async function view(id) {
       : "") +
     (j.usage.length
       ? "<details><summary>API · " +
-        j.usage.filter((x) => !x.cache).length +
+        j.usage.filter((x) => !x.cache && !x.blocked).length +
         " lượt · ước tính " +
         cost.toFixed(6) +
         " USD · còn " +
         Math.max(0, (j.budget || 0) - cost).toFixed(6) +
-        " USD</summary><pre>" +
+        " USD</summary><p>" +
+        j.usage.filter((x) => x.cache).length +
+        " từ bộ nhớ đệm · " +
+        j.usage.reduce((n, x) => n + (x.fallback || 0), 0) +
+        " câu dùng quy tắc · token vào / ra đã báo " +
+        j.usage.reduce((n, x) => n + (x.input || 0), 0) +
+        " / " +
+        j.usage.reduce((n, x) => n + (x.output || 0), 0) +
+        (j.usage.some((x) => x.pending)
+          ? " · còn lượt chưa biết chi phí"
+          : "") +
+        "</p><pre>" +
         esc(JSON.stringify(j.usage, null, 2)) +
         "</pre></details>"
       : "") +
@@ -1183,17 +1262,37 @@ async function settings() {
     '<h1>Cài đặt</h1><div class="grid"><section class="panel"><h2>Phân cảnh</h2><p>Local chạy ngoại tuyến. Ollama chỉ kết nối máy này.</p>' +
     check("enabled", "Cho phép OpenAI API", enabled) +
     '<p class="warn">Tắt để chặn lượt gọi mới. Lượt đã gửi vẫn có thể tính phí. Mỗi lần tạo video cần cấp quyền riêng. Khóa OPENAI_API_KEY trên máy chủ ' +
-    (config.key ? "đã có." : "chưa có.") +
+    (config.key ? "đã có · ••••••••" : "chưa có.") +
+    "</p>" +
+    '<label>Khóa phiên · chỉ giữ trong RAM của máy chủ<input id="session-key" type="password" autocomplete="new-password" maxlength="512"></label>' +
+    button("replace-key", "Đặt hoặc đổi khóa phiên") +
+    button("forget-key", "Xóa khóa phiên") +
+    "<small>Thay đổi khóa sẽ tắt quyền API. Nếu có biến môi trường, khóa gốc sẽ được nạp lại khi khởi động máy chủ.</small><p>Lựa chọn lần trước · " +
+    esc(name(localStorage.plannerMode || "local")) +
     "</p>" +
     button("stop", "Chặn mọi lượt API mới") +
     '</section><section class="panel"><h2>Chẩn đoán</h2><pre id="doctor"></pre></section></div>';
   async function toggle(v) {
+    enabled = false;
+    $("[name=enabled]").checked = false;
+    await api(v ? "provider/on" : "off", {});
     enabled = v;
     $("[name=enabled]").checked = v;
     $("#mode").textContent = v ? "● API khả dụng" : "● Local";
-    if (!v) await api("off", {});
+  }
+  async function changeKey(remove) {
+    const field = $("#session-key");
+    const key = remove ? null : field.value;
+    field.value = "";
+    const r = await api("provider/key", { key });
+    enabled = false;
+    config.key = r.key;
+    $("#mode").textContent = "● Local";
+    await settings();
   }
   $("[name=enabled]").onchange = (e) => toggle(e.target.checked);
+  on("replace-key", () => changeKey(false));
+  on("forget-key", () => changeKey(true));
   on("stop", () => toggle(false));
   $("#doctor").textContent = JSON.stringify(await api("doctor"), null, 2);
 }
