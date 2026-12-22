@@ -1,0 +1,3 @@
+Hãy hình dung một khu rừng có nhiều cây trên sườn đồi. Khi trời mưa, tán lá đón một phần nước mưa. Dưới đất, các rễ cây góp phần giữ đất.
+
+Bây giờ, giả sử trên sườn đồi ấy không còn cây và mặt đất bị để trống. Khi mưa rơi trực tiếp xuống đất trống, nước chảy trên mặt có thể cuốn theo những hạt đất. Hãy so sánh hai trường hợp có cây và đất trống trong cùng một trận mưa.

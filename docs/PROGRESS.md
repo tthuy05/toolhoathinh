@@ -209,3 +209,7 @@ PUSHED · origin/main xác minh đến c58049e. G12 Từ hạt thóc đến gạ
 ## TESTED · animate gecko steps and toe contact
 
 PUSHED · origin/main xác minh đến e8ffe29. G14 chuyển động tắc kè, kiểm cặp chân bám tường và điểm tiếp xúc. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · compare forest cover and exposed soil
+
+PUSHED · origin/main xác minh đến 1b4793c. G15 hoàn thành phim giả định và lần lượt có MP4 đại diện G01–G15. Chưa hoàn thành ma trận 150 đề tài. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

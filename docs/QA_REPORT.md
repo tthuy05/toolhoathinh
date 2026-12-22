@@ -168,3 +168,9 @@ fixtures/knowledge/milling.txt, node --test tests/milling.test.js. Đối chiế
 fixtures/knowledge/gecko.txt. Đối chiếu [Berkeley](https://people.eecs.berkeley.edu/~ronf/zesch/project/gecko.html). node --test tests/gecko.test.js kiểm 61 thời điểm mỗi cảnh, hai chân chéo bám tại chỗ, khi dừng cả bốn chân không trượt. Hình bàn chân và các đầu tiếp xúc mang tính sơ đồ, số lượng và tỉ lệ chỉ minh họa.
 
 data/v4/g14-1/film.mp4, actual.jpg, sample.wav. 569 khung H.264/AAC 720p24, 23,71 s, giải mã hết, 0 fetch. 0,11–2,72 s leo, 4,35 s dừng, 7,23 s bàn chân, 10,83–16,38 s đầu sợi tiếp xúc, 19,08–23,43 s giữ vị trí rồi tiếp tục leo. Nghe mẫu 10–15 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Cảnh giữ vị trí tĩnh có chủ đích.
+
+## V4.6–7 · G15
+
+fixtures/knowledge/forest.txt, đối chiếu [FAO](https://www.fao.org/4/t0389e/T0389E02.htm). node --test tests/forest.test.js kiểm nhãn giả định, phương chuyển động và thứ tự trước sau. data/v4/g15-1/actual.jpg khó thấy chiều nước. Tăng tương phản dòng chảy và mũi tên rồi xuất lại.
+
+data/v4/g15-2/film.mp4, actual.jpg, sample.wav. 561 khung H.264/AAC 720p24, 23,38 s, giải mã hết, 0 fetch. 1,58–4,56 s rừng và tán lá, 7,50 s rễ giữ đất, 11,15 s giả định đất trống, 13,80–18,16 s hạt đất trôi theo nước, 21,04 s đối chiếu cùng cơn mưa. Nghe 14–19 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Mô hình chỉ nêu khả năng xói mòn, không dự đoán mức thiệt hại.
