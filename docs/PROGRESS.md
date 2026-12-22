@@ -169,3 +169,7 @@ PUSHED · origin/main xác minh đến df908ec. G02 có 5 cá thể, đường c
 ## TESTED · animate swimming and gill exchange
 
 PUSHED · origin/main xác minh đến 39ece01. G03 cá chép 23,67 giây, kiểm bằng MP4, vây, đuôi, dừng, cận cảnh mang, xoay đầu và đàn cá bạc. 83/83 test. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · add root uptake and germination scenes
+
+PUSHED · origin/main xác minh đến c5655f9. G04 và tua nhanh nảy mầm, hai khổ hình, hai phép thử chuyên biệt và hai phim ngoại tuyến. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

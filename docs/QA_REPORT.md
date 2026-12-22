@@ -120,3 +120,9 @@ data/v4/g02-2/film.mp4, actual.jpg, quality.json và timeline.json. 546 khung, 2
 fixtures/knowledge/gills.txt. Dùng giải thích về [cấu tạo và chức năng của cá, Đại học Hawaii](https://manoa.hawaii.edu/exploringourfluidearth/biological/fish/structure-and-function-fish) để kiểm chiều nước qua mang và ô xy từ nước vào máu. Các chấm biểu diễn quá trình định tính. Hình phóng to là sơ đồ, không mô phỏng vi thể theo tỷ lệ.
 
 data/v4/g03-1/actual.jpg còn hai nhãn rời. data/v4/g03-2/film.mp4 và actual.jpg thêm phần phóng to ở 16,48 s. 1,21–4,29 s vây và đuôi, 10,96 s nắp mang, 13,34–19,13 s chiều nước, 20,87–23,23 s xoay rồi bơi đi. H.264/AAC, 1280×720, 568 khung, 23,67 s. Giải mã toàn phim, không thiếu đoạn, 0 fetch. 83/83 test gồm hướng bơi sau khi quay, dừng, khác pha trong đàn và 51 mẫu vị trí mỗi khổ hình. Tự chấm 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, tổng 80. Tư thế chính diện khi quay là mẫu cách điệu ngắn.
+
+## V4.6–7 · G04
+
+fixtures/knowledge/roots.txt kiểm cơ chế theo [WSU](https://askdruniverse.wsu.edu/2024/03/14/plants-need-water/). Bản g04-1 thiếu chi tiết mạch dẫn. data/v4/g04-2/film.mp4 và actual.jpg có mặt cắt dần hiện rễ 3,42–6,13 s, dòng vào rễ 8,40 s, phóng to mạch gỗ 11,13 s, nước đến lá 14,52 s và thoát hơi 18,15 s. Cùng một cây. Mũi tên biểu thị chiều nước, không đo vận tốc. H.264/AAC 720p24, 553 khung, 23,04 s, giải mã hết, 0 fetch. Nghe mẫu 9–14 s. Điểm lần lượt 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, 4/5, tổng 80. Hạn chế là vệt hơi nhỏ và nền đồi lặp lại.
+
+Thử bổ sung fixtures/knowledge/sprout.txt, data/v4/sprout-1/film.mp4 và actual.jpg, 335 khung, 13,96 s, 0 fetch. 1,42–13,80 s từ hạt đến hai lá. node --test tests/growth.test.js 2/2. Đối chiếu hướng đi mạch dẫn, cùng gốc cây, năm giai đoạn, lề phụ đề và nhãn tiếng Anh.
