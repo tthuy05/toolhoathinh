@@ -106,7 +106,14 @@ async function pump() {
     save(j);
     let info = await new Promise((resolve, reject) => {
       let worker = new Worker(new URL("./worker.js", import.meta.url), {
-        workerData: { o: j.o, board: j.board, dir, out: out(j), flag },
+        workerData: {
+          o: j.o,
+          board: j.board,
+          dir,
+          out: out(j),
+          flag,
+          refresh: j.refresh,
+        },
       });
       worker.on("message", (m) => {
         if (m.info) resolve(m.info);
@@ -120,6 +127,7 @@ async function pump() {
       worker.on("exit", () => reject(Error("Tiến trình dựng dừng đột ngột.")));
     });
     if (j.status !== "cancelled") {
+      delete j.refresh;
       j.status = "done";
       j.progress.percent = 100;
       j.history.unshift({ rev: j.rev, ...info });
@@ -573,7 +581,24 @@ app.post("/api/jobs/:id/:action", (req, res) => {
     );
   } else if (running(j) || active === j)
     throw Error("Đợi tác vụ dừng trước khi sửa.");
-  else if (a === "retry" || a === "edit") {
+  else if (a === "refresh") {
+    const index = z
+      .number()
+      .int()
+      .min(0)
+      .lt(j.board.shots.length)
+      .parse(req.body.index);
+    if (!j.history.some((r) => r.rev === j.rev) || !j.board.preset)
+      throw Error("Cần có phiên bản hoàn thành.");
+    const next = {
+      ...structuredClone(j),
+      mode: "local",
+      rev: j.rev + 1,
+      refresh: [index],
+    };
+    enqueue(next);
+    return res.json({ id: j.id });
+  } else if (a === "retry" || a === "edit") {
     let next = structuredClone(j);
     if (a === "edit" && !req.body.options) {
       if (req.body.tts) next.o.tts = settings.shape.tts.parse(req.body.tts);
@@ -610,7 +635,7 @@ app.get("/file/:id/:rev/:name", (req, res) => {
   if (
     !/^\d+$/.test(rev) ||
     !j.history.some((x) => x.rev === +rev) ||
-    !/^(\d+\.jpg|film\.mp4|film\.srt|film\.vtt|storyboard\.json|timeline\.json|quality\.json|frames\.jpg)$/.test(
+    !/^(\d+\.jpg|film\.mp4|film\.srt|film\.vtt|storyboard\.json|timeline\.json|quality\.json|evidence\.json|motion-\d+\.jpg|frames\.jpg)$/.test(
       name,
     )
   )

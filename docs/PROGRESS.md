@@ -237,3 +237,7 @@ PUSHED · origin/main xác minh đến 1b51835. 110/110 kiểm thử đạt. Tá
 ## TESTED · guard storyboard requests with per-job consent
 
 PUSHED · origin/main xác minh đến 9600b51. V5.4 và P11. 115/115 test đạt và Chrome dựng MP4 với đúng một phản hồi mô phỏng cho câu khó. Không gọi OpenAI thật. Đã sửa giữ cảnh ao khi sang chủ đề mới. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · audit decoded motion and visual coverage
+
+PUSHED · origin/main xác minh đến 059f0b3. V5.5 118/118 test đạt. Đã đo 17 MP4, Chrome dựng lại riêng cảnh hai và dùng lại cảnh một. Có ba hồ sơ chất lượng, ảnh đối chiếu từ MP4 và báo cáo theo từng nhịp. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

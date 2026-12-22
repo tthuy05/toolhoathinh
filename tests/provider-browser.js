@@ -82,6 +82,28 @@ try {
   assert.equal(job.usage[0].shot, 2);
   assert.equal(job.usage[0].input, 220);
   assert.ok(job.history[0].qa.decode);
+  const qa = job.history[0].qa;
+  assert.equal(qa.profile, "standard");
+  assert.equal(qa.coverage, 100);
+  assert.ok(qa.visual.visualCoverage > 0 && qa.visual.visualCoverage < 100);
+  assert.ok(qa.audioLevels.lufs < 0 && qa.audioLevels.truePeakDb < 0);
+  const dir = base + "/file/" + job.id + "/1/";
+  const evidence = await (await page.request.get(dir + "evidence.json")).json();
+  assert.ok(evidence.shots[1].missing.includes("bee"));
+  assert.equal(evidence.shots[1].status, "review");
+  assert.ok((await page.request.get(dir + "motion-1.jpg")).ok());
+  await page.click(".refresh-shot[data-index='1']");
+  await page.waitForFunction(
+    () => document.querySelector("video")?.src.includes("/2/"),
+    null,
+    { timeout: 60000 },
+  );
+  const next = await (
+    await page.request.get(base + "/api/jobs/" + job.id)
+  ).json();
+  assert.equal(next.history[0].qa.hits, 1);
+  assert.equal(next.history.length, 2);
+  assert.ok((await page.request.get(dir + "film.mp4")).ok());
   assert.equal(job.board.shots[1].exhibit.id, "butterfly");
   assert.ok(!JSON.stringify(job).includes(fake));
   await page.goto(base + "/#settings");

@@ -105,7 +105,8 @@ const C = config.catalog,
     modern_life: "Đời sống",
     educational: "Kiến thức",
     minimal_stickman: "Người que",
-    fast: "Nhanh",
+    fast: "Nháp · nhanh",
+    standard: "Tiêu chuẩn",
     fine: "Chất lượng cao",
     woman: "Nữ",
     adult: "Nam",
@@ -310,7 +311,12 @@ function create() {
     ) +
     select("fps", [24, 30], o.fps, "Khung hình / giây") +
     select("language", ["auto", "vi", "en"], o.language, "Ngôn ngữ") +
-    select("quality", ["fast", "fine"], o.quality, "Chế độ dựng") +
+    select(
+      "quality",
+      ["fast", "standard", "fine"],
+      o.quality || "standard",
+      "Chế độ dựng",
+    ) +
     '</div><div class="row">' +
     check("portrait", "Dọc 9:16", o.portrait) +
     check("voice", "Giọng đọc", o.voice !== false) +
@@ -1019,6 +1025,38 @@ async function view(id) {
           " · Dùng lại " +
           q.hits +
           " cảnh</p>" +
+          (q.visual
+            ? "<p>Đối chiếu tự động theo độ dài lời · " +
+              q.visual.visualCoverage +
+              "% có hình và chủ thể khớp quy tắc · " +
+              q.visual.mappedBeats +
+              "/" +
+              q.visual.beats +
+              " nhịp. Cần xem lại " +
+              (q.shots - q.visual.mapped) +
+              " cảnh.</p><p>" +
+              q.audioLevels.lufs +
+              " LUFS · " +
+              q.audioLevels.truePeakDb +
+              " dBTP · lệch tiếng và hình " +
+              q.avDeltaMs +
+              ' ms</p><a href="' +
+              u +
+              'evidence.json" download>Đối chiếu từng cảnh</a> ' +
+              q.motionSheets
+                .map(
+                  (path, i) =>
+                    '<a target="_blank" href="' +
+                    u +
+                    esc(path) +
+                    '">Khung hình ' +
+                    (10 * i + 1) +
+                    "–" +
+                    Math.min(10 * i + 10, q.shots) +
+                    "</a>",
+                )
+                .join(" · ")
+            : "") +
           q.warnings.map((x) => '<p class="warn">' + esc(x) + "</p>").join("") +
           q.fixes
             .map((x) => "<p>Cảnh " + x.shot + " · " + esc(x.issue) + "</p>")
@@ -1147,7 +1185,15 @@ async function view(id) {
           i +
           '"><div>' +
           (h && h.rev === j.rev
-            ? '<img loading="lazy" src="' + url + i + '.jpg">'
+            ? '<img loading="lazy" src="' +
+              url +
+              i +
+              '.jpg">' +
+              (b.preset
+                ? '<button type="button" class="refresh-shot" data-index="' +
+                  i +
+                  '">Dựng lại cảnh này</button>'
+                : "")
             : "") +
           '<br><div class="row"><button class="up">↑</button><button class="down">↓</button><small>Cảnh ' +
           (i + 1) +
@@ -1190,6 +1236,17 @@ async function view(id) {
       .join("") +
     "</section>" +
     button("edit", "Lưu và dựng bản mới", "primary");
+  all(".refresh-shot").forEach(
+    (btn) =>
+      (btn.onclick = async () => {
+        btn.disabled = true;
+        try {
+          await action("refresh", { index: Number(btn.dataset.index) });
+        } finally {
+          btn.disabled = false;
+        }
+      }),
+  );
   if (b.revision)
     all(".actor").forEach((el, i) => {
       const a = b.actors[i],
