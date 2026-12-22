@@ -213,3 +213,7 @@ PUSHED · origin/main xác minh đến e8ffe29. G14 chuyển động tắc kè, 
 ## TESTED · compare forest cover and exposed soil
 
 PUSHED · origin/main xác minh đến 1b4793c. G15 hoàn thành phim giả định và lần lượt có MP4 đại diện G01–G15. Chưa hoàn thành ma trận 150 đề tài. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · reset scene context across long stories
+
+PUSHED · origin/main xác minh đến 711646e. P4/P5 đầy đủ, sửa ngữ cảnh chuyển chủ đề, đối chiếu các bản dựng mới và dùng lại cache. 98/98 kiểm thử. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

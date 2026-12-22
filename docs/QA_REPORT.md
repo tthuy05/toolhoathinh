@@ -174,3 +174,11 @@ data/v4/g14-1/film.mp4, actual.jpg, sample.wav. 569 khung H.264/AAC 720p24, 23,7
 fixtures/knowledge/forest.txt, đối chiếu [FAO](https://www.fao.org/4/t0389e/T0389E02.htm). node --test tests/forest.test.js kiểm nhãn giả định, phương chuyển động và thứ tự trước sau. data/v4/g15-1/actual.jpg khó thấy chiều nước. Tăng tương phản dòng chảy và mũi tên rồi xuất lại.
 
 data/v4/g15-2/film.mp4, actual.jpg, sample.wav. 561 khung H.264/AAC 720p24, 23,38 s, giải mã hết, 0 fetch. 1,58–4,56 s rừng và tán lá, 7,50 s rễ giữ đất, 11,15 s giả định đất trống, 13,80–18,16 s hạt đất trôi theo nước, 21,04 s đối chiếu cùng cơn mưa. Nghe 14–19 s. Tự chấm 4/5 mỗi tiêu chí, tổng 80. Mô hình chỉ nêu khả năng xói mòn, không dự đoán mức thiệt hại.
+
+## P4 và P5 · kịch bản dài
+
+98/98 test. Hai lỗi lập cảnh đã sửa. Sau giai đoạn mở lá không tiếp tục vẽ hạt. Khi nhắc chủ thể mới, ưu tiên nó trước phép suy diễn từ cảnh cũ. Kiểm node tests/check-long.js p4-cold p4-warm p5-cold p5-warm, xem [hiệu năng](PERFORMANCE.md). Kiểm chuỗi nguồn nguyên vẹn, thời gian và sự kiện gắn với từng đối tượng, giọng, cache, mã hóa và giải mã. Kịch bản mới xuyên suốt, không ghép MP4 cũ. Dùng các nguồn đã dẫn ở G03–G07, G12 và G15.
+
+- P4 · fixtures/knowledge/water-garden.txt, data/v4/p4-cold/film.mp4, actual.jpg, sample.wav. 2.367 khung. 1,73–17,77 s đất và khe đá, 26,60–44,52 s nảy mầm, 48,13–61,21 s chuyển sang cây đã lớn và phóng to mạch gỗ, 69,04–98,33 s vận chuyển, thoát hơi, ôn lại. Nghe 48–53 s. Điểm theo thứ tự rubric 4, 5, 4, 4, 4, 4, 4, tổng 83. Phần ôn lặp góc nhìn.
+- P5 · fixtures/knowledge/rain-journey.txt, data/v4/p5-cold/film.mp4, actual.jpg, ending.jpg, sample.wav. 4.606 khung. 2,10–23,25 s giả định rừng, 26,81–41,50 s nước ngầm, 49,35–83,81 s rễ và cây, 96,52–108,69 s mương, 117,94–140,70 s cá và mang, 142,60–162,10 s xay xát, 166,15–191,71 s cầu vồng. Nghe 109–114 s. Điểm 4, 5, 4, 4, 4, 4, 4, tổng 83. Chuyển từ đồng ruộng sang bầu trời khá nhanh.
+- FFmpeg freezedetect -56 dB từ 2 s báo 7 và 20 đoạn biến đổi ít. So riêng vùng hình không có phụ đề ở 4 mẫu/s trong changes.json thấy P4 cảnh 8 giữ hình hạt trước khi chuyển giai đoạn, P5 cảnh 4 đất trống và 40, 42, 44, 45 hạt thóc, gạo lứt, gạo trắng, hình so sánh có chủ đích tĩnh. Các đoạn còn lại có thay đổi cục bộ, gồm cả đường tia sáng và mũi tên qua mang. Đo khác biệt ảnh không thay thế kiểm nội dung.
