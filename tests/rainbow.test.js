@@ -7,6 +7,8 @@ test("sunlight bends, reflects and leaves the drop on the sun-facing side", asyn
     "rainbow",
     "arc sunlight drop enter reflect split arc",
   );
+  assert.equal(rows[0].drops, undefined);
+  assert.equal(rows.at(-1).drops, true);
   assert.deepEqual(
     rows.slice(2, 6).map((s) => s.to),
     [1, 2, 3, 4],

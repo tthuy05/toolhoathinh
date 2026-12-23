@@ -35,7 +35,10 @@ test("fish stays in the trench as the field drains and rice stays rooted", () =>
             asset,
             bounds: [x, y, w, h],
           } of nodes) {
-            if (asset === "plants/rice_clump")
+            if (asset === "character/farmer") {
+              assert.equal(s.action, "coexist");
+              assert.ok(x > edge && y > 0 && y + h <= surface + 0.001);
+            } else if (asset === "plants/rice_clump")
               assert.ok(y < surface && y + h >= bed && x + w <= edge);
             else
               assert.ok(
@@ -47,6 +50,16 @@ test("fish stays in the trench as the field drains and rice stays rooted", () =>
           }
         }
       }
+  }
+});
+test("the far bank only shows a farmer when named", () => {
+  for (const [text, show] of [
+    ["Người dân trồng lúa và nuôi cá trên ruộng lúa.", true],
+    ["Ruộng lúa kết hợp nuôi cá.", false],
+    ["Ruộng lúa nuôi cá không có người dân ở bên.", false],
+  ]) {
+    const [s] = run(text);
+    assert.equal(!!s.farmer, show);
   }
 });
 test("a field without fish stays empty", () => {

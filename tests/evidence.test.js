@@ -9,6 +9,34 @@ import {
   checkpoints,
 } from "../lib/knowledge/decoded.js";
 import { preflight } from "../lib/knowledge/qa.js";
+import { mentions } from "../lib/knowledge/meaning.js";
+test("Vietnamese compounds, movement verbs and time references keep their own roles", () => {
+  const read = (text) => mentions({ text, sourceStart: 0 });
+  const ids = (text) => read(text).map((x) => x.id);
+  assert.deepEqual(ids("Tắc kè bò tiếp."), ["gecko"]);
+  assert.ok(ids("Con bò tiếp tục đi.").includes("animals/cow"));
+  assert.deepEqual(ids("Mũi tên chỉ hạt đất và mặt vải."), [
+    "arrow",
+    "props/soil_layer",
+    "fabric",
+  ]);
+  assert.equal(read("Sau cơn mưa.")[0].role, "time");
+  assert.equal(read("Mưa rơi.")[0].role, "object");
+  assert.equal(read("Người quan sát thấy.")[0].role, "viewpoint");
+  assert.equal(read("Người đi bộ.")[0].role, "object");
+});
+test("evidence follows visible parts as the camera switches to details", () => {
+  const o = parse(
+    "Trong lọ thủy tinh có dầu ăn và nước. Hãy quan sát những giọt dầu.",
+  );
+  const [wide, detail] = evidence(plan(o), o).shots;
+  assert.ok(
+    wide.components.includes("bottle") && !wide.components.includes("drop"),
+  );
+  assert.ok(
+    !detail.components.includes("bottle") && detail.components.includes("drop"),
+  );
+});
 const parse = (script) => settings.parse({ preset: "knowledge", script });
 test("source mapping, applicable visuals, unresolved subjects and weak matches are separate", () => {
   const o = parse(

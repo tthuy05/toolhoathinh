@@ -297,3 +297,9 @@ Xem data/v4/horizons-1/actual.jpg trước và horizons-2/actual.jpg sau, từ M
 ## P14 · PASS trong phạm vi thử hình
 
 [Ma trận 15 nhóm](ASSET_COVERAGE.md). Lần chạy chung đầu 149/150 do nhầm ánh sáng xanh lục từ lá sang bầu trời ở 031. Đã ràng buộc ngữ cảnh khí quyển và thêm kiểm tra hồi quy. Sau sửa, node tests/coverage.js 1 150 đạt 150/150, giữ nguyên đầu vào 031. Có 300 cảnh, hai khung mỗi cảnh, 0 cảnh dùng thẻ trích dẫn, 0 cảnh báo preflight, tất cả đúng phép kiểm hành động. Đối chiếu 22 bản dựng bằng data/v4/diff.mjs không đổi loại và hành động. 153/153 kiểm thử đạt. Bổ sung chọn rõ phong cách đời đầu trong phép thử Chrome cũ vì hiện mặc định là V2. node tests/isolated-browser.js browser đạt, 4/5 cảnh dùng lại, xem data/v4/v1-final.log và data/ui-Y2eT4t. Không ghi đè ảnh thử cũ.
+
+## Đối chiếu lại các chi tiết sau khi cân âm
+
+Bản trộn trung gian dùng lời gốc, hình giống từng byte trong luồng H.264 và SRT. Bộ QA mới báo thiếu chi tiết. Tách động từ “bò tiếp” khỏi con vật, “hạt đất” khỏi hạt giống, “mũi tên” khỏi mũi người, vải khỏi tơ. Ghi nhận các bộ phận thực sự có trên hình khi thấu kính, góc nhìn hay giai đoạn thay đổi. Cụm sau mưa chỉ thời gian. Người quan sát thấy nhật thực là điểm nhìn. Mỗi nhãn có kiểm tra đối chứng. Giữ cảnh báo khi thiếu chủ thể.
+
+Bổ sung rễ ở cạnh cửa tổ, hơi từ lá trong cùng cảnh nước đi lên, nông dân V2 trên bờ xa và giọt nước ở cảnh tổng kết cầu vồng khi lời nhắc đến. Đã xem actual.jpg của g02-2-final lúc 1,4–22,4 s, g04-2-final lúc 20,5–22 s, g05-1-final lúc 21,33 s và g07-1-final lúc 21,7–23 s. Điểm giữ 80. Góc nhìn kiến vẫn là từ trên, rễ khuất một phần bên mép. Nhân vật trên bờ ở xa nên nét mặt nhỏ. Các hình giọt nước vẫn là minh họa định tính. 14 phim G02–15 mới giữ nguyên phụ đề, -16,3 đến -16 LUFS, true peak tối đa -2,8 dBTP, không cảnh báo. Dữ liệu lần lượt ở data/v4/review.log, finalize.log, suite8.log (156/156), coverage8.log (150/150).

@@ -13,6 +13,12 @@ test("ants turn individually and step behind the nest rim on their way home", ()
     shots.map((s) => s.lesson.action),
     ["leave", "trail", "macro", "trail", "carry", "carry", "carry"],
   );
+  assert.ok(shots.every((s) => s.lesson.treeBase));
+  assert.equal(
+    plan({ preset: "knowledge", script: "Đàn kiến đi thành hàng." }).shots[0]
+      .lesson.treeBase,
+    undefined,
+  );
   for (let i = 1; i < shots.length; i++)
     assert.equal(shots[i].lesson.from, shots[i - 1].lesson.to);
   for (const size of [

@@ -305,3 +305,7 @@ PUSHED · origin/main xác minh đến 50c7539. P14 121–150 đạt 30/30. 16 k
 ## TESTED · fix leaf reflection and verify topic coverage
 
 PUSHED · origin/main xác minh đến 984afd0. P14 150/150 kịch bản nhỏ, 300 cảnh và 600 khung, 153/153 unit. V1 vẫn sửa riêng cảnh và dùng lại 4/5. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · match named objects and motion in diagrams
+
+PUSHED · origin/main xác minh đến 7e5181c. P14 150/150 và 156/156, dựng lại 14 đoạn ngắn G02–G15 bằng bộ trộn mới. Kiểm mắt các đoạn đổi hình. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

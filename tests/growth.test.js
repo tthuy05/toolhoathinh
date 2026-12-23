@@ -11,6 +11,12 @@ const fixture = (id) =>
   run(fs.readFileSync("fixtures/knowledge/" + id + ".txt", "utf8"));
 test("root system stays on the same ground as water reaches the leaves", () => {
   const rows = fixture("roots");
+  assert.equal(rows[4].transpiration, undefined);
+  assert.equal(rows[6].transpiration, true);
+  assert.equal(
+    run("Cây không thoát hơi nước để kéo nước lên cao.")[0]?.transpiration,
+    undefined,
+  );
   assert.deepEqual(
     rows.map((s) => s.action),
     ["plant", "roots", "uptake", "xylem", "transport", "vapor", "transport"],
