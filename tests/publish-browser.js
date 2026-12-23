@@ -24,6 +24,19 @@ try {
   await page.waitForSelector("video");
   await page.click(".publication summary");
   await page.fill("#publication-title", "Vịt và đá trên ao");
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.click("#copy-title");
+  await page.waitForSelector("aside:has-text('Đã sao chép')");
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    "Vịt và đá trên ao",
+  );
+  await page.fill("#sources", "https://example.org/pond");
+  await page.fill("#credits", "Minh họa thử");
+  await page.click("#copy-description");
+  await page.waitForFunction(async () =>
+    (await navigator.clipboard.readText()).includes("Minh họa thử"),
+  );
   await page.click("#choose-cover");
   await page.waitForSelector("#covers img");
   await page
@@ -45,6 +58,18 @@ try {
   const manifest = JSON.parse(await get("project-manifest.json"));
   assert.equal(manifest.title, "Vịt và đá trên ao");
   assert.equal(manifest.cover.rank, 1);
+  const metadata = JSON.parse(await get("metadata.json"));
+  assert.equal(metadata.credits, "Minh họa thử");
+  assert.deepEqual(metadata.sources, ["https://example.org/pond"]);
+  assert.equal(
+    (await get("title-description.txt")).toString().trim(),
+    metadata.title +
+      "\n\n" +
+      (await page.evaluate(() => navigator.clipboard.readText())).replaceAll(
+        "\r\n",
+        "\n",
+      ),
+  );
   const image = await get(manifest.cover.picture);
   assert.equal(image.readUInt32BE(16), 1280);
   assert.equal(image.readUInt32BE(20), 720);

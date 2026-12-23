@@ -277,3 +277,7 @@ PUSHED · origin/main xác minh đến 59a6190. V8.1 kiểm phim, phụ đề v�
 ## TESTED · generate cover choices from saved scenes
 
 PUSHED · origin/main xác minh đến c095fa7. V8.2 chọn và tải ảnh 1280×720 hay 720×1280 từ cảnh lưu. Đã xem các ảnh tập 001 và 103. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · preview and copy localized posting text
+
+PUSHED · origin/main xác minh đến 180aacc. V8.3 gói 001 song ngữ và 103 có ảnh, từ khóa, nguồn đúng đầu vào. Chrome sao chép và tải metadata thành công. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

@@ -259,3 +259,7 @@ PASS node tests/packet.js tạo ba thư mục trong data/v4/packets-D0v4wb, G01 
 ## V8.2 · ảnh bìa
 
 PASS kiểm trực quan data/v4/packets-d0sqMc/inspect.jpg. Hai ảnh 001 khóa cùng vịt, đá, mặt nước, tiêu đề Việt ngang và Anh dọc. 103 tăng kích thước cơ cấu theo giới hạn các nút và nhãn, tránh tách cụm vật nặng. Chọn ảnh theo hành động, chủ thể, độ phức tạp và vị trí trong phim, dựng lại tư thế từ timeline không kèm phụ đề. Trường hợp tiêu đề một từ quá dài để đặt an toàn sẽ bỏ chữ và giữ nguyên tiêu đề trong manifest. Hai test bố cục và xếp hạng đạt. Chrome data/v4/covers1.log kiểm lựa chọn thứ hai, tải PNG và kích thước 1280×720, không fetch. Hiển thị trên từng nền tảng bên ngoài chưa kiểm.
+
+## V8.3 · bộ đăng và nội dung
+
+PASS data/v4/packets-kZILVU gồm ba thư mục may-01-001 (Việt, Anh) và may-11-103. Mỗi bộ có 10 tệp gồm ảnh, JSON UTF-8, văn bản, phụ đề, báo cáo và MP4 trùng SHA-256. G01 nhập bốn URL do người dùng cung cấp, G11 không đặt nguồn. Mô tả trích câu mở đầu, có thể sửa. Đã kiểm tra không nhận URL có mật khẩu hoặc token thường gặp. Chrome trên Windows sao chép tiêu đề, mô tả, ghi công và URL thử, so với bản TXT sau chuẩn hóa CRLF, tải lại metadata, ảnh và MP4. data/v4/publish4.log, 0 fetch từ server. Chưa thử đăng trên nền tảng ngoài và không tích hợp đăng tự động. Khi thử clipboard trên Chrome đã ghi đè clipboard bằng văn bản thử.

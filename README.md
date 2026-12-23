@@ -31,6 +31,10 @@ Chọn tiếng Việt hoặc tiếng Anh theo văn bản. Có thể nhập bản
 
 Trong **Hàng loạt**, nhập nhiều tệp như 001.vi.txt và 001.en.txt, kiểm tra thiết lập rồi chọn **Tạo tất cả**. Xem [hướng dẫn CSV, lưu cấu hình và thử lại](docs/PRODUCTION.md). Trong **Dự án**, chọn **Bộ nhớ đệm** để ghim hoặc xem trước tệp có thể dọn. Mặc định giữ tệp lần dựng gần nhất. Giữ tác vụ ở trạng thái tạm dừng nếu muốn tiếp tục sau. Không tắt máy để chờ xuất phim. Mở lại start.bat để kiểm tra và tiếp tục sau sự cố.
 
+### Chuẩn bị đăng
+
+Mở bản dựng kiến thức đã hoàn tất, chọn **Bộ đăng video**, kiểm tra tiêu đề, mô tả trích từ phần mở đầu và thẻ gợi ý. Điền URL nguồn công khai và ghi công nếu có. **Xem ảnh bìa** để chọn tư thế, hoặc bỏ chọn chữ tiêu đề. **Tạo bộ đăng** sao chép đúng phiên bản hiện tại vào `data/<mã dự án>/exports/` và kiểm tra lại phim. Cần dung lượng cho thêm một bản MP4. Có thể tải từng tệp hay mở thư mục. Nút sao chép dùng clipboard của máy. Ứng dụng không gửi video đi, hãy rà soát bản quyền và nội dung trước khi đăng. [Các điều khoản cần lưu ý](docs/ASSET_LICENSES.md).
+
 ### Tự dựng mẫu và đối chiếu kết quả
 
 ~~~powershell

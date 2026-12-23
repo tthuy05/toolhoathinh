@@ -21,7 +21,19 @@ for (const [id, lang, run] of [
     root,
     id,
     series: topic.series,
-    options: { title },
+    options: {
+      title,
+      sources:
+        id === "001"
+          ? [
+              ...fs
+                .readFileSync(base + "requirements.md", "utf8")
+                .split("Nguồn để đối chiếu kiến thức")
+                .at(-1)
+                .matchAll(/https:\/\/\S+/gu),
+            ].map((m) => m[0])
+          : [],
+    },
   });
   assert.equal(m.title, title);
   assert.equal(m.locale, lang);
@@ -36,6 +48,11 @@ for (const [id, lang, run] of [
     fs.readFileSync(dir + "title-description.txt", "utf8").startsWith(title),
   );
   assert.doesNotMatch(JSON.stringify(m), /OPENAI_API_KEY|[A-Z]:\\\\|cache\//);
+  const meta = JSON.parse(fs.readFileSync(dir + "metadata.json", "utf8"));
+  assert.equal(meta.locale, lang);
+  assert.equal(meta.sources.length, id === "001" ? 4 : 0);
+  assert.ok(meta.hashtags.length <= 3);
+  console.log(meta.description, meta.hashtags);
   console.log(name, Object.keys(m.files).length, m.video.duration);
 }
 console.log("PASS");
