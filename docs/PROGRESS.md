@@ -297,3 +297,7 @@ PUSHED · origin/main xác minh đến f3611f5. P14 061–090 thêm sơ đồ th
 ## TESTED · animate machines and manufacturing steps
 
 PUSHED · origin/main xác minh đến 980c43b. P14 091–120 đạt 30/30. Xác minh guồng nước, thang máy và xe đạp trên MP4, 148 bài kiểm thử đạt. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate lunar phases and wildlife behavior
+
+PUSHED · origin/main xác minh đến 50c7539. P14 121–150 đạt 30/30. 16 kiểm thử chuyên đề đạt sau khi khóa chuyển động địa cầu qua điểm cắt. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

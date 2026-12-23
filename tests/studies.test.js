@@ -1,7 +1,46 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parse } from "./chapters.js";
+test("space studies keep their phase across cuts and distinguish the two assumptions", () => {
+  const [first, next] = parse(
+    "Trái Đất có ngày và đêm. Nửa Trái Đất hướng về Mặt Trời là ban ngày.",
+  );
+  assert.deepEqual(
+    [first.from, first.to, next.from, next.to],
+    [0, 0.5, 0.5, 1],
+  );
+  for (const [s, n] of [
+    ["Giả sử Trái Đất không có Mặt Trăng.", 0],
+    ["Giả sử Trái Đất có hai Mặt Trăng.", 2],
+  ]) {
+    const [model] = parse(s);
+    assert.equal(model.hypothesis, true);
+    assert.equal(model.count, n);
+  }
+  assert.notEqual(
+    parse("Vì sao bầu trời tán xạ ánh sáng xanh?")[0]?.action,
+    "blueSky",
+  );
+});
 const cases = [
+  [
+    "moonPhase",
+    "Pha của Mặt Trăng thay đổi.",
+    "Observe the phases of the Moon.",
+    "Mặt Trăng chưa có phần sáng.",
+  ],
+  [
+    "huddle",
+    "Chim cánh cụt xích lại gần nhau.",
+    "Penguins huddle together.",
+    "Chim cánh cụt không tụm lại.",
+  ],
+  [
+    "emptySea",
+    "Nếu biển không còn cá thì dưới nước rất khác.",
+    "Imagine an ocean without fish.",
+    "Biển không còn cá.",
+  ],
   ["oxidize", "Sắt dần có gỉ.", "Iron rusts.", "Sắt chưa gỉ."],
   [
     "windRotor",

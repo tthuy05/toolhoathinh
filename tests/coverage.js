@@ -14,8 +14,8 @@ globalThis.fetch = () => {
 const topics = JSON.parse(fs.readFileSync(base + "topics.json"));
 const lines = fs
   .readdirSync(base)
-  .filter((f) => /^mini-\d\d\.txt$/.test(f))
-  .sort()
+  .filter((f) => /^mini-\d{2,3}\.txt$/.test(f))
+  .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
   .flatMap((f) =>
     fs
       .readFileSync(base + f, "utf8")
@@ -112,13 +112,21 @@ for (const i of rows) {
           observed.ink = ink;
         } else a = pixels;
       }
+      // Still cutaways explicitly kept on screen while the narrator names them.
+      observed.hold =
+        (m?.kind === "gecko" &&
+          m.action === "foot" &&
+          observed.labels.includes("Bàn chân tắc kè")) ||
+        (m?.kind === "forest" &&
+          m.action === "bare" &&
+          observed.labels.includes("Giả định · Đất trống"));
       observed.match =
         (observed.kind === action || observed.actual === action) &&
         entities.every((id) => known.has(id)) &&
         observed.mapped &&
         observed.locale === "vi" &&
         observed.ink > 300 &&
-        observed.changed > 90 &&
+        (observed.hold ? observed.changed === 0 : observed.changed > 90) &&
         s.target !== "excerpt" &&
         (!m?.components || m.components.every((id) => valid.has(id)));
     }
@@ -127,6 +135,7 @@ for (const i of rows) {
     item.status =
       qa.coverage === 100 &&
       item.shots.length >= 2 &&
+      item.shots.some((s) => !s.hold) &&
       item.shots.every((s) => s.match)
         ? "PASS"
         : "PARTIAL";

@@ -287,3 +287,9 @@ Phim phụ data/v4/change-1/film.mp4 và actual.jpg cho thấy sương lớn d�
 ## P14 · nhóm 10–12
 
 30/30 kịch bản hai câu trong data/v4/coverage/report-91-120.json. Tách âm tiết sô-cô-la khỏi danh xưng nhân vật. Phim data/v4/workshop-1/film.mp4 dài 26,208 s, 629 hình, AAC 48 kHz, lệch 0 ms. Kiểm actual.jpg trích MP4 thấy bánh guồng trong dòng chảy lúc 4,1–7 s, cabin lên và đối trọng xuống lúc 9,7–12,5 s, xe lăn trên đường 15,6–18,1 s và hai công đoạn hứng mủ, dệt sợi lúc 21,1–24 s. 148/148, data/v4/diff.mjs không phát hiện đổi loại cảnh hoặc hành động ở 22 bản trước.
+
+## P14 · nhóm 13–15
+
+PASS 30/30 ở data/v4/coverage/report-121-150.json. 136 giữ cận bàn chân và 143 giữ hình đất trống có nhãn đúng trước khi minh họa dòng chảy. Kiểm riêng 0 và 2 Mặt Trăng, nhãn giả định, câu phủ định và diễn đạt khác VI/EN. Đã sửa quỹ đạo tránh chồng hình và nối góc quay giữa các câu, kiểm lại 16/16 trong tests/studies.test.js.
+
+Xem data/v4/horizons-1/actual.jpg trước và horizons-2/actual.jpg sau, từ MP4 thật dài 26,000 s, 624 khung 720p, 0 fetch. Góc quay không nhảy tại 2,66–2,80 s, trăng lớn dần 6,9–12,3 s, bảy con chim giữ đội hình 13,7–19,6 s, chim cánh cụt tụ lại 20,4–25,7 s. Các sơ đồ định tính và mô hình qua thời gian chỉ minh họa điều kiện trong lời.
