@@ -1,5 +1,9 @@
 # Trạng thái dự án
 
+## 8.0 · TESTED
+
+Mã ứng dụng f782cf3 đã đẩy và đối chiếu với origin/main. [Bàn giao](ACCEPTANCE.md) gồm 18 MP4, sáu bản lô, ba bộ đăng, các mốc và giới hạn. Chạy lại 156/156 và 150/150. Xem [điểm tiếp tục](NEXT_STEPS.md) và các phiếu cục bộ. Phần bên dưới giữ lịch sử tại từng checkpoint.
+
 V3 đã qua M0–M6 trên Windows. Sáu bản MP4 đã qua giải mã và đối chiếu nguồn. Xem [báo cáo V3](QA_V3.md), [hướng dẫn](../README.md) và [checkpoint](NEXT_STEPS.md).
 
 ## Mốc V2 ngày 21/12/2026
@@ -309,3 +313,7 @@ PUSHED · origin/main xác minh đến 984afd0. P14 150/150 kịch bản nhỏ, 
 ## TESTED · match named objects and motion in diagrams
 
 PUSHED · origin/main xác minh đến 7e5181c. P14 150/150 và 156/156, dựng lại 14 đoạn ngắn G02–G15 bằng bộ trộn mới. Kiểm mắt các đoạn đổi hình. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · document studio acceptance and final exports
+
+PUSHED · origin/main xác minh đến f782cf3. Đã kiểm 18 phim chính, 6 bản hàng loạt, 3 gói đăng. Đã thử lại Chrome trên ứng dụng f782cf3, xác minh 49 phiếu mã đến mốc đó. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

@@ -2,6 +2,10 @@
 
 Tạo phim minh họa từ kịch bản tiếng Việt hoặc tiếng Anh trên Windows. Ứng dụng chạy trên máy, dùng CPU và mở trong trình duyệt.
 
+[Video nghiệm thu và kết quả](docs/ACCEPTANCE.md) · [Phạm vi 150 bài thử](docs/ASSET_COVERAGE.md) · [Hàng loạt](docs/PRODUCTION.md)
+
+Trên máy đã dựng mẫu, mở **data/v4/index.html** bằng Chrome để xem phim, phụ đề, ảnh bìa và báo cáo ngay cả khi máy chủ đã tắt. Các tệp này và giọng đọc nằm ngoài Git.
+
 ## Bắt đầu
 
 Máy thử dùng Windows, Node.js 24.20.0 kèm npm, FFmpeg và ffprobe 9.0.2 có libx264 và AAC trong PATH. Cài Node.js 24 LTS và FFmpeg nếu thiếu. Không cần Python, Godot, GPU hay tài khoản dịch vụ.

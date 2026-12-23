@@ -33,20 +33,20 @@ node tests/atlas.js xuất data/v4/atlas/index.json, sheet-0.jpg đến sheet-2.
 | Loạt | Mã | PASS | PARTIAL | FAIL | BLOCKED | Phim đại diện |
 |---|---|---:|---:|---:|---:|---|
 | 01 Vật nuôi | [001–010](../data/v4/coverage/sheet-1.jpg) | 10 | 0 | 0 | 0 | [G01](../data/v4/g01-vi9/film.mp4) |
-| 02 Côn trùng | [011–020](../data/v4/coverage/sheet-11.jpg) | 10 | 0 | 0 | 0 | [G02](../data/v4/g02-2/film.mp4) |
-| 03 Dưới nước | [021–030](../data/v4/coverage/sheet-21.jpg) | 10 | 0 | 0 | 0 | [G03](../data/v4/g03-2/film.mp4) |
-| 04 Cây cối | [031–040](../data/v4/coverage/sheet-31.jpg) | 10 | 0 | 0 | 0 | [G04](../data/v4/g04-2/film.mp4) |
-| 05 Làng quê | [041–050](../data/v4/coverage/sheet-41.jpg) | 10 | 0 | 0 | 0 | [G05](../data/v4/g05-1/film.mp4) |
-| 06 Địa chất | [051–060](../data/v4/coverage/sheet-51.jpg) | 10 | 0 | 0 | 0 | [G06](../data/v4/g06-2/film.mp4) |
-| 07 Thời tiết | [061–070](../data/v4/coverage/sheet-61.jpg) | 10 | 0 | 0 | 0 | [G07](../data/v4/g07-1/film.mp4) |
-| 08 Căn bếp | [071–080](../data/v4/coverage/sheet-71.jpg) | 10 | 0 | 0 | 0 | [G08](../data/v4/g08-1/film.mp4) |
-| 09 Cơ thể | [081–090](../data/v4/coverage/sheet-81.jpg) | 10 | 0 | 0 | 0 | [G09](../data/v4/g09-1/film.mp4) |
-| 10 Hằng ngày | [091–100](../data/v4/coverage/sheet-91.jpg) | 10 | 0 | 0 | 0 | [G10](../data/v4/g10-1/film.mp4) |
-| 11 Cơ khí | [101–110](../data/v4/coverage/sheet-101.jpg) | 10 | 0 | 0 | 0 | [G11](../data/v4/g11-1/film.mp4) |
-| 12 Sản xuất | [111–120](../data/v4/coverage/sheet-111.jpg) | 10 | 0 | 0 | 0 | [G12](../data/v4/g12-1/film.mp4) |
-| 13 Thiên văn | [121–130](../data/v4/coverage/sheet-121.jpg) | 10 | 0 | 0 | 0 | [G13](../data/v4/g13-1/film.mp4) |
-| 14 Sinh tồn | [131–140](../data/v4/coverage/sheet-131.jpg) | 10 | 0 | 0 | 0 | [G14](../data/v4/g14-1/film.mp4) |
-| 15 Giả định | [141–150](../data/v4/coverage/sheet-141.jpg) | 10 | 0 | 0 | 0 | [G15](../data/v4/g15-2/film.mp4) |
+| 02 Côn trùng | [011–020](../data/v4/coverage/sheet-11.jpg) | 10 | 0 | 0 | 0 | [G02](../data/v4/g02-2-final/film.mp4) |
+| 03 Dưới nước | [021–030](../data/v4/coverage/sheet-21.jpg) | 10 | 0 | 0 | 0 | [G03](../data/v4/g03-2-final/film.mp4) |
+| 04 Cây cối | [031–040](../data/v4/coverage/sheet-31.jpg) | 10 | 0 | 0 | 0 | [G04](../data/v4/g04-2-final/film.mp4) |
+| 05 Làng quê | [041–050](../data/v4/coverage/sheet-41.jpg) | 10 | 0 | 0 | 0 | [G05](../data/v4/g05-1-final/film.mp4) |
+| 06 Địa chất | [051–060](../data/v4/coverage/sheet-51.jpg) | 10 | 0 | 0 | 0 | [G06](../data/v4/g06-2-final/film.mp4) |
+| 07 Thời tiết | [061–070](../data/v4/coverage/sheet-61.jpg) | 10 | 0 | 0 | 0 | [G07](../data/v4/g07-1-final/film.mp4) |
+| 08 Căn bếp | [071–080](../data/v4/coverage/sheet-71.jpg) | 10 | 0 | 0 | 0 | [G08](../data/v4/g08-1-final/film.mp4) |
+| 09 Cơ thể | [081–090](../data/v4/coverage/sheet-81.jpg) | 10 | 0 | 0 | 0 | [G09](../data/v4/g09-1-final/film.mp4) |
+| 10 Hằng ngày | [091–100](../data/v4/coverage/sheet-91.jpg) | 10 | 0 | 0 | 0 | [G10](../data/v4/g10-1-final/film.mp4) |
+| 11 Cơ khí | [101–110](../data/v4/coverage/sheet-101.jpg) | 10 | 0 | 0 | 0 | [G11](../data/v4/g11-1-final/film.mp4) |
+| 12 Sản xuất | [111–120](../data/v4/coverage/sheet-111.jpg) | 10 | 0 | 0 | 0 | [G12](../data/v4/g12-1-final/film.mp4) |
+| 13 Thiên văn | [121–130](../data/v4/coverage/sheet-121.jpg) | 10 | 0 | 0 | 0 | [G13](../data/v4/g13-1-final/film.mp4) |
+| 14 Sinh tồn | [131–140](../data/v4/coverage/sheet-131.jpg) | 10 | 0 | 0 | 0 | [G14](../data/v4/g14-1-final/film.mp4) |
+| 15 Giả định | [141–150](../data/v4/coverage/sheet-141.jpg) | 10 | 0 | 0 | 0 | [G15](../data/v4/g15-2-final/film.mp4) |
 | Tổng | 001–150 | 150 | 0 | 0 | 0 | 15 loạt |
 
 Mỗi dòng là hai câu thử tiếng Việt do nhóm phát triển soạn để quan sát một ý. Ví dụ lá phản xạ ánh sáng và ánh sáng tán xạ trong khí quyển phải đi vào hai mẫu khác nhau. Nguồn chỉ có tiêu đề vẫn nằm ở trạng thái chờ. Các hình cơ thể nêu biểu hiện có thể quan sát, không suy ra nguyên nhân y khoa. Các sơ đồ thời gian, mùa, lực, thủy triều và chuyển pha đơn giản hóa kích thước hoặc tốc độ. Chưa thẩm định biên tập cho 150 bài đầy đủ. Bản dịch dài khác cần kiểm lại thuật ngữ, căn câu và nội dung.

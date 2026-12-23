@@ -1,5 +1,7 @@
 # Nghiệm thu Mây Studio
 
+Xem [bảng trạng thái cuối cùng](ACCEPTANCE.md) và [150 bài kiểm tra](ASSET_COVERAGE.md). Các đoạn dưới ghi lại trạng thái từng lần chạy, gồm cả bản lỗi để đối chiếu trước và sau.
+
 ## R0 · PASS tại 955ea1e
 
 Windows, node 24.20.0. Đã sao lưu SQLite qua backup sang data/v4/v3-baseline.db, xác nhận 3 dự án đã hoàn thành. Chạy node --test tests/*.test.js (51/51), node build.js (1.467 file) và node doctor.js (errors rỗng). Log trong data/v4/{tests0,build0,doctor0}.log. Chạy node tests/qa-knowledge.js kiểm tra lại sáu MP4 A/B/C/C dọc/D/DEBCA, có giải mã, đối chiếu nguồn và timeline. Xem data/v4/regression.log và [báo cáo gốc](QA_V3.md). D còn một thẻ chữ ở cảnh 61.
@@ -33,7 +35,7 @@ Tính theo trọng số 25/15/15/15/10/10/10, mỗi cột 0–5. Cả hai còn d
 | B 58,5 | Kể góc nhìn từ dưới lên nhưng vẫn mặt cắt ngang | Thay góc theo ý |
 | B 68,8 | Trở về toàn cảnh vườn nhà nhưng hình chỉ cho thấy một phần nhà sát mép trái | Đổi khuôn hình kết |
 
-## Các cổng còn lại
+## Các cổng còn lại tại R0 (lịch sử)
 
 UNVERIFIED đến khi có minh chứng. Ghi kết quả kế tiếp theo mã, giữ mốc R0 để đối chiếu.
 
@@ -303,3 +305,11 @@ Xem data/v4/horizons-1/actual.jpg trước và horizons-2/actual.jpg sau, từ M
 Bản trộn trung gian dùng lời gốc, hình giống từng byte trong luồng H.264 và SRT. Bộ QA mới báo thiếu chi tiết. Tách động từ “bò tiếp” khỏi con vật, “hạt đất” khỏi hạt giống, “mũi tên” khỏi mũi người, vải khỏi tơ. Ghi nhận các bộ phận thực sự có trên hình khi thấu kính, góc nhìn hay giai đoạn thay đổi. Cụm sau mưa chỉ thời gian. Người quan sát thấy nhật thực là điểm nhìn. Mỗi nhãn có kiểm tra đối chứng. Giữ cảnh báo khi thiếu chủ thể.
 
 Bổ sung rễ ở cạnh cửa tổ, hơi từ lá trong cùng cảnh nước đi lên, nông dân V2 trên bờ xa và giọt nước ở cảnh tổng kết cầu vồng khi lời nhắc đến. Đã xem actual.jpg của g02-2-final lúc 1,4–22,4 s, g04-2-final lúc 20,5–22 s, g05-1-final lúc 21,33 s và g07-1-final lúc 21,7–23 s. Điểm giữ 80. Góc nhìn kiến vẫn là từ trên, rễ khuất một phần bên mép. Nhân vật trên bờ ở xa nên nét mặt nhỏ. Các hình giọt nước vẫn là minh họa định tính. 14 phim G02–15 mới giữ nguyên phụ đề, -16,3 đến -16 LUFS, true peak tối đa -2,8 dBTP, không cảnh báo. Dữ liệu lần lượt ở data/v4/review.log, finalize.log, suite8.log (156/156), coverage8.log (150/150).
+
+## FINAL · bản 8.0 đã kiểm
+
+[Ma trận nghiệm thu, 18 phim, sáu bản lô và các bộ đăng](ACCEPTANCE.md). Mã f782cf3. Build, doctor, 132 mục tài nguyên, 156/156 bài kiểm thử và 150/150 kịch bản nhỏ. Bản cài tách biệt tại data/v4/setup-7e5181c dùng setup.bat với npm_config_offline=true và kho npm sẵn có, cài 117 gói, khởi động qua start.bat, Chrome ở 4196, không tải mô hình. npm cảnh báo boolean@3.2.0 đã cũ và script cài onnxruntime-node. Máy thử chính đã tổng hợp thành công bằng cả hai mô hình. Một máy hoàn toàn mới vẫn cần tải phụ thuộc và cài giọng có đồng ý.
+
+Đợt hồi quy data/v4/verify-final.log đạt 18/18, bao gồm Chrome, P2–P6, phục hồi TTS, hình và ghép. Lô cuối ở data/ui-kjLmAV, ID và bản ghi mới trong data/v4/batch-report.json. Lần xuất P4 và P5 sau chỉnh hình và tiếng giữ nguyên SRT, xem ảnh actual.jpg ở p4-cold-final (78,6–80,9 s) và p5-cold-final (87,2, 113,6 và 190 s). Nghe lại mẫu g05-1-final, p4-cold-final và câu cuối p5-cold-final. Đối chiếu lại actual.jpg G01 cả hai bản. Điểm giữ 83. Tổng 20.118 khung 18 MP4, kiểm toàn luồng, nguồn, SHA-256, không lệch cuối hình và tiếng theo mili giây. Xem data/v4/accept-final.log. Kiểm Chrome trên trang phòng chiếu, 201 tham chiếu đều tồn tại, phát được G01 VI/EN, P5 và bản dọc 103. Gói mới trong data/v4/packets-vGovvp.
+
+Kiểm lại Firefox không nằm trong phạm vi. Chrome chạy bản f782cf3 thật trên loopback 4180. Nhập paddy.txt và bấm tạo một lần, tạo 24,958 s, có nông dân, không gọi ra ngoài, xem data/v4/live8-check.log. Dữ liệu tách biệt do chính sách chặn thao tác dừng tiến trình trước. Ba dự án trong kho gốc khớp bản sao lưu V3. Không công bố nội dung hay tải phim lên Git.

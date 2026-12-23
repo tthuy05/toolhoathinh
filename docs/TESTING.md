@@ -1,5 +1,39 @@
 # Kiểm chứng trên Windows
 
+## Bộ kiểm thử 8.0
+
+Chạy trong PowerShell từ thư mục gốc. Các bài tạo phim cần giọng đã cài. Dùng thư mục thử tách biệt và tránh ghi tên bản dựng trùng. Trình kiểm thử trình duyệt dùng Chrome qua Playwright, mở máy chủ riêng và dừng tiến trình nó tạo. Một số phép thử tạo lại ảnh và báo cáo thử gần nhất. Riêng publish-browser kiểm thao tác sao chép thực nên thay đổi clipboard Windows.
+
+```powershell
+node build.js
+node doctor.js
+node asset-doctor.js
+node --test tests/*.test.js
+node tests/desktop-browser.js
+node tests/viet-browser.js
+foreach ($suite in 'browser','knowledge-browser','atlas-browser','framing-browser','source-browser','provider-browser','narration-browser','variants-browser','batch-browser','publish-browser') {
+  node tests/isolated-browser.js $suite
+  if ($LASTEXITCODE) { throw $suite }
+}
+foreach ($stage in '--tts','--shot','--mux') {
+  node tests/restart.js --knowledge $stage
+  if ($LASTEXITCODE) { throw $stage }
+}
+node tests/incremental.js
+```
+
+Trên máy thử có dữ liệu riêng, chạy thêm các lệnh sau. Tên P4 và P5 chỉ các bản đo trước khi chỉnh âm. Các bản có đuôi -final dùng để xem. Khi thiếu dữ liệu riêng, xem [ma trận](ASSET_COVERAGE.md) và dùng mẫu tổng hợp trong fixtures/knowledge.
+
+```powershell
+node tests/compare-variants.js g01-vi9 g01-en4 pond
+node tests/check-long.js p4-cold p4-warm p5-cold p5-warm
+node tests/coverage.js 1 150
+node tests/packet.js
+```
+
+Bằng chứng trong data/v4 gồm suite8.log (156/156), coverage8.log (150/150), verify-final.log và final-0.log đến final-17.log (18 lệnh riêng, gồm hai doctor, trình duyệt và khôi phục), v1-final.log, publish4.log, build8.log, live8-check.log và accept-final.log. Chuỗi kiểm tra 18 lệnh chạy trong đợt hồi quy trước chỉnh chi tiết cuối. Sau chỉnh đã chạy lại toàn bộ unit, kiểm theo chủ đề, build, các bản phim ảnh hưởng, gói đăng và nhập TXT thực ở phiên mới. Chi tiết từng bản xuất tại [bàn giao](ACCEPTANCE.md).
+
+
 Kết quả mới nhất về giọng kể, kiểm thử trình duyệt, benchmark và video kiến thức nằm trong [báo cáo V3](QA_V3.md).
 
 Môi trường thử ngày 21/12/2026 dùng Intel Core i5-12500H, Node 24.20.0, FFmpeg/ffprobe 9.0.2, Skia CPU và eSpeak NG WASM. Không dùng khóa API thật. Số đo phụ thuộc tải máy, không phải cam kết tốc độ.
