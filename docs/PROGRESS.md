@@ -281,3 +281,7 @@ PUSHED · origin/main xác minh đến c095fa7. V8.2 chọn và tải ảnh 1280
 ## TESTED · preview and copy localized posting text
 
 PUSHED · origin/main xác minh đến 180aacc. V8.3 gói 001 song ngữ và 103 có ảnh, từ khóa, nguồn đúng đầu vào. Chrome sao chép và tải metadata thành công. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate animal behavior and insect habitats
+
+PUSHED · origin/main xác minh đến e8f685f. P14 001–030 kiểm 60 cảnh nhỏ và MP4 fauna. Sửa nhận nhầm vai người và cá voi. Hồi quy 139/139. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

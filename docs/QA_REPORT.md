@@ -263,3 +263,9 @@ PASS kiểm trực quan data/v4/packets-d0sqMc/inspect.jpg. Hai ảnh 001 khóa 
 ## V8.3 · bộ đăng và nội dung
 
 PASS data/v4/packets-kZILVU gồm ba thư mục may-01-001 (Việt, Anh) và may-11-103. Mỗi bộ có 10 tệp gồm ảnh, JSON UTF-8, văn bản, phụ đề, báo cáo và MP4 trùng SHA-256. G01 nhập bốn URL do người dùng cung cấp, G11 không đặt nguồn. Mô tả trích câu mở đầu, có thể sửa. Đã kiểm tra không nhận URL có mật khẩu hoặc token thường gặp. Chrome trên Windows sao chép tiêu đề, mô tả, ghi công và URL thử, so với bản TXT sau chuẩn hóa CRLF, tải lại metadata, ảnh và MP4. data/v4/publish4.log, 0 fetch từ server. Chưa thử đăng trên nền tảng ngoài và không tích hợp đăng tự động. Khi thử clipboard trên Chrome đã ghi đè clipboard bằng văn bản thử.
+
+## P14 · nhóm 01–03
+
+node tests/coverage.js 1 30 kiểm 30 cặp câu tổng hợp trong data/v4/mini-01.txt với điều kiện riêng về hành động và thực thể, kiểm nguồn và so khung ở 18% và 79%. PASS 30/30 trên phạm vi mini, không suy ra trả lời được mọi câu hỏi. Xem data/v4/coverage/report-1-30.json và sheet-1, sheet-11, sheet-21. Đã sửa trường hợp “chú lợn” ra người, “cá voi” ra cá chép, tránh gán cơ chế khi chỉ hỏi. Đổi hình phát điện sang sơ đồ thân dài trung tính. tests/studies.test.js kiểm diễn đạt khác, tiếng Anh và phủ định.
+
+Phim kiểm tra thêm data/v4/fauna-1/film.mp4 và actual.jpg, gà gáy 4 s, giũ bụi 7,1 s, lợn ngâm bùn 9,5 s, ong bay về tổ 11,7–13,8 s và đom đóm 20–21,1 s. Đoạn mở đầu dùng minh họa mặt trời đơn giản. Chưa dùng phim phụ này làm minh chứng thay G01–G03. Hồi quy 139/139. So lại hành động của G01 hai bản, A–D, P4 và P5 không đổi.
