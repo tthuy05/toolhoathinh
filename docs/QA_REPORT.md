@@ -269,3 +269,11 @@ PASS data/v4/packets-kZILVU gồm ba thư mục may-01-001 (Việt, Anh) và may
 node tests/coverage.js 1 30 kiểm 30 cặp câu tổng hợp trong data/v4/mini-01.txt với điều kiện riêng về hành động và thực thể, kiểm nguồn và so khung ở 18% và 79%. PASS 30/30 trên phạm vi mini, không suy ra trả lời được mọi câu hỏi. Xem data/v4/coverage/report-1-30.json và sheet-1, sheet-11, sheet-21. Đã sửa trường hợp “chú lợn” ra người, “cá voi” ra cá chép, tránh gán cơ chế khi chỉ hỏi. Đổi hình phát điện sang sơ đồ thân dài trung tính. tests/studies.test.js kiểm diễn đạt khác, tiếng Anh và phủ định.
 
 Phim kiểm tra thêm data/v4/fauna-1/film.mp4 và actual.jpg, gà gáy 4 s, giũ bụi 7,1 s, lợn ngâm bùn 9,5 s, ong bay về tổ 11,7–13,8 s và đom đóm 20–21,1 s. Đoạn mở đầu dùng minh họa mặt trời đơn giản. Chưa dùng phim phụ này làm minh chứng thay G01–G03. Hồi quy 139/139. So lại hành động của G01 hai bản, A–D, P4 và P5 không đổi.
+
+## P14 · nhóm 04–06
+
+PASS 60/60 cộng dồn trên fixture hai câu. Xem data/v4/coverage/report-1-60.json. Sửa chiều gầu theo lời kể, vị trí chân lúa và sơ đồ hố sụt, giữ tiến trình thay đổi qua hai câu. Bản kiểm tra 9×16 data/v4/terrace-1/film.mp4 và actual.jpg cho thấy gầu hạ ở 5,9–7,1 s, kéo lên ở 8,4–10,2 s. Bố cục dọc còn nhiều khoảng trống quanh mô hình. Hồi quy trước sửa chi tiết 142/142.
+
+## P1 · dựng mới và kiểm cache
+
+Xem [mốc tốc độ](PERFORMANCE.md) và data/v4/p1-inspect.jpg trích H.264. A trao sách 6,3 s và đủ năm người theo kịch bản ở 18,5 s. B ao lúc 49 và 69,6 s. C hai mũi tên ngược chiều 6,5 s. D đối chiếu giọt và cá 66 và 135,7 s. Kiểm SHA-256 của cả 8 MP4 bằng data/v4/p1-check.mjs. PASS kỹ thuật. Bốn phim giữ cảnh sinh hoạt V3, bộ kiểm tra đối chiếu nghĩa bảo thủ vẫn cảnh báo 37,6 / 34,4 / 44,6 / 32,9 phần trăm đơn vị nguồn có đủ bằng chứng hình tự động. D giữ một câu hỏi mở bằng trích dẫn cảnh 61. Chưa tính các mẫu hồi quy cũ như phim vàng mới.

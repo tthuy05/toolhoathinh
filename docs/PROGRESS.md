@@ -285,3 +285,7 @@ PUSHED · origin/main xác minh đến 180aacc. V8.3 gói 001 song ngữ và 103
 ## TESTED · animate animal behavior and insect habitats
 
 PUSHED · origin/main xác minh đến e8f685f. P14 001–030 kiểm 60 cảnh nhỏ và MP4 fauna. Sửa nhận nhầm vai người và cá voi. Hồi quy 139/139. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate plant growth and earth processes
+
+PUSHED · origin/main xác minh đến b3c61a0. P14 031–060. Hướng kéo gầu theo lời, giữ tiến trình giữa cảnh. Đã đo lại P1. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

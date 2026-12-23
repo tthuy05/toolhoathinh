@@ -3,6 +3,24 @@ import assert from "node:assert/strict";
 import { parse } from "./chapters.js";
 const cases = [
   [
+    "fold",
+    "Cây xấu hổ gập lá.",
+    "Mimosa leaflets fold.",
+    "Cây xấu hổ chưa cụp lá.",
+  ],
+  [
+    "runoff",
+    "Trời mưa trên mái nhà.",
+    "Rain drains from the roof.",
+    "Mái nhà không có mưa.",
+  ],
+  [
+    "slip",
+    "Đứt gãy có hai phía trượt tương đối.",
+    "The rocks slip along a fault.",
+    "Đứt gãy chưa dịch chuyển.",
+  ],
+  [
     "dustBath",
     "Gà mái phủi cát trên sân.",
     "The hen takes a dust bath.",

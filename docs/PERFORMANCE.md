@@ -20,3 +20,14 @@ Dùng node tests/film.js fixtures/knowledge/rain-journey.txt p5-cold2 720 wide j
 node doctor.js kiểm tra danh sách FFmpeg rồi thử H.264 NVENC trên 12 khung YUV 720p24. Có thể đặt STUDIO_ENCODER=cpu trước start.bat để luôn dùng libx264. RTX 3050 Laptop trên máy kiểm tra báo Required 13.1, Found 12.1, do đó kết quả là CPU. Không nâng driver. Chưa xác minh tốc độ hay chất lượng NVENC thành công. Khi mã hóa phần cứng lỗi giữa chừng, dựng lại bằng CPU với khóa cache khác cho cả phim. Khâu vẽ vẫn là Skia CPU. Trường encodedFps gồm cả vẽ và chờ ống truyền nên không dùng để so riêng bộ mã hóa.
 
 node tests/incremental.js tạo 8 bản thử mới trong đường dẫn OneDrive có dấu. Xem data/v4/Thử dựng JEZ3YV/report.json. 3 cảnh 540p24, fast, 197 khung, lần đầu 3,793 giây, lần sau 0,509 giây, trùng SHA-256. Thay câu giữa 1,107 giây, 2 cảnh và 2 câu giọng cũ. Trộn lại nhạc và âm lượng 0,67 giây, giữ 3 cảnh và giọng, làm mới bản ghép. Tắt phụ đề ghi trên hình vẫn giữ 3 giọng. Đổi tốc độ đọc hay chuyển sang tiếng Anh tạo lại cả 3 giọng và cảnh. Phá một đoạn MP4 cache, lần kế 1,06 giây, dựng lại đúng đoạn hỏng, khôi phục SHA-256 phim ban đầu. Đây là kết quả cho mẫu nhỏ trên máy thử.
+
+## P1 · dựng lại bốn kịch bản gốc
+
+Tốc độ đọc 155, standard 720p24 trên CPU. Node tests/film.js với tên và cache riêng theo mẫu. Windows, cùng máy, có lúc chạy cùng bài thử ngắn. Số mới gồm lập cảnh và giải mã phim, bản V3 ghi riêng thời gian lập cảnh nên chỉ so gần đúng. Có dao động thời lượng tổng hợp giọng mới. Mỗi lần dựng mới không trúng cache, lần dựng lại trùng SHA-256, đủ lượt dùng lại hình và giọng, không gọi mạng. Thư mục data/v4/p1-a-cold, p1-a-warm, tương tự b, c, d. Xem data/v4/p1.log và p1-inspect.jpg.
+
+| Mẫu | V3 đầu (s) | Mới (s) | Lại (s) | Video (s) | Cảnh | Đỉnh Node mới / lại (MiB) |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | 39,83 | 20,23 | 1,57 | 19,79 | 8 | 607 / 164 |
+| B | 124,12 | 47,60 | 3,27 | 70,96 | 25 | 594 / 178 |
+| C | 26,31 | 16,29 | 1,21 | 20,96 | 7 | 616 / 165 |
+| D | 408,42 | 134,18 | 8,35 | 201,38 | 67 | 747 / 244 |
