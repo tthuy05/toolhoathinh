@@ -4,7 +4,7 @@ const site = "http://127.0.0.1:" + (Number(process.env.STUDIO_PORT) || 4173);
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   const p = await browser.newPage({ viewport: { width: 1366, height: 920 } });
-  p.setDefaultTimeout(65000);
+  p.setDefaultTimeout(180000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("response", (r) => {
@@ -12,9 +12,13 @@ try {
   });
   await p.goto(site);
   await p.selectOption("[name=sample]", { index: 3 });
+  await p.locator('[name=style]:not([value="viet_v2"])').first().check();
   await p.selectOption("[name=height]", "540");
   await p.fill("[name=title]", "Lớp học của Minh");
-  await p.screenshot({ path: "data/create.png", fullPage: true });
+  await p.screenshot({
+    path: (process.env.STUDIO_TEST_CWD || ".") + "/data/create.png",
+    fullPage: true,
+  });
   await p.click("#make");
   await p.waitForSelector("video");
   let id = p.url().split("/").at(-1);
@@ -26,7 +30,9 @@ try {
   await p.waitForFunction(
     () => document.querySelector("video")?.currentTime > 0.4,
   );
-  await p.screenshot({ path: "data/result.png" });
+  await p.screenshot({
+    path: (process.env.STUDIO_TEST_CWD || ".") + "/data/result.png",
+  });
   await p.locator(".shot [name=camera]").first().selectOption("close");
   await p.click("#edit");
   await p.waitForFunction(

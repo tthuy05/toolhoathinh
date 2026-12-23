@@ -22,6 +22,15 @@ test("space studies keep their phase across cuts and distinguish the two assumpt
     "blueSky",
   );
 });
+test("green leaf reflection and blue atmospheric scattering stay distinct", () => {
+  const shots = parse(
+    "Lá cây phản xạ ánh sáng xanh lục. Ánh sáng xanh từ lá cây đi ra ngoài. Ánh sáng xanh bị tán xạ trong khí quyển.",
+  );
+  assert.deepEqual(
+    shots.map((s) => s.action),
+    ["leafLight", "leafLight", "blueSky"],
+  );
+});
 const cases = [
   [
     "moonPhase",

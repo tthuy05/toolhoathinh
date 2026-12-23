@@ -293,3 +293,7 @@ Phim phụ data/v4/change-1/film.mp4 và actual.jpg cho thấy sương lớn d�
 PASS 30/30 ở data/v4/coverage/report-121-150.json. 136 giữ cận bàn chân và 143 giữ hình đất trống có nhãn đúng trước khi minh họa dòng chảy. Kiểm riêng 0 và 2 Mặt Trăng, nhãn giả định, câu phủ định và diễn đạt khác VI/EN. Đã sửa quỹ đạo tránh chồng hình và nối góc quay giữa các câu, kiểm lại 16/16 trong tests/studies.test.js.
 
 Xem data/v4/horizons-1/actual.jpg trước và horizons-2/actual.jpg sau, từ MP4 thật dài 26,000 s, 624 khung 720p, 0 fetch. Góc quay không nhảy tại 2,66–2,80 s, trăng lớn dần 6,9–12,3 s, bảy con chim giữ đội hình 13,7–19,6 s, chim cánh cụt tụ lại 20,4–25,7 s. Các sơ đồ định tính và mô hình qua thời gian chỉ minh họa điều kiện trong lời.
+
+## P14 · PASS trong phạm vi thử hình
+
+[Ma trận 15 nhóm](ASSET_COVERAGE.md). Lần chạy chung đầu 149/150 do nhầm ánh sáng xanh lục từ lá sang bầu trời ở 031. Đã ràng buộc ngữ cảnh khí quyển và thêm kiểm tra hồi quy. Sau sửa, node tests/coverage.js 1 150 đạt 150/150, giữ nguyên đầu vào 031. Có 300 cảnh, hai khung mỗi cảnh, 0 cảnh dùng thẻ trích dẫn, 0 cảnh báo preflight, tất cả đúng phép kiểm hành động. Đối chiếu 22 bản dựng bằng data/v4/diff.mjs không đổi loại và hành động. 153/153 kiểm thử đạt. Bổ sung chọn rõ phong cách đời đầu trong phép thử Chrome cũ vì hiện mặc định là V2. node tests/isolated-browser.js browser đạt, 4/5 cảnh dùng lại, xem data/v4/v1-final.log và data/ui-Y2eT4t. Không ghi đè ảnh thử cũ.

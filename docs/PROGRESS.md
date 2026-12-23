@@ -301,3 +301,7 @@ PUSHED · origin/main xác minh đến 980c43b. P14 091–120 đạt 30/30. Xác
 ## TESTED · animate lunar phases and wildlife behavior
 
 PUSHED · origin/main xác minh đến 50c7539. P14 121–150 đạt 30/30. 16 kiểm thử chuyên đề đạt sau khi khóa chuyển động địa cầu qua điểm cắt. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · fix leaf reflection and verify topic coverage
+
+PUSHED · origin/main xác minh đến 984afd0. P14 150/150 kịch bản nhỏ, 300 cảnh và 600 khung, 153/153 unit. V1 vẫn sửa riêng cảnh và dùng lại 4/5. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

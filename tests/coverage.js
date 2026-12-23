@@ -26,12 +26,47 @@ const valid = new Set([
   ...libraryEntries.map((x) => x.id),
   "fish",
   "water",
-  "sun",
+  "plant",
+  "xylem",
+  "soil",
+  "fingers",
+  "laundry",
+  "milling",
   "moon",
   "earth",
   "arrow",
 ]);
+// Multi-stage families have stricter expectations than the reusable single-action studies.
+const sequence = {
+  "001": ["pond", "float", "float"],
+  "011": ["colony", "march", "march"],
+  "021": ["gills", "inspect", "flow"],
+  "034": ["growth", "uptake", "xylem"],
+  "037": ["growth", "seed", "radicle"],
+  "047": ["paddy", "rice", "swim"],
+  "052": ["aquifer", "infiltrate", "zone"],
+  "064": ["rainbow", "arc", "arc"],
+  "076": ["oil", "shake", "rise"],
+  "084": ["fingers", "soak", "wrinkle"],
+  "095": ["laundry", "wet", "dry"],
+  103: ["pulley", "lift", "lift"],
+  113: ["milling", "husk", "polish"],
+  126: ["solar", "light", "align"],
+  130: ["orbit", "assume", "assume"],
+  136: ["gecko", "climb", "foot"],
+  143: ["forest", "bare", "erosion"],
+  148: ["orbit", "assume", "assume"],
+};
 const results = [];
+const moons = { 130: 0, 148: 2 };
+const excluded = {
+  130: "moon",
+  141: "bee",
+  144: "fish",
+  145: "decay",
+  149: "wheel",
+  150: "legacy/effects/sun",
+};
 const first = Number(process.argv[2] || 1),
   last = Number(process.argv[3] || lines.length);
 const rows = Array.from({ length: last - first + 1 }, (_, j) => first + j);
@@ -39,11 +74,20 @@ for (const i of rows) {
   const topic = topics[i - 1];
   const [expected, script] = lines[i - 1].split("|"),
     [action, ...entities] = expected.split(" ");
+  assert.equal(topic.id, String(i).padStart(3, "0"));
+  const [kind, ...actions] = sequence[topic.id] || ["study", action, action];
   const item = {
     id: topic.id,
     series: topic.series,
     script,
-    expected: { action, entities },
+    expected: {
+      kind,
+      recipe: action,
+      actions,
+      entities,
+      moons: moons[topic.id],
+      absent: excluded[topic.id],
+    },
     fallback: "review",
     shots: [],
     warnings: [],
@@ -75,6 +119,8 @@ for (const i of rows) {
         kind: m?.kind || s.target,
         actual: m?.action || m?.motion?.action || s.waterAction || s.action,
         locale: m?.locale || o.language,
+        source: [s.sourceStart, s.sourceEnd],
+        text: s.text,
         mapped: script.slice(s.sourceStart, s.sourceEnd) === s.text,
         assets: m?.components || s.assets,
       };
@@ -120,8 +166,23 @@ for (const i of rows) {
         (m?.kind === "forest" &&
           m.action === "bare" &&
           observed.labels.includes("Giả định · Đất trống"));
+      observed.validAssets =
+        observed.assets.length > 0 &&
+        observed.assets.every((id) => valid.has(id));
+      observed.preview = "640×360 at 18%, 79%";
+      if (Object.hasOwn(moons, topic.id))
+        observed.moons = s.graph?.nodes.filter(
+          (n) => n.asset === "moon",
+        ).length;
+      const assumed = i === 130 || i >= 141;
       observed.match =
-        (observed.kind === action || observed.actual === action) &&
+        observed.kind === kind &&
+        observed.actual === actions[j] &&
+        observed.validAssets &&
+        !known.has(excluded[topic.id]) &&
+        observed.moons === moons[topic.id] &&
+        (kind === "pond" || observed.labels.some((l) => l.trim())) &&
+        (!assumed || observed.labels.some((l) => l.startsWith("Giả định"))) &&
         entities.every((id) => known.has(id)) &&
         observed.mapped &&
         observed.locale === "vi" &&
@@ -134,7 +195,7 @@ for (const i of rows) {
     fs.writeFileSync(dir + item.evidence, sheet.toBuffer("image/jpeg", 89));
     item.status =
       qa.coverage === 100 &&
-      item.shots.length >= 2 &&
+      item.shots.length === actions.length &&
       item.shots.some((s) => !s.hold) &&
       item.shots.every((s) => s.match)
         ? "PASS"
@@ -191,4 +252,26 @@ console.log(
   "/",
   results.length,
 );
-if (last === 150 && first === 1) assert.equal(results.length, 150);
+if (last === 150 && first === 1) {
+  assert.equal(lines.length, 150);
+  assert.equal(results.length, 150);
+  const totals = Array.from({ length: 15 }, (_, i) => {
+    const series = String(i + 1).padStart(2, "0");
+    const items = results.filter((x) => x.series === series);
+    assert.equal(items.length, 10);
+    return {
+      series,
+      ...Object.fromEntries(
+        ["PASS", "PARTIAL", "FAIL", "BLOCKED"].map((s) => [
+          s,
+          items.filter((x) => x.status === s).length,
+        ]),
+      ),
+    };
+  });
+  fs.writeFileSync(dir + "summary.json", JSON.stringify(totals, null, 2));
+}
+assert.ok(
+  results.every((x) => x.status === "PASS"),
+  "Check the failing rows in the local coverage report",
+);
