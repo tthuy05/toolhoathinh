@@ -273,3 +273,7 @@ PUSHED · origin/main xác minh đến 35c74b1. V7.4 start.bat nhận diện phi
 ## TESTED · export verified video packages locally
 
 PUSHED · origin/main xác minh đến 59a6190. V8.1 kiểm phim, phụ đề và mã tệp, tải từng phần bộ đăng theo phiên bản và mở thư mục. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · generate cover choices from saved scenes
+
+PUSHED · origin/main xác minh đến c095fa7. V8.2 chọn và tải ảnh 1280×720 hay 720×1280 từ cảnh lưu. Đã xem các ảnh tập 001 và 103. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

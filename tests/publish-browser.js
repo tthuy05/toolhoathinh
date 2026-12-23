@@ -24,6 +24,13 @@ try {
   await page.waitForSelector("video");
   await page.click(".publication summary");
   await page.fill("#publication-title", "Vịt và đá trên ao");
+  await page.click("#choose-cover");
+  await page.waitForSelector("#covers img");
+  await page
+    .locator("#covers img")
+    .evaluateAll((list) => Promise.all(list.map((img) => img.decode())));
+  assert.ok((await page.locator("#covers img").count()) >= 2);
+  await page.locator("#covers input").nth(1).check();
   await page.click("#pack");
   await page.waitForSelector("#packets article");
   const packet = page.locator("#packets article").first();
@@ -37,6 +44,10 @@ try {
   };
   const manifest = JSON.parse(await get("project-manifest.json"));
   assert.equal(manifest.title, "Vịt và đá trên ao");
+  assert.equal(manifest.cover.rank, 1);
+  const image = await get(manifest.cover.picture);
+  assert.equal(image.readUInt32BE(16), 1280);
+  assert.equal(image.readUInt32BE(20), 720);
   assert.equal(
     (await get("film.mp4")).length,
     manifest.files["film.mp4"].bytes,

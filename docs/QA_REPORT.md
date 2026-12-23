@@ -255,3 +255,7 @@ node tests/viet-browser.js PASS trên Windows Chrome. Xem thư viện, nghe Pipe
 ## V8.1 · xuất bộ đăng
 
 PASS node tests/packet.js tạo ba thư mục trong data/v4/packets-D0v4wb, G01 16×9 VI, 9×16 EN và G11 VI. FFprobe, đối chiếu SHA-256 từng phim với đầu ra đã giải mã, so chữ với timeline. Mỗi bộ gồm manifest và 7 tệp. Chưa có ảnh bìa ở bước này. Chrome tests/isolated-browser.js publish-browser tạo hai bộ từ một bản xuất, tải và đọc manifest, tải MP4, kiểm lại danh sách sau reload và hiển thị ở 390 px, 404 cho tệp không được phép. data/v4/packet1.log, không có fetch từ máy chủ. Nút Explorer chưa kiểm trực tiếp.
+
+## V8.2 · ảnh bìa
+
+PASS kiểm trực quan data/v4/packets-d0sqMc/inspect.jpg. Hai ảnh 001 khóa cùng vịt, đá, mặt nước, tiêu đề Việt ngang và Anh dọc. 103 tăng kích thước cơ cấu theo giới hạn các nút và nhãn, tránh tách cụm vật nặng. Chọn ảnh theo hành động, chủ thể, độ phức tạp và vị trí trong phim, dựng lại tư thế từ timeline không kèm phụ đề. Trường hợp tiêu đề một từ quá dài để đặt an toàn sẽ bỏ chữ và giữ nguyên tiêu đề trong manifest. Hai test bố cục và xếp hạng đạt. Chrome data/v4/covers1.log kiểm lựa chọn thứ hai, tải PNG và kích thước 1280×720, không fetch. Hiển thị trên từng nền tảng bên ngoài chưa kiểm.

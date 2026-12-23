@@ -10,9 +10,50 @@ export async function attachPublishing({
   const { packages, title } = await api(path);
   if (!container.isConnected) return;
   container.innerHTML =
-    '<summary>Bộ đăng video</summary><p>Xuất bản sao riêng tại máy cho phiên bản đã chọn. Không tự đăng.</p><label>Tiêu đề<input maxlength="200" id="publication-title" class="wide"></label><button id="pack" class="primary">Tạo bộ đăng</button><div id="packets" aria-live="polite"></div>';
+    '<summary>Bộ đăng video</summary><p>Xuất bản sao riêng tại máy cho phiên bản đã chọn. Không tự đăng.</p><label>Tiêu đề<input maxlength="200" id="publication-title" class="wide"></label><label><input id="lettering" type="checkbox" checked> Hiện tiêu đề trên ảnh</label> <button id="choose-cover">Xem ảnh bìa</button><div id="covers"></div><button id="pack" class="primary">Tạo bộ đăng</button><div id="packets" aria-live="polite"></div>';
   const $ = (q) => container.querySelector(q);
   $("#publication-title").value = title;
+  const fields = () => ({
+    title: $("#publication-title").value.trim() || undefined,
+    lettering: $("#lettering").checked,
+    selection: Number($("#covers input:checked")?.value || 0),
+  });
+  const pick = $("#choose-cover");
+  $("#publication-title").oninput = $("#lettering").onchange = () =>
+    $("#covers").replaceChildren();
+  pick.onclick = async () => {
+    const snapshot = fields();
+    pick.disabled = true;
+    try {
+      const views = await api(path + "/covers", snapshot);
+      if (
+        snapshot.title !== fields().title ||
+        snapshot.lettering !== fields().lettering
+      )
+        return;
+      $("#covers").innerHTML = views
+        .map(
+          ({ image, shot }, i) =>
+            '<label><img alt="Ảnh bìa từ cảnh ' +
+            shot +
+            '" src="' +
+            image +
+            '"><input type="radio" name="cover" value="' +
+            i +
+            '" ' +
+            (i === snapshot.selection ? "checked" : "") +
+            "> Cảnh " +
+            shot +
+            (i === 0 ? " · Gợi ý" : "") +
+            "</label>",
+        )
+        .join("");
+    } catch (e) {
+      notify(e.message);
+    } finally {
+      pick.disabled = false;
+    }
+  };
   function show({ name, manifest: m }) {
     const box = document.createElement("article");
     box.innerHTML =
@@ -46,11 +87,7 @@ export async function attachPublishing({
     create.disabled = true;
     create.textContent = "Đang kiểm tra và sao chép…";
     try {
-      show(
-        await api(path + "/create", {
-          title: $("#publication-title").value.trim() || undefined,
-        }),
-      );
+      show(await api(path + "/create", fields()));
     } catch (e) {
       notify(e.message);
     } finally {
