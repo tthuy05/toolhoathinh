@@ -257,3 +257,7 @@ PUSHED · origin/main xác minh đến 7ad746b. V7.2, P8. Khóa SQLite theo ti�
 ## TESTED · add batch rendering and episode backlog
 
 PUSHED · origin/main xác minh đến 00e7009. V7.1 nhập nhiều tệp, lưu bản thiết lập, chờ nội dung, xem và điều khiển lô, tải báo cáo. Chrome dựng 6 bản từ 5 kịch bản. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · reuse rendered shots across audio mixes
+
+PUSHED · origin/main xác minh đến fda9d40. V7.3 tách khóa âm thanh và hình, ghi tốc độ và kiểm tra bộ mã hóa thật. 129 bài đạt, 8 MP4 kiểm sửa cảnh. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

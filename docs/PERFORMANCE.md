@@ -14,3 +14,9 @@ Cùng máy, mỗi bài dùng thư mục cache riêng trống trước lần đ�
 | P5 · 124 | 191,917 s | 154,04 s | 13,12 s | 527 / 234 | 52/52 |
 
 Dùng node tests/film.js fixtures/knowledge/rain-journey.txt p5-cold2 720 wide journey02 124 với tên mới, rồi p5-warm2 cùng cache, tương tự water-garden.txt với p4-cold2, p4-warm2, garden02 và 126. Chạy node tests/check-long.js p4-cold2 p4-warm2 p5-cold2 p5-warm2. Kết quả đã kiểm ở data/v4/p4-cold, p4-warm, p5-cold và p5-warm. Mỗi cặp trùng SHA-256 MP4, không gọi fetch. Từng lần cold có 0 hit giọng, 0 hit cảnh và không dùng lại bản ghép.
+
+## Mã hóa và sửa cục bộ
+
+node doctor.js kiểm tra danh sách FFmpeg rồi thử H.264 NVENC trên 12 khung YUV 720p24. Có thể đặt STUDIO_ENCODER=cpu trước start.bat để luôn dùng libx264. RTX 3050 Laptop trên máy kiểm tra báo Required 13.1, Found 12.1, do đó kết quả là CPU. Không nâng driver. Chưa xác minh tốc độ hay chất lượng NVENC thành công. Khi mã hóa phần cứng lỗi giữa chừng, dựng lại bằng CPU với khóa cache khác cho cả phim. Khâu vẽ vẫn là Skia CPU. Trường encodedFps gồm cả vẽ và chờ ống truyền nên không dùng để so riêng bộ mã hóa.
+
+node tests/incremental.js tạo 8 bản thử mới trong đường dẫn OneDrive có dấu. Xem data/v4/Thử dựng JEZ3YV/report.json. 3 cảnh 540p24, fast, 197 khung, lần đầu 3,793 giây, lần sau 0,509 giây, trùng SHA-256. Thay câu giữa 1,107 giây, 2 cảnh và 2 câu giọng cũ. Trộn lại nhạc và âm lượng 0,67 giây, giữ 3 cảnh và giọng, làm mới bản ghép. Tắt phụ đề ghi trên hình vẫn giữ 3 giọng. Đổi tốc độ đọc hay chuyển sang tiếng Anh tạo lại cả 3 giọng và cảnh. Phá một đoạn MP4 cache, lần kế 1,06 giây, dựng lại đúng đoạn hỏng, khôi phục SHA-256 phim ban đầu. Đây là kết quả cho mẫu nhỏ trên máy thử.

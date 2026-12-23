@@ -2,7 +2,8 @@ import { execFileSync } from "node:child_process";
 import os from "node:os";
 import fs from "node:fs";
 import { voices, speech } from "./lib/audio.js";
-import { installed } from "./lib/voice-model.js";
+import { detectEncoder } from "./lib/production/encoder.js";
+import { installed, englishFiles } from "./lib/voice-model.js";
 export function diagnose() {
   let result = {
     node: process.version,
@@ -14,6 +15,7 @@ export function diagnose() {
     tts: installed() ? "Piper · 5 giọng Việt CPU + eSpeak NG" : "eSpeak NG",
     voices: voices.filter((v) => /\/(vi|en)/.test(v)),
     defaultMode: "local",
+    voicesInstalled: { vi: installed(), en: installed(englishFiles) },
     errors: [],
   };
   for (let tool of ["ffmpeg", "ffprobe"])
@@ -34,6 +36,12 @@ export function diagnose() {
         result.errors.push("Thiếu libx264 hoặc AAC");
     } catch {
       result.errors.push("Kiểm tra PATH cho " + tool);
+    }
+  if (!result.errors.length)
+    try {
+      result.encoder = detectEncoder();
+    } catch (e) {
+      result.errors.push(e.message);
     }
   for (let v of ["vi", "en-us"])
     try {

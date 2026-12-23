@@ -237,3 +237,7 @@ fixtures/knowledge/scope.txt, data/v4/scope-1/film.mp4, actual.jpg. 20,08 s, 720
 PASS trên Windows, node tests/isolated-browser.js batch-browser, data/v4/batch2.log, batch-report.json và batch-done.png. Chrome dựng 5 kịch bản thử thuộc 5 loạt, 5 bản VI ngang 960×540 và 1 bản EN dọc 540×960, 4,75–6,83 giây, loudness từ −16,4 đến −15,8 LUFS. Tổng dựng báo cáo 18,29 giây. Không fetch từ máy chủ. Kiểm tra bảng ở 390 px và desktop. Kiểm tra lại cảnh vịt từ MP4 của tập thử 001. Bản sửa nằm trong data/ui-yyD2kZ/data/69ac85d6-3b84-4f77-88e4-14c0f7448707/2.
 
 Cố ý trả 400 cho TXT rỗng, cách ly một đoạn quá dài, giữ một tập chờ, chặn đường ghi tập đầu bằng file trong thư mục thử. Sửa thông báo Windows ENOTDIR, các bản còn lại hoàn tất trước khi thử lại và thành công ở revision 2. Kiểm tra nhập lại không tạo bản trùng. Danh sách riêng 150 tiêu đề 15 loạt tạo 0 job. CSV UTF-8 thay cho XLSX, xem [hướng dẫn](PRODUCTION.md). Hồi quy 127/127.
+
+## P7, P9, P12 · kiểm tra thay đổi và sửa cache
+
+PASS 8 lần dựng và giải mã trong tests/incremental.js. Xem [số đo](PERFORMANCE.md) và bảng khung hình edit/motion-1.jpg với vịt, kiến, cá. Sửa một câu giữ 2/3 cảnh, trộn lại âm thanh giữ 3/3. Bản đầu giữ nguyên sau khi kiểm tra cache hỏng. Bộ kiểm thử 129/129 gồm mô phỏng thiếu dung lượng, thiếu FFmpeg hoặc codec, mô hình thiếu và sai mã kiểm tra. Máy thật thử NVENC thất bại do driver, libx264 làm việc. UNVERIFIED cho phần cứng mã hóa thành công.
