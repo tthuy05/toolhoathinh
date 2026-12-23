@@ -289,3 +289,7 @@ PUSHED · origin/main xác minh đến e8f685f. P14 001–030 kiểm 60 cảnh n
 ## TESTED · animate plant growth and earth processes
 
 PUSHED · origin/main xác minh đến b3c61a0. P14 031–060. Hướng kéo gầu theo lời, giữ tiến trình giữa cảnh. Đã đo lại P1. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · illustrate weather food and body changes
+
+PUSHED · origin/main xác minh đến f3611f5. P14 061–090 thêm sơ đồ thời tiết, thực phẩm và biểu hiện quan sát được. 145/145 đạt. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

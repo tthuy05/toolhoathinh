@@ -277,3 +277,9 @@ PASS 60/60 cộng dồn trên fixture hai câu. Xem data/v4/coverage/report-1-60
 ## P1 · dựng mới và kiểm cache
 
 Xem [mốc tốc độ](PERFORMANCE.md) và data/v4/p1-inspect.jpg trích H.264. A trao sách 6,3 s và đủ năm người theo kịch bản ở 18,5 s. B ao lúc 49 và 69,6 s. C hai mũi tên ngược chiều 6,5 s. D đối chiếu giọt và cá 66 và 135,7 s. Kiểm SHA-256 của cả 8 MP4 bằng data/v4/p1-check.mjs. PASS kỹ thuật. Bốn phim giữ cảnh sinh hoạt V3, bộ kiểm tra đối chiếu nghĩa bảo thủ vẫn cảnh báo 37,6 / 34,4 / 44,6 / 32,9 phần trăm đơn vị nguồn có đủ bằng chứng hình tự động. D giữ một câu hỏi mở bằng trích dẫn cảnh 61. Chưa tính các mẫu hồi quy cũ như phim vàng mới.
+
+## P14 · nhóm 07–09
+
+PASS 30/30 fixture hai câu theo data/v4/coverage/report-61-90.json. Sửa bộ phủ định nhầm “không khí”, tách đường vân khỏi nếp nhăn do ngâm nước. Với dầu ăn dùng cả bước lắc và bước để yên để kiểm chuyển trạng thái thay vì hai mô tả tĩnh. Các cảnh cơ thể chỉ thể hiện hiện tượng, không suy luận chẩn đoán hoặc giải thích nguyên nhân chưa rõ.
+
+Phim phụ data/v4/change-1/film.mp4 và actual.jpg cho thấy sương lớn dần lúc 1,1–4,5 s, chớp và sóng âm 9,2–12,1 s, bột nở 14,5–17,9 s, mặt cắt táo đổi màu 20,1–22,1 s. 145/145. Đối chiếu loại cảnh và hành động 22 bản dựng của G01–15, P1, P4, P5 bằng data/v4/diff.mjs không thay đổi.
