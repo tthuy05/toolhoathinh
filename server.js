@@ -5,6 +5,7 @@ import {
 } from "./lib/production/queue.js";
 import { setupProduction } from "./lib/production/batch.js";
 import express from "express";
+import { build, version, limits, localFile } from "./lib/production/desktop.js";
 import {
   cachePlan,
   cleanCache,
@@ -47,6 +48,11 @@ import { z } from "zod";
 const port = Number(process.env.STUDIO_PORT || 4173),
   host = "127.0.0.1:" + port,
   app = express();
+if (!Number.isInteger(port) || port < 1024 || port > 65535)
+  throw Error("STUDIO_PORT 1024–65535");
+app.disable("x-powered-by");
+checkDirectory("data");
+checkDirectory("data/assets");
 fs.mkdirSync("data/assets", { recursive: true });
 const { db, save, checkpoint } = openStore("data/studio.db", catalog);
 const lease = ownerLease(db);
@@ -74,6 +80,8 @@ const queue = productionQueue({
   cancel: (j) => guard.revoke(j.id),
   run: async (j, flag, progress) => {
     let dir = root(j);
+    checkDirectory(dir);
+    checkDirectory(out(j));
     fs.mkdirSync(out(j), { recursive: true });
     let p = permissions.get(j.id);
     if (p) {
@@ -142,6 +150,7 @@ app.use((req, res, next) => {
   });
   next();
 });
+app.use(limits());
 app.use("/api/production", express.json({ limit: "30mb" }));
 app.use(express.json({ limit: "2mb" }), express.static("web"));
 setupProduction(app, { db, jobs, queue });
@@ -194,7 +203,9 @@ app.get("/viet/:index/:view", async (req, res) => {
 });
 app.get("/api/config", (req, res) =>
   res.json({
-    knowledgeVersion: 3,
+    knowledgeVersion: 8,
+    version,
+    build,
     sourceVersion: 1,
     catalog,
     piper: installed(),
@@ -233,7 +244,7 @@ app.get("/api/config", (req, res) =>
         ),
       )
       .concat(
-        ["A", "B", "C"].map((x) =>
+        ["A", "B", "C", "ants", "rainbow", "pulley", "eclipse"].map((x) =>
           fs.readFileSync(
             path.join(import.meta.dirname, "fixtures/knowledge", x + ".txt"),
             "utf8",
@@ -253,7 +264,7 @@ app.post("/api/import", express.raw({ limit: "6mb" }), async (req, res) => {
 });
 app.get("/image/:id", (req, res) => {
   if (!/^[a-f0-9]{64}$/.test(req.params.id)) return res.sendStatus(404);
-  res.sendFile(path.resolve("data/assets", req.params.id + ".png"));
+  res.sendFile(localFile("data/assets", req.params.id + ".png"));
 });
 app.post("/api/voice", async (req, res) => {
   const input = z
@@ -367,7 +378,7 @@ app.get("/preview/:id/:index", (req, res) => {
     n = req.params.index;
   if (!/^\d{1,3}$/.test(n) || !running(j) || +n >= j.progress.index - 1)
     return res.sendStatus(404);
-  res.sendFile(path.resolve(out(j), n + ".jpg"));
+  res.sendFile(localFile(root(j), String(j.rev), n + ".jpg"));
 });
 app.post("/api/provider/key", (req, res) => res.json(guard.change(req.body)));
 app.post("/api/provider/on", (req, res) => res.json(guard.enable()));
@@ -615,7 +626,7 @@ app.get("/file/:id/:rev/:name", (req, res) => {
     )
   )
     return res.sendStatus(404);
-  res.sendFile(path.resolve(root(j), rev, name));
+  res.sendFile(localFile(root(j), rev, name));
 });
 app.use((e, req, res, next) =>
   res.status(400).json({
@@ -627,7 +638,7 @@ app.use((e, req, res, next) =>
           : e.message.slice(0, 280),
   }),
 );
-app.listen(port, "127.0.0.1", () => {
-  console.log("http://" + host);
+export const server = app.listen(port, "127.0.0.1", () => {
   queue.recover();
+  console.log("http://" + host);
 });

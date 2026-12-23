@@ -289,6 +289,10 @@ function create() {
         "Trao sách · V3",
         "Từ vườn đến ao · V3",
         "Hướng chuyển động · V3",
+        "Đường đi của kiến",
+        "Cầu vồng",
+        "Ròng rọc",
+        "Nhật thực",
       ],
       "",
       "",
@@ -628,7 +632,10 @@ function create() {
   $("[name=sample]").onchange = (e) => {
     let n = e.target.selectedIndex;
     if (n) {
-      if (!config.examples[n - 1]) return notify("Máy chủ chưa có mẫu V3.");
+      if (!config.examples[n - 1])
+        return notify(
+          "Máy chủ chưa có mẫu này. Chạy lại start.bat sau khi cập nhật.",
+        );
       form.originalScript = undefined;
       $("#script").value = config.examples[n - 1];
       script.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1131,7 +1138,9 @@ async function view(id) {
     on(a, () => {
       if (
         a !== "delete" ||
-        confirm("Xác nhận " + $("#" + a).textContent.toLowerCase() + "?")
+        confirm(
+          "Xóa dự án và tất cả bản xuất trong thư mục dự án này? Thao tác không thể hoàn tác.",
+        )
       )
         return a === "folder" ? api(path + "/folder", {}) : action(a);
     });
@@ -1431,7 +1440,33 @@ async function settings() {
   on("replace-key", () => changeKey(false));
   on("forget-key", () => changeKey(true));
   on("stop", () => toggle(false));
-  $("#doctor").textContent = JSON.stringify(await api("doctor"), null, 2);
+  const diagnostic = await api("doctor");
+  const panel = $("#doctor");
+  if (!panel) return;
+  panel.textContent = JSON.stringify(diagnostic, null, 2);
+  const guide = document.createElement("section");
+  guide.className = "panel";
+  guide.innerHTML =
+    "<h2>Mây Studio · " +
+    esc(config.version) +
+    "</h2><p>" +
+    esc(location.origin) +
+    " · " +
+    esc(diagnostic.freeGB) +
+    " GB trống · " +
+    esc(diagnostic.encoder?.name || "Kiểm tra FFmpeg") +
+    "</p><p>" +
+    esc(diagnostic.encoder?.reason || diagnostic.errors.join(" · ")) +
+    "</p><p>Quang Huy · " +
+    (diagnostic.voicesInstalled.vi
+      ? "Đã cài"
+      : "Chưa cài · npm.cmd run voices:install") +
+    "<br>Bryce · " +
+    (diagnostic.voicesInstalled.en
+      ? "Đã cài"
+      : "Chưa cài · npm.cmd run voices:install:en") +
+    "</p><details><summary>Hướng dẫn nhanh</summary><p>Vào Tạo video, nhập TXT hoặc chọn mẫu Ròng rọc. Kiểm tra ngôn ngữ, khung hình và bấm Tạo video. Chọn Local để dùng giọng đã cài mà không gửi lời kể ra ngoài.</p><p>Trong Hàng loạt, chọn nhiều tệp cùng lúc. Khi mở lại bằng start.bat, các bản đang làm sẽ tiếp tục sau khi kiểm tra. Vào Dự án để thử lại, mở thư mục kết quả hoặc xem trước khi dọn bộ nhớ đệm.</p></details>";
+  panel.closest(".grid").before(guide);
 }
 async function library() {
   const { items } = await api("library");

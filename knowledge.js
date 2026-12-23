@@ -18,8 +18,9 @@ const o = settings.parse({
     portrait: aspect === "vertical",
   }),
   board = plan(o);
-const out =
+const base =
   "data/samples/v3-" + name.toLowerCase() + "-" + height + "-" + aspect;
+const out = fs.existsSync(base) ? base + "-" + Date.now() : base;
 const planMs = performance.now() - started;
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(

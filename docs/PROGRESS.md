@@ -265,3 +265,7 @@ PUSHED · origin/main xác minh đến fda9d40. V7.3 tách khóa âm thanh và h
 ## TESTED · protect active files during cache cleanup
 
 PUSHED · origin/main xác minh đến e6ed4f8. Dọn có xác nhận từng dự án theo tuổi và dung lượng. Ghim và bảo vệ lần dựng gần nhất. Giữ lịch sử API. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · check studio version on windows startup
+
+PUSHED · origin/main xác minh đến 35c74b1. V7.4 start.bat nhận diện phiên bản, chẩn đoán, mẫu mới, kiểm tệp và giới hạn gọi local. Hồi quy V2 qua Chrome. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

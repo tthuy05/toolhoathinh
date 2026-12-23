@@ -1,4 +1,4 @@
-# Mây Studio · Auto 2D Animation Studio
+# Mây Studio 8.0 · Hoạt hình 2D
 
 Tạo phim minh họa từ kịch bản tiếng Việt hoặc tiếng Anh trên Windows. Ứng dụng chạy trên máy, dùng CPU và mở trong trình duyệt.
 
@@ -6,27 +6,30 @@ Tạo phim minh họa từ kịch bản tiếng Việt hoặc tiếng Anh trên 
 
 Máy thử dùng Windows, Node.js 24.20.0 kèm npm, FFmpeg và ffprobe 9.0.2 có libx264 và AAC trong PATH. Cài Node.js 24 LTS và FFmpeg nếu thiếu. Không cần Python, Godot, GPU hay tài khoản dịch vụ.
 
-Trong PowerShell tại thư mục dự án, chạy lần lượt
+Nhấp đúp **start.bat**. Nếu chưa cài thư viện, ứng dụng chạy setup.bat qua npm theo package-lock.json, cần mạng ở bước này. Trình cài không tự tải mô hình. Vào **Cài đặt** xem phiên bản, cổng, dung lượng, bộ mã hóa và giọng có sẵn. Nếu thiếu giọng và đồng ý tải về, chạy riêng lệnh tương ứng trong PowerShell ở thư mục này, sau đó tải lại trang.
 
-~~~powershell
-.\setup.bat
-.\doctor.bat
-.\start.bat
-~~~
+- Tiếng Việt, gồm Quang Huy, khoảng 77 MB · `npm.cmd run voices:install`
+- Tiếng Anh Mỹ, Bryce, khoảng 64 MB · `npm.cmd run voices:install:en`
 
-Lần đầu cần mạng để npm cài gói theo package-lock.json và tải mô hình Piper tiếng Việt khoảng 77 MB. Những lần sau chỉ cần nhấp đúp start.bat. Mở [Mây Studio](http://127.0.0.1:4173) nếu trình duyệt chưa tự mở. Để đổi cổng, đặt $env:STUDIO_PORT='4180' trước khi chạy. Chỉ chạy một máy chủ cho cùng thư mục data. Ctrl+C ở cửa sổ chạy máy chủ để dừng. Đóng tab vẫn tiếp tục dựng.
+Chạy `.\doctor.bat` để kiểm tra ngoài giao diện. Sau khi cài, Local dùng được ngoại tuyến. Mở [Mây Studio](http://127.0.0.1:4173) nếu trình duyệt chưa tự mở. Để đổi cổng, đặt $env:STUDIO_PORT='4180' trước khi chạy. Chỉ chạy một máy chủ cho cùng thư mục data. Ctrl+C ở cửa sổ chạy máy chủ để dừng. Đóng tab vẫn tiếp tục dựng.
 
-## Tạo video kiến thức V3
+## Tạo video kiến thức
 
 1. Chọn **Tạo video**. Dự án mới dùng **Video kiến thức · một giọng nam**. Mở một bản nháp đã lưu có thể khôi phục chế độ khác.
-2. Dán nội dung hoặc bấm **Nhập tệp** để chọn TXT, MD hay DOCX. Có thể chọn **Từ vườn đến ao · V3** để thử. Viết câu tự nhiên, dùng dòng trống để chuyển chương. Không cần gắn thẻ nhân vật.
+2. Dán nội dung hoặc bấm **Nhập tệp** để chọn TXT, MD hay DOCX. Có thể chọn **Ròng rọc** để thử. Viết câu tự nhiên, dùng dòng trống để chuyển chương. Không cần gắn thẻ nhân vật.
 3. Giọng mặc định là **Quang Huy**, Piper tiếng Việt `vi-piper-2`, cao độ 50. Bấm **Nghe thử**, chỉnh tốc độ, âm lượng, phụ đề và tỷ lệ dọc nếu muốn. **Lưu mặc định** lưu thiết lập trên trình duyệt. **Nhân bản** giữ giọng, tốc độ, âm lượng và nhận diện nhân vật cùng tên trong loạt phim.
 4. Bấm **Tạo video** một lần. Xem tiến độ, phát phim, tải MP4 hoặc SRT. Tắt phụ đề sẽ bỏ chữ ghi trực tiếp lên hình, vẫn giữ tệp SRT riêng. Mở **Kiểm tra chất lượng** để xem ảnh từng cảnh và cảnh báo. Trình sửa phân cảnh cho phép thay góc máy, hướng nhìn, tâm trạng, ánh sáng và thời gian giữ hình.
 5. Khi muốn dựng lại, chọn **Sửa kịch bản** hoặc **Dựng lại**. Ứng dụng lưu phiên bản, dùng lại các cảnh không đổi. Xóa cache sẽ khiến lần dựng sau cần tính lại.
 
-V3 đọc cả phần lời trong ngoặc kép bằng giọng kể, không đổi lời thoại thành lời gián tiếp. Chữ và dấu trong nguồn được giữ làm phụ đề. Bản phát âm riêng mở rộng một số đơn vị và chữ viết tắt. Các vai minh họa giữ nét mặt, không nhép theo người kể. Chọn **Nâng cao · hội thoại** để dùng nhiều giọng và khẩu hình âm vị như trước.
+Ứng dụng đọc cả phần lời trong ngoặc kép bằng giọng kể, không đổi lời thoại thành lời gián tiếp. Chữ và dấu trong nguồn được giữ làm phụ đề. Bản phát âm riêng mở rộng một số đơn vị và chữ viết tắt. Các vai minh họa giữ nét mặt, không nhép theo người kể. Chọn **Nâng cao · hội thoại** để dùng nhiều giọng và khẩu hình âm vị như trước.
 
-Chế độ local dùng mô hình và hình vẽ trên máy. Ollama và OpenAI là tùy chọn trong phần nâng cao. Với V3, mô hình chỉ được gợi ý khung hình, các đối tượng và hướng mũi tên do bộ quy tắc xác định. V3 hỗ trợ đến sáu vai trong khung, phù hợp nhất với chủ đề làng quê, cây trồng, nước, sinh hoạt và đồ vật trong thư viện. Nếu thiếu minh họa, công cụ có thể dùng thẻ trích đoạn hoặc tư thế nghỉ và báo lý do.
+Chế độ local dùng mô hình và hình vẽ trên máy. Ollama và OpenAI là tùy chọn trong phần nâng cao. Mô hình chỉ được chọn trong các gợi ý hợp lệ của từng cảnh. Bộ quy tắc xác định hướng mũi tên. Chế độ kiến thức hỗ trợ đến sáu vai trong khung, phù hợp nhất với chủ đề làng quê, cây trồng, nước, sinh hoạt và đồ vật trong thư viện. Nếu thiếu minh họa, công cụ có thể dùng thẻ trích đoạn hoặc tư thế nghỉ và báo lý do.
+
+### Hai ngôn ngữ và nhiều tập
+
+Chọn tiếng Việt hoặc tiếng Anh theo văn bản. Có thể nhập bản tiếng Anh đi kèm để dựng nhiều phiên bản chung cảnh với nhịp đọc riêng. Kiểm tra ghép đoạn và từ điển phát âm trước khi dựng nếu cần. Ứng dụng không tự dịch khi thiếu bản lời.
+
+Trong **Hàng loạt**, nhập nhiều tệp như 001.vi.txt và 001.en.txt, kiểm tra thiết lập rồi chọn **Tạo tất cả**. Xem [hướng dẫn CSV, lưu cấu hình và thử lại](docs/PRODUCTION.md). Trong **Dự án**, chọn **Bộ nhớ đệm** để ghim hoặc xem trước tệp có thể dọn. Mặc định giữ tệp lần dựng gần nhất. Giữ tác vụ ở trạng thái tạm dừng nếu muốn tiếp tục sau. Không tắt máy để chờ xuất phim. Mở lại start.bat để kiểm tra và tiếp tục sau sự cố.
 
 ### Tự dựng mẫu và đối chiếu kết quả
 
@@ -40,7 +43,7 @@ node knowledge.js DEBCA 720
 node tests/qa-knowledge.js
 ~~~
 
-Thư mục `data/samples/v3-b-720-wide` chứa phim B, `film.srt`, `storyboard.json`, `timeline.json`, `quality.json`, `frames.jpg` và `benchmark.json`. Kiểm tra riêng mẫu B bằng `node tests/qa-knowledge.js b-720-wide`. Tệp `acceptance.json` ghi kết quả kiểm tra độc lập. Xem [số đo, nguồn và giới hạn V3](docs/QA_V3.md).
+Nếu đã có bản xuất, knowledge.js tạo thư mục có hậu tố thời gian. Lệnh kiểm tra V3 mặc định đọc các bản ban đầu. Thư mục `data/samples/v3-b-720-wide` chứa phim B, `film.srt`, `storyboard.json`, `timeline.json`, `quality.json`, `frames.jpg` và `benchmark.json`. Kiểm tra riêng mẫu B bằng `node tests/qa-knowledge.js b-720-wide`. Tệp `acceptance.json` ghi kết quả kiểm tra độc lập. Xem [số đo, nguồn và giới hạn V3](docs/QA_V3.md).
 
 ## Giọng Việt và khẩu hình trong chế độ hội thoại
 
@@ -91,7 +94,7 @@ Ví dụ
 
 - Local là mặc định. Piper và eSpeak NG tổng hợp âm thanh trên máy. Không gửi nội dung ra dịch vụ ở chế độ này. Thử giọng trước, chọn ngôn ngữ rõ ràng nếu văn bản không dấu.
 - Ollama là tùy chọn. Dùng model đã cài cục bộ trên 127.0.0.1:11434. Nếu lỗi, ứng dụng dùng quy tắc.
-- OpenAI mặc định tắt. Backend chỉ đọc OPENAI_API_KEY từ môi trường lúc chạy. Không điền khóa vào mã, kịch bản hoặc file dự án. Để dùng, bật quyền trong Cài đặt, chọn Hybrid hoặc OpenAI, nhập model, giá trên một triệu token, ngày giá, ngân sách USD và giới hạn lượt, token rồi cho phép riêng lần dựng. Hybrid chỉ gửi cảnh có độ tin cậy thấp. OpenAI gửi từng cảnh để chọn chỉ dẫn minh họa. Chi phí hiển thị là ước tính. Tắt quyền sẽ chặn lượt mới, lượt đã gửi có thể tính phí. Dựng lại dùng phân cảnh hiện có, không tự gọi trả phí. Không hỗ trợ cloud TTS, ảnh hoặc video.
+- OpenAI mặc định tắt. Máy chủ nhận OPENAI_API_KEY từ môi trường lúc chạy hoặc khóa phiên tạm trong Cài đặt. Không điền khóa vào mã, kịch bản hoặc file dự án. Để dùng, bật quyền trong Cài đặt, chọn Hybrid hoặc OpenAI, nhập model, giá trên một triệu token, ngày giá, ngân sách USD và giới hạn lượt, token rồi cho phép riêng lần dựng. Hybrid chỉ gửi cảnh có độ tin cậy thấp. OpenAI gửi từng cảnh để chọn chỉ dẫn minh họa. Chi phí hiển thị là ước tính. Tắt quyền sẽ chặn lượt mới, lượt đã gửi có thể tính phí. Dựng lại dùng phân cảnh hiện có, không tự gọi trả phí. Không hỗ trợ cloud TTS, ảnh hoặc video.
 - Dữ liệu dự án, bản nháp trình duyệt và SQLite lưu cục bộ dưới dạng đọc được. Thư mục làm việc này nằm trong OneDrive. Windows có thể đồng bộ các tệp theo cấu hình của bạn. Với kịch bản riêng tư, đặt cả thư mục ứng dụng ngoài vùng đồng bộ trước khi dùng. Chỉ dùng trên máy cá nhân tin cậy, tránh chia sẻ cổng qua proxy.
 - Giới hạn 30.000 ký tự, 400 cảnh, 30 phút đầu ra, một tác vụ dựng tại một thời điểm. V2 có 20 danh tính cho một loạt phim, tối đa bốn vai cùng cảnh. Bộ dựng cũ cho phép 50 vai, tối đa hai vai cùng cảnh. Chưa kiểm chứng sát ngưỡng 30 phút. Quy tắc có thể nhận nhầm vai. Giọng tổng hợp có thể đọc sai chữ viết tắt và tên riêng. V2 ghép các âm vị có dáng môi gần nhau vào cùng một hình miệng. Bộ dựng cũ dùng biên độ.
 

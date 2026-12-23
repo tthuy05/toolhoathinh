@@ -11,6 +11,7 @@ for (let dir of [
   "lib/v2",
   "lib/knowledge",
   "lib/science",
+  "lib/production",
   "tests",
 ])
   for (let f of fs.readdirSync(dir).filter((x) => x.endsWith(".js")))

@@ -245,3 +245,9 @@ PASS 8 lần dựng và giải mã trong tests/incremental.js. Xem [số đo](PE
 ## P9 · dọn bộ nhớ đệm
 
 PASS 131/131. Kiểm tra thời hạn, giữ dung lượng đích, ghim, chặn xóa khi tác vụ đang chạy hoặc tạm dừng, thay tệp sau khi xem trước, thư mục junction Windows và tệp lạ. Ghi cache tạm trước khi đổi tên. Chrome trên DB thử data/ui-scoEbj dựng hai phiên bản, ghim rồi bỏ ghim, xác nhận không dọn tệp đang tham chiếu, bỏ chọn bảo vệ và xác nhận dọn trong dữ liệu thử. Còn nguyên lịch sử API mô phỏng và phim của lần đầu. Xem data/v4/storageChrome.log. Không xóa dữ liệu của người dùng.
+
+## V7.4 · Windows và giao diện
+
+PASS 133/133 và build 1467 tệp thư viện. node tests/desktop-browser.js mở launch.js với cơ sở dữ liệu thử, chạy lại start.bat trên Windows, kiểm tra phiên bản mã nguồn, dùng lại đúng cổng thử, từ chối POST sai Origin hoặc thiếu X-Studio. Chrome ở 390 và 1320 px không tràn ngang, xem được chẩn đoán và chọn mẫu ròng rọc. Xem data/v4/desk2.log và desktop-390.png. Chưa thử cài lại npm từ thư mục trống. Gỡ bước tự tải giọng trong setup.bat.
+
+node tests/viet-browser.js PASS trên Windows Chrome. Xem thư viện, nghe Piper, dựng và phát hội thoại, xem khẩu hình và tiến lùi 1/24 giây, sửa hướng nhìn giữ một cảnh, thử giọng cố định theo nhân vật, nhập storyboard và tạo tập tiếp theo. Log data/v4/v2browser.log. knowledge.js giữ lại bản mẫu V3 có sẵn.
