@@ -1,3 +1,4 @@
+import { production } from "./production.js";
 import { mountLexicon } from "./lexicon.js";
 import { mountVariants, variantLinks } from "./variants.js";
 import { attachInspector } from "./lips.js";
@@ -833,6 +834,7 @@ async function projects() {
   let list = await api("jobs");
   main.innerHTML =
     '<div class="row between"><h1>Dự án</h1>' +
+    link("#production", "Tạo hàng loạt") +
     link("#new", "＋ Tạo video mới", "primary") +
     '</div><div class="row"><input id="search" placeholder="Tìm dự án">' +
     select(
@@ -1562,6 +1564,8 @@ function route() {
   );
   scrollTo(0, 0);
   if (page === "job" && /^[a-f0-9-]{36}$/.test(id)) return view(id);
+  if (page === "production")
+    return production({ $, api, esc, name, main, notify, languageOf, id });
   if (page === "assets") return library();
   if (page === "projects") return projects();
   if (page === "settings") return settings();

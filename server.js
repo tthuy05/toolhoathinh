@@ -3,6 +3,7 @@ import {
   running,
   ownerLease,
 } from "./lib/production/queue.js";
+import { setupProduction } from "./lib/production/batch.js";
 import express from "express";
 import { libraryEntries, thumbnail } from "./lib/science/catalog.js";
 import fs from "node:fs";
@@ -136,7 +137,9 @@ app.use((req, res, next) => {
   });
   next();
 });
+app.use("/api/production", express.json({ limit: "30mb" }));
 app.use(express.json({ limit: "2mb" }), express.static("web"));
+setupProduction(app, { db, jobs, queue });
 for (const mod of ["language", "speech"])
   app.get("/source/" + mod + ".js", (req, res) =>
     res.sendFile(

@@ -481,3 +481,17 @@ hr {
 #source-lines {max-height:380px;overflow:auto;overflow-wrap:anywhere}
 #source-lines article {border-top:1px solid #8884;margin-top:12px;padding:10px 0}
 #source-lines p {white-space:pre-wrap;margin:5px 0}
+.production .panel,.production article>div{min-width:0;overflow-wrap:anywhere}
+.production .panel h2{margin-top:0}
+.production details{padding:12px 0}
+.production textarea{min-height:125px;font-size:15px}
+.production #episodes{overflow:auto;max-height:305px}
+.production #episodes button{display:flex;align-items:center;gap:12px;justify-content:space-between;width:100%;border:none;border-radius:6px;text-align:left;padding:11px;font-size:14px}
+.production #episodes button[aria-pressed=true]{background:#f0edff;color:#5038bb}
+.production #episodes small{white-space:nowrap}
+.production article{display:grid;grid-template-columns:2fr 1fr 1.25fr;gap:16px;align-items:center;border-bottom:1px solid #e4e8f4;padding:13px 0}
+.production article small{display:block}
+.production .job-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.production .job-tools button{padding:4px 9px}
+.production progress{max-width:100%}
+@media(max-width:760px){.production article{grid-template-columns:1fr;gap:6px}.production .panel{padding:15px}}

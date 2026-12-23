@@ -12,6 +12,7 @@ console.log("Test data", cwd);
 fs.cpSync("web", path.join(cwd, "web"), { recursive: true });
 const env = {
   ...process.env,
+  STUDIO_TEST_CWD: cwd,
   OPENAI_API_KEY: "",
   STUDIO_MOCK_PROVIDER: test === "provider-browser" ? "1" : "0",
   STUDIO_PORT: process.env.STUDIO_TEST_PORT || "4188",

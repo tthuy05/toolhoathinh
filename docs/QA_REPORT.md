@@ -231,3 +231,9 @@ fixtures/knowledge/scope.txt, data/v4/scope-1/film.mp4, actual.jpg. 20,08 s, 720
 - `node --test tests/queue.test.js` đạt 3/3. Một bộ điều phối cho mỗi kho SQLite. Kiểm tra tiến trình đang sở hữu trước khi tiếp quản, heartbeat 5 giây. Bảo toàn thứ tự, phiên bản, trạng thái dừng, sự kiện theo lần chạy, chỉ ghi 100% khi đủ tệp. Đối chiếu kích thước và SHA256 MP4 có thông tin QA. File tạm có mã riêng theo lượt.
 - `node tests/restart.js --knowledge` chạy với từng cờ `--tts`, `--shot`, `--mux`. Đã ngắt ba máy chủ thử riêng tại Tổng hợp âm thanh, Dựng hình, Ghép và kiểm tra. SQLite ghi gián đoạn và đúng hai lần chạy cho mỗi video, kết thúc chỉ một bản xuất, dùng lại lần lượt 1, 1 và 3 cảnh. Hàng đợi tiếp tục chạy thoại, hủy và kiểm tra origin đạt. Nhật ký `data/v4/recovery-*.log`. Không tắt các phiên người dùng.
 - Khi tạm dừng hoặc hủy, công đoạn đồng bộ đang chạy có thể cần hoàn tất trước khi nhận cờ dừng. Hàng đợi không khởi động tác vụ tiếp theo trong thời gian này. Khi mở lại chỉ khôi phục cục bộ, không cấp lại quyền API.
+
+## V7.1 · P6 · lô ngoại tuyến
+
+PASS trên Windows, node tests/isolated-browser.js batch-browser, data/v4/batch2.log, batch-report.json và batch-done.png. Chrome dựng 5 kịch bản thử thuộc 5 loạt, 5 bản VI ngang 960×540 và 1 bản EN dọc 540×960, 4,75–6,83 giây, loudness từ −16,4 đến −15,8 LUFS. Tổng dựng báo cáo 18,29 giây. Không fetch từ máy chủ. Kiểm tra bảng ở 390 px và desktop. Kiểm tra lại cảnh vịt từ MP4 của tập thử 001. Bản sửa nằm trong data/ui-yyD2kZ/data/69ac85d6-3b84-4f77-88e4-14c0f7448707/2.
+
+Cố ý trả 400 cho TXT rỗng, cách ly một đoạn quá dài, giữ một tập chờ, chặn đường ghi tập đầu bằng file trong thư mục thử. Sửa thông báo Windows ENOTDIR, các bản còn lại hoàn tất trước khi thử lại và thành công ở revision 2. Kiểm tra nhập lại không tạo bản trùng. Danh sách riêng 150 tiêu đề 15 loạt tạo 0 job. CSV UTF-8 thay cho XLSX, xem [hướng dẫn](PRODUCTION.md). Hồi quy 127/127.

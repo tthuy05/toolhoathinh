@@ -253,3 +253,7 @@ PUSHED · origin/main xác minh đến 6e0c3c7. Từ điển phát âm theo ngô
 ## TESTED · persist queue stages and recover interrupted renders
 
 PUSHED · origin/main xác minh đến 7ad746b. V7.2, P8. Khóa SQLite theo tiến trình, lưu vị trí và giai đoạn, tạm dừng và hủy chờ worker xác nhận. Ba thử nghiệm ngắt máy chủ Windows đều khôi phục đúng một bản và chạy tiếp tác vụ khác. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · add batch rendering and episode backlog
+
+PUSHED · origin/main xác minh đến 00e7009. V7.1 nhập nhiều tệp, lưu bản thiết lập, chờ nội dung, xem và điều khiển lô, tải báo cáo. Chrome dựng 6 bản từ 5 kịch bản. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
