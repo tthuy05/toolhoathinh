@@ -2,6 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parse } from "./chapters.js";
 const cases = [
+  ["oxidize", "Sắt dần có gỉ.", "Iron rusts.", "Sắt chưa gỉ."],
+  [
+    "windRotor",
+    "Cánh của cối xay gió xoay chậm.",
+    "The windmill turns.",
+    "Cối xay gió không quay.",
+  ],
+  [
+    "latex",
+    "Chén hứng mủ từ cây cao su.",
+    "Latex drips into a cup.",
+    "Mủ cao su chưa chảy.",
+  ],
   [
     "condense",
     "Trên lá có sương mai.",

@@ -293,3 +293,7 @@ PUSHED · origin/main xác minh đến b3c61a0. P14 031–060. Hướng kéo g�
 ## TESTED · illustrate weather food and body changes
 
 PUSHED · origin/main xác minh đến f3611f5. P14 061–090 thêm sơ đồ thời tiết, thực phẩm và biểu hiện quan sát được. 145/145 đạt. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · animate machines and manufacturing steps
+
+PUSHED · origin/main xác minh đến 980c43b. P14 091–120 đạt 30/30. Xác minh guồng nước, thang máy và xe đạp trên MP4, 148 bài kiểm thử đạt. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

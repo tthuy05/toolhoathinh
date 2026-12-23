@@ -283,3 +283,7 @@ Xem [mốc tốc độ](PERFORMANCE.md) và data/v4/p1-inspect.jpg trích H.264.
 PASS 30/30 fixture hai câu theo data/v4/coverage/report-61-90.json. Sửa bộ phủ định nhầm “không khí”, tách đường vân khỏi nếp nhăn do ngâm nước. Với dầu ăn dùng cả bước lắc và bước để yên để kiểm chuyển trạng thái thay vì hai mô tả tĩnh. Các cảnh cơ thể chỉ thể hiện hiện tượng, không suy luận chẩn đoán hoặc giải thích nguyên nhân chưa rõ.
 
 Phim phụ data/v4/change-1/film.mp4 và actual.jpg cho thấy sương lớn dần lúc 1,1–4,5 s, chớp và sóng âm 9,2–12,1 s, bột nở 14,5–17,9 s, mặt cắt táo đổi màu 20,1–22,1 s. 145/145. Đối chiếu loại cảnh và hành động 22 bản dựng của G01–15, P1, P4, P5 bằng data/v4/diff.mjs không thay đổi.
+
+## P14 · nhóm 10–12
+
+30/30 kịch bản hai câu trong data/v4/coverage/report-91-120.json. Tách âm tiết sô-cô-la khỏi danh xưng nhân vật. Phim data/v4/workshop-1/film.mp4 dài 26,208 s, 629 hình, AAC 48 kHz, lệch 0 ms. Kiểm actual.jpg trích MP4 thấy bánh guồng trong dòng chảy lúc 4,1–7 s, cabin lên và đối trọng xuống lúc 9,7–12,5 s, xe lăn trên đường 15,6–18,1 s và hai công đoạn hứng mủ, dệt sợi lúc 21,1–24 s. 148/148, data/v4/diff.mjs không phát hiện đổi loại cảnh hoặc hành động ở 22 bản trước.
