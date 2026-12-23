@@ -946,9 +946,10 @@ async function view(id) {
           button("rename", "Đổi tên") +
           button(
             "clean",
-            "Xóa cache (" +
+            "Bộ nhớ đệm · " +
               (j.cacheBytes / 1e6).toFixed(1) +
-              " MB) và lịch sử API",
+              " MB" +
+              (j.cachePinned ? " · đã ghim" : ""),
           ) +
           button("delete", "Xóa dự án", "danger") +
           "</div>") +
@@ -1126,22 +1127,45 @@ async function view(id) {
     if (a === "delete") location.hash = "projects";
     else view(id);
   }
-  for (let a of [
-    "folder",
-    "pause",
-    "resume",
-    "cancel",
-    "retry",
-    "delete",
-    "clean",
-  ])
+  for (let a of ["folder", "pause", "resume", "cancel", "retry", "delete"])
     on(a, () => {
       if (
-        !["delete", "clean"].includes(a) ||
+        a !== "delete" ||
         confirm("Xác nhận " + $("#" + a).textContent.toLowerCase() + "?")
       )
         return a === "folder" ? api(path + "/folder", {}) : action(a);
     });
+  on("clean", () => {
+    const panel = document.createElement("section");
+    panel.className = "panel";
+    panel.innerHTML =
+      "<h2>Bộ nhớ đệm của dự án</h2><p>Chỉ dọn tệp dựng có thể tạo lại. Video đã xuất, dự án, giọng và lịch sử API được giữ nguyên.</p>" +
+      button("pin-cache", j.cachePinned ? "Bỏ ghim" : "Ghim bộ nhớ đệm") +
+      (j.cachePinned
+        ? "<p>Đã ghim toàn bộ tệp dựng của dự án này.</p>"
+        : '<div class="row"><label>Số ngày chưa dùng tối thiểu<input id="cache-days" type="number" min="0" max="3650" value="7"></label><label>Giữ khoảng bao nhiêu MB<input id="cache-mb" type="number" min="0" max="99999" value="0"></label></div><label><input type="checkbox" id="cache-keep" checked> Bảo vệ bộ nhớ đệm của lần dựng gần nhất</label><p>' +
+          button("plan-cache", "Xem trước") +
+          '</p><div id="cache-result" aria-live="polite"></div>');
+    $("#result").replaceChildren(panel);
+    on("pin-cache", () => action("cache-pin", { pin: !j.cachePinned }));
+    panel.oninput = () => $("#cache-result").replaceChildren();
+    on("plan-cache", async () => {
+      const opts = {
+        days: $("#cache-days").valueAsNumber,
+        mb: $("#cache-mb").valueAsNumber,
+        keep: $("#cache-keep").checked,
+      };
+      const { count, bytes, token } = await api(path + "/cache-plan", opts);
+      const label =
+        "Dọn " + count + " tệp · " + (bytes / 1e6).toFixed(2) + " MB";
+      $("#cache-result").innerHTML = count
+        ? button("confirm-cache", label, "danger")
+        : "Không có tệp phù hợp.";
+      on("confirm-cache", () => {
+        if (confirm(label + "?")) return action("clean", { ...opts, token });
+      });
+    });
+  });
   on("rename", () => {
     let title = prompt("Tên dự án", j.o.title);
     if (title) return action("rename", { title });

@@ -241,3 +241,7 @@ Cố ý trả 400 cho TXT rỗng, cách ly một đoạn quá dài, giữ một 
 ## P7, P9, P12 · kiểm tra thay đổi và sửa cache
 
 PASS 8 lần dựng và giải mã trong tests/incremental.js. Xem [số đo](PERFORMANCE.md) và bảng khung hình edit/motion-1.jpg với vịt, kiến, cá. Sửa một câu giữ 2/3 cảnh, trộn lại âm thanh giữ 3/3. Bản đầu giữ nguyên sau khi kiểm tra cache hỏng. Bộ kiểm thử 129/129 gồm mô phỏng thiếu dung lượng, thiếu FFmpeg hoặc codec, mô hình thiếu và sai mã kiểm tra. Máy thật thử NVENC thất bại do driver, libx264 làm việc. UNVERIFIED cho phần cứng mã hóa thành công.
+
+## P9 · dọn bộ nhớ đệm
+
+PASS 131/131. Kiểm tra thời hạn, giữ dung lượng đích, ghim, chặn xóa khi tác vụ đang chạy hoặc tạm dừng, thay tệp sau khi xem trước, thư mục junction Windows và tệp lạ. Ghi cache tạm trước khi đổi tên. Chrome trên DB thử data/ui-scoEbj dựng hai phiên bản, ghim rồi bỏ ghim, xác nhận không dọn tệp đang tham chiếu, bỏ chọn bảo vệ và xác nhận dọn trong dữ liệu thử. Còn nguyên lịch sử API mô phỏng và phim của lần đầu. Xem data/v4/storageChrome.log. Không xóa dữ liệu của người dùng.

@@ -261,3 +261,7 @@ PUSHED · origin/main xác minh đến 00e7009. V7.1 nhập nhiều tệp, lưu 
 ## TESTED · reuse rendered shots across audio mixes
 
 PUSHED · origin/main xác minh đến fda9d40. V7.3 tách khóa âm thanh và hình, ghi tốc độ và kiểm tra bộ mã hóa thật. 129 bài đạt, 8 MP4 kiểm sửa cảnh. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · protect active files during cache cleanup
+
+PUSHED · origin/main xác minh đến e6ed4f8. Dọn có xác nhận từng dự án theo tuổi và dung lượng. Ghim và bảo vệ lần dựng gần nhất. Giữ lịch sử API. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

@@ -106,6 +106,28 @@ try {
   assert.ok((await page.request.get(dir + "film.mp4")).ok());
   assert.equal(job.board.shots[1].exhibit.id, "butterfly");
   assert.ok(!JSON.stringify(job).includes(fake));
+  await page.click("#clean");
+  await page.click("#pin-cache");
+  await page.waitForSelector("#clean:has-text('đã ghim')");
+  await page.click("#clean");
+  assert.equal(await page.locator("#plan-cache").count(), 0);
+  await page.click("#pin-cache");
+  await page.waitForSelector("#clean:not(:has-text('đã ghim'))");
+  await page.click("#clean");
+  await page.fill("#cache-days", "0");
+  await page.click("#plan-cache");
+  await page.waitForSelector("#cache-result:has-text('Không có')");
+  await page.uncheck("#cache-keep");
+  await page.click("#plan-cache");
+  page.once("dialog", (d) => d.accept());
+  await page.click("#confirm-cache");
+  await page.waitForSelector("#clean:has-text('0.0 MB')");
+  const cleaned = await (
+    await page.request.get(base + "/api/jobs/" + job.id)
+  ).json();
+  assert.equal(cleaned.cacheBytes, 0);
+  assert.deepEqual(cleaned.usage, next.usage);
+  assert.ok((await page.request.get(dir + "film.mp4")).ok());
   await page.goto(base + "/#settings");
   await Promise.all([
     page.waitForResponse((r) => r.url().endsWith("/provider/key") && r.ok()),

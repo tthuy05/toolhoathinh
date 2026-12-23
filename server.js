@@ -5,6 +5,11 @@ import {
 } from "./lib/production/queue.js";
 import { setupProduction } from "./lib/production/batch.js";
 import express from "express";
+import {
+  cachePlan,
+  cleanCache,
+  checkDirectory,
+} from "./lib/production/storage.js";
 import { libraryEntries, thumbnail } from "./lib/science/catalog.js";
 import fs from "node:fs";
 import path from "node:path";
@@ -354,15 +359,8 @@ app.get("/api/jobs", (req, res) =>
   ),
 );
 app.get("/api/jobs/:id", (req, res) => {
-  let j = job(req),
-    cache = root(j) + "/cache";
-  let bytes =
-    running(j) || !fs.existsSync(cache)
-      ? 0
-      : fs
-          .readdirSync(cache)
-          .reduce((n, f) => n + fs.statSync(cache + "/" + f).size, 0);
-  res.json({ ...j, cacheBytes: bytes });
+  const j = job(req);
+  res.json({ ...j, cacheBytes: running(j) ? 0 : cachePlan(root(j), j).total });
 });
 app.get("/preview/:id/:index", (req, res) => {
   let j = job(req),
@@ -577,13 +575,27 @@ app.post("/api/jobs/:id/:action", (req, res) => {
     return res.json({ id: j.id });
   } else if (a === "rename")
     j.o.title = z.string().trim().min(1).max(100).parse(req.body.title);
-  else if (a === "clean") {
-    db.prepare("DELETE FROM cache_entries WHERE project=?").run(j.id);
-    fs.rmSync(root(j) + "/cache", { recursive: true, force: true });
-    for (let f of fs.readdirSync(root(j)))
-      if (/^ai-[a-f0-9]{64}\.json$/.test(f)) fs.unlinkSync(root(j) + "/" + f);
-    j.usage = [];
+  else if (a === "cache-pin") j.cachePinned = z.boolean().parse(req.body.pin);
+  else if (a === "cache-plan" || a === "clean") {
+    const opts = z
+      .strictObject({
+        days: z.number().int().min(0).max(3650),
+        mb: z.number().int().min(0).max(99999),
+        keep: z.boolean(),
+        token: z.string().optional(),
+      })
+      .parse(req.body);
+    if (a === "cache-plan") {
+      const { bytes, count, total, token } = cachePlan(root(j), j, opts);
+      return res.json({ bytes, count, total, token });
+    }
+    const removed = cleanCache(root(j), j, opts);
+    const drop = db.prepare(
+      "DELETE FROM cache_entries WHERE project=? AND hash=?",
+    );
+    for (const key of removed) drop.run(j.id, key);
   } else if (a === "delete") {
+    checkDirectory(root(j));
     fs.rmSync(root(j), { recursive: true, force: true });
     db.prepare("DELETE FROM jobs WHERE id=?").run(j.id);
     jobs.delete(j.id);
