@@ -1,3 +1,4 @@
+import { attachPublishing } from "./publish.js";
 import { production } from "./production.js";
 import { mountLexicon } from "./lexicon.js";
 import { mountVariants, variantLinks } from "./variants.js";
@@ -1121,6 +1122,14 @@ async function view(id) {
           'frames.jpg" target="_blank"><img style="width:100%" loading="lazy" src="' +
           u +
           'frames.jpg"></a></details>',
+      );
+    }
+    if (r.qa?.masterId) {
+      const container = document.createElement("details");
+      container.className = "panel publication";
+      $("#result").append(container);
+      attachPublishing({ id, rev: r.rev, container, api, esc, notify }).catch(
+        (e) => notify(e.message),
       );
     }
     if (b.revision && !b.preset)

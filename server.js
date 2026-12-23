@@ -5,6 +5,7 @@ import {
 } from "./lib/production/queue.js";
 import { setupProduction } from "./lib/production/batch.js";
 import express from "express";
+import { setupPublishing } from "./lib/production/publish.js";
 import { build, version, limits, localFile } from "./lib/production/desktop.js";
 import {
   cachePlan,
@@ -154,6 +155,7 @@ app.use(limits());
 app.use("/api/production", express.json({ limit: "30mb" }));
 app.use(express.json({ limit: "2mb" }), express.static("web"));
 setupProduction(app, { db, jobs, queue });
+setupPublishing(app, { jobs, root });
 for (const mod of ["language", "speech"])
   app.get("/source/" + mod + ".js", (req, res) =>
     res.sendFile(

@@ -269,3 +269,7 @@ PUSHED · origin/main xác minh đến e6ed4f8. Dọn có xác nhận từng d�
 ## TESTED · check studio version on windows startup
 
 PUSHED · origin/main xác minh đến 35c74b1. V7.4 start.bat nhận diện phiên bản, chẩn đoán, mẫu mới, kiểm tệp và giới hạn gọi local. Hồi quy V2 qua Chrome. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · export verified video packages locally
+
+PUSHED · origin/main xác minh đến 59a6190. V8.1 kiểm phim, phụ đề và mã tệp, tải từng phần bộ đăng theo phiên bản và mở thư mục. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.

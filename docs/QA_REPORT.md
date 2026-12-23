@@ -251,3 +251,7 @@ PASS 131/131. Kiểm tra thời hạn, giữ dung lượng đích, ghim, chặn 
 PASS 133/133 và build 1467 tệp thư viện. node tests/desktop-browser.js mở launch.js với cơ sở dữ liệu thử, chạy lại start.bat trên Windows, kiểm tra phiên bản mã nguồn, dùng lại đúng cổng thử, từ chối POST sai Origin hoặc thiếu X-Studio. Chrome ở 390 và 1320 px không tràn ngang, xem được chẩn đoán và chọn mẫu ròng rọc. Xem data/v4/desk2.log và desktop-390.png. Chưa thử cài lại npm từ thư mục trống. Gỡ bước tự tải giọng trong setup.bat.
 
 node tests/viet-browser.js PASS trên Windows Chrome. Xem thư viện, nghe Piper, dựng và phát hội thoại, xem khẩu hình và tiến lùi 1/24 giây, sửa hướng nhìn giữ một cảnh, thử giọng cố định theo nhân vật, nhập storyboard và tạo tập tiếp theo. Log data/v4/v2browser.log. knowledge.js giữ lại bản mẫu V3 có sẵn.
+
+## V8.1 · xuất bộ đăng
+
+PASS node tests/packet.js tạo ba thư mục trong data/v4/packets-D0v4wb, G01 16×9 VI, 9×16 EN và G11 VI. FFprobe, đối chiếu SHA-256 từng phim với đầu ra đã giải mã, so chữ với timeline. Mỗi bộ gồm manifest và 7 tệp. Chưa có ảnh bìa ở bước này. Chrome tests/isolated-browser.js publish-browser tạo hai bộ từ một bản xuất, tải và đọc manifest, tải MP4, kiểm lại danh sách sau reload và hiển thị ở 390 px, 404 cho tệp không được phép. data/v4/packet1.log, không có fetch từ máy chủ. Nút Explorer chưa kiểm trực tiếp.

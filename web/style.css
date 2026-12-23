@@ -495,3 +495,8 @@ hr {
 .production .job-tools button{padding:4px 9px}
 .production progress{max-width:100%}
 @media(max-width:760px){.production article{grid-template-columns:1fr;gap:6px}.production .panel{padding:15px}}
+.publication{overflow-wrap:anywhere}
+.publication summary{cursor:pointer;font-weight:650}
+.publication article{border-top:1px solid #8884;padding-top:12px;margin-top:18px}
+.publication button,.publication .row{margin-top:12px}
+.publication .row button{margin-top:0}
