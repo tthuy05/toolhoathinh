@@ -1,6 +1,7 @@
 // Optional English script and aspect variants for a single episode.
 export function mountVariants({
   $,
+  draftKey,
   api,
   options,
   esc,
@@ -89,7 +90,7 @@ export function mountVariants({
         btn.disabled = true;
         const data = await api("variants/" + action, body());
         if (action === "create") {
-          localStorage.removeItem("draft");
+          localStorage.removeItem(draftKey);
           location.hash = "job/" + data.id;
           return;
         }

@@ -6,7 +6,13 @@ import {
 import { setupProduction } from "./lib/production/batch.js";
 import express from "express";
 import { setupPublishing } from "./lib/production/publish.js";
-import { build, version, limits, localFile } from "./lib/production/desktop.js";
+import {
+  build,
+  version,
+  limits,
+  localFile,
+  workspaceId,
+} from "./lib/production/desktop.js";
 import {
   cachePlan,
   cleanCache,
@@ -136,6 +142,10 @@ const queue = productionQueue({
   },
 });
 const { enqueue } = queue;
+const workspace = workspaceId(),
+  instance = randomUUID(),
+  writes = new Set();
+let closing = false;
 app.use((req, res, next) => {
   if (
     req.headers.host !== host ||
@@ -152,8 +162,44 @@ app.use((req, res, next) => {
   next();
 });
 app.use(limits());
+app.use((req, res, next) => {
+  if (closing) return res.status(503).json({ error: "Máy chủ đang đóng." });
+  const token = req.get("X-Studio-Session");
+  if (token !== undefined && token !== instance)
+    return res
+      .status(409)
+      .json({
+        error:
+          "Phiên Mây Studio đã thay đổi. Tải lại trang trước khi tiếp tục.",
+      });
+  if (req.method === "POST") {
+    writes.add(req);
+    res.once("close", () => writes.delete(req));
+  }
+  next();
+});
 app.use("/api/production", express.json({ limit: "30mb" }));
 app.use(express.json({ limit: "2mb" }), express.static("web"));
+app.post("/api/studio/shutdown", (req, res) => {
+  if (
+    req.get("Origin") !== "http://" + host ||
+    req.get("X-Studio-Session") !== instance
+  )
+    return res.sendStatus(403);
+  if (writes.size > 1 || [...jobs.values()].some(running))
+    return res
+      .status(409)
+      .json({
+        error:
+          "Máy chủ đang bận. Chờ thao tác hoàn tất hoặc tạm dừng các video trong hàng đợi rồi thử lại.",
+      });
+  closing = true;
+  res.set("Connection", "close").json({ closing: true });
+  server.close(() => {
+    lease.close();
+    db.close();
+  });
+});
 setupProduction(app, { db, jobs, queue });
 setupPublishing(app, { jobs, root });
 for (const mod of ["language", "speech"])
@@ -206,6 +252,8 @@ app.get("/viet/:index/:view", async (req, res) => {
 app.get("/api/config", (req, res) =>
   res.json({
     knowledgeVersion: 8,
+    workspace,
+    instance,
     version,
     build,
     sourceVersion: 1,

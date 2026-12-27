@@ -1,6 +1,16 @@
-import { localFile, limits, build } from "../lib/production/desktop.js";
+import {
+  localFile,
+  limits,
+  build,
+  workspaceId,
+} from "../lib/production/desktop.js";
 import assert from "node:assert/strict";
 import test from "node:test";
+test("launcher compares canonical data directories without exposing paths", () => {
+  assert.match(workspaceId("."), /^[a-f0-9]{24}$/);
+  assert.equal(workspaceId("."), workspaceId("web/.."));
+  assert.notEqual(workspaceId("lib"), workspaceId("web"));
+});
 test("local exports reject path components and arbitrary directories", () => {
   assert.match(build, /^[a-f0-9]{16}$/);
   for (const name of [

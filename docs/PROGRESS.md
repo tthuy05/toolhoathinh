@@ -317,3 +317,7 @@ PUSHED · origin/main xác minh đến 7e5181c. P14 150/150 và 156/156, dựng 
 ## TESTED · document studio acceptance and final exports
 
 PUSHED · origin/main xác minh đến f782cf3. Đã kiểm 18 phim chính, 6 bản hàng loạt, 3 gói đăng. Đã thử lại Chrome trên ứng dụng f782cf3, xác minh 49 phiếu mã đến mốc đó. Phiếu đồng bộ cục bộ ở data/v4/git.jsonl.
+
+## TESTED · tách kho và đóng máy chủ 8.1
+
+PUSHED đến 50f3c19. start.bat nhận diện đúng thư mục data, tab cũ không ghi được sang phiên khác, bản nháp tách theo kho. Cài đặt có lệnh đóng khi hàng đợi rảnh. 157/157, Chrome và khôi phục khi dựng đạt. Xem [QA](QA_REPORT.md) và phiếu đẩy tại data/v4/git.jsonl.

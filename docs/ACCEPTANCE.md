@@ -33,7 +33,7 @@ Nhánh main tiếp tục từ `955ea1e`. Mã ứng dụng đã kiểm ở `f782c
 
 ### Phiên đang mở khi bàn giao
 
-Phiên đã mở ở 4173 giữ nguyên dữ liệu ban đầu, dùng bản 8.0 trước sửa chi tiết cuối. Chính sách máy chặn yêu cầu dừng tiến trình đó. Bản cuối đã được chạy và kiểm riêng tại [4180](http://127.0.0.1:4180) với kho độc lập trong data/v4/studio-8/data. Có [mẫu ruộng lúa](http://127.0.0.1:4180/#job/5b92d766-5497-4643-8264-46df5781c4fa) tại đây. Không tự sao chép hoặc hợp nhất công việc giữa hai kho. Khi phiên cũ đã đóng, ví dụ sau khi Windows khởi động lại, mở start.bat từ thư mục gốc để dùng mã mới trên kho gốc. Nhãn trạng thái bên trên áp dụng cho mã đã kiểm và sản phẩm đã lưu.
+Khi nghiệm thu 8.0, phiên 4173 giữ kho gốc. Phiên 4180 dùng kho riêng trong data/v4/studio-8/data với [mẫu ruộng lúa](../data/v4/studio-8/data/5b92d766-5497-4643-8264-46df5781c4fa/1/film.mp4). Cả hai phiên này đã đóng. Từ 8.1, mở start.bat trong thư mục gốc để dùng kho gốc. Hai kho giữ nguyên, độc lập với nhau.
 
 ## Phim đã xuất
 

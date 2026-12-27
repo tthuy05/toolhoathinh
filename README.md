@@ -1,4 +1,4 @@
-# Mây Studio 8.0 · Hoạt hình 2D
+# Mây Studio 8.1 · Hoạt hình 2D
 
 Tạo phim minh họa từ kịch bản tiếng Việt hoặc tiếng Anh trên Windows. Ứng dụng chạy trên máy, dùng CPU và mở trong trình duyệt.
 
@@ -15,7 +15,9 @@ Nhấp đúp **start.bat**. Nếu chưa cài thư viện, ứng dụng chạy se
 - Tiếng Việt, gồm Quang Huy, khoảng 77 MB · `npm.cmd run voices:install`
 - Tiếng Anh Mỹ, Bryce, khoảng 64 MB · `npm.cmd run voices:install:en`
 
-Chạy `.\doctor.bat` để kiểm tra ngoài giao diện. Sau khi cài, Local dùng được ngoại tuyến. Mở [Mây Studio](http://127.0.0.1:4173) nếu trình duyệt chưa tự mở. Để đổi cổng, đặt $env:STUDIO_PORT='4180' trước khi chạy. Chỉ chạy một máy chủ cho cùng thư mục data. Ctrl+C ở cửa sổ chạy máy chủ để dừng. Đóng tab vẫn tiếp tục dựng.
+Chạy `.\doctor.bat` để kiểm tra ngoài giao diện. Sau khi cài, Local dùng được ngoại tuyến. Mở [Mây Studio](http://127.0.0.1:4173) nếu trình duyệt chưa tự mở. Để đổi cổng, đặt $env:STUDIO_PORT='4180' trước khi chạy. Chỉ chạy một máy chủ cho cùng thư mục data. Đóng tab vẫn tiếp tục dựng. Muốn dừng máy chủ, vào **Cài đặt → Đóng Mây Studio**. Chờ dựng xong hoặc tạm dừng các tác vụ trước khi đóng. Lần sau mở lại bằng start.bat.
+
+Từ 8.1, start.bat kiểm tra cả thư mục dữ liệu khi tìm máy chủ đã mở. Nếu cổng mặc định thuộc kho khác, ứng dụng thử 4174 và 4175. Bản nháp và thiết lập nằm riêng theo kho trong từng trình duyệt và cổng. Nếu từng dùng 8.0, mở Cài đặt trên cổng cũ để chép bản nháp và thiết lập cũ vào đúng kho. Thao tác cần xác nhận và giữ lại bản 8.0.
 
 ## Tạo video kiến thức
 

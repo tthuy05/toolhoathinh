@@ -28,10 +28,11 @@ async function api(path, data, raw = false) {
   let r = await fetch(
     "/api/" + path,
     data === undefined
-      ? {}
+      ? { headers: sessionHeaders() }
       : {
           method: "POST",
           headers: {
+            ...sessionHeaders(),
             "X-Studio": "1",
             "Content-Type": raw
               ? "application/octet-stream"
@@ -44,7 +45,14 @@ async function api(path, data, raw = false) {
     throw Error((await r.json()).error || "Không thể thực hiện thao tác.");
   return r.json();
 }
+function sessionHeaders() {
+  return config?.instance ? { "X-Studio-Session": config.instance } : {};
+}
 config = await api("config");
+const storageKey = (name) =>
+  config.workspace ? "may." + config.workspace + "." + name : name;
+const draftKey = storageKey("draft"),
+  defaultsKey = storageKey("knowledgeDefaults");
 const { sourceLanguage, languageOf } = config.sourceVersion
   ? await import("/source/language.js")
   : { languageOf: (_, lang) => lang, sourceLanguage: () => ({}) };
@@ -210,7 +218,11 @@ async function listen(btn, options) {
   try {
     const r = await fetch("/api/voice", {
       method: "POST",
-      headers: { "X-Studio": "1", "Content-Type": "application/json" },
+      headers: {
+        ...sessionHeaders(),
+        "X-Studio": "1",
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(options),
     });
     if (!r.ok)
@@ -248,17 +260,17 @@ async function send(data, btn) {
   btn.disabled = true;
   try {
     let j = await api("jobs", data);
-    localStorage.removeItem("draft");
+    localStorage.removeItem(draftKey);
     location.hash = "job/" + j.id;
   } finally {
     btn.disabled = false;
   }
 }
 function create() {
-  let o = duplicate || JSON.parse(localStorage.draft || "{}");
+  let o = duplicate || JSON.parse(localStorage[draftKey] || "{}");
   if (!o.preset)
     o = {
-      ...JSON.parse(localStorage.knowledgeDefaults || "{}"),
+      ...JSON.parse(localStorage[defaultsKey] || "{}"),
       ...o,
       preset: duplicate ? "dialogue" : "knowledge",
     };
@@ -458,7 +470,7 @@ function create() {
   function draft() {
     let o = options();
     delete o.sample;
-    localStorage.draft = JSON.stringify({
+    localStorage[draftKey] = JSON.stringify({
       ...o,
       lexicons: form.lexicon.snapshot(),
     });
@@ -581,6 +593,7 @@ function create() {
   $("[name=preset]").onchange = toggle;
   toggle();
   mountVariants({
+    draftKey,
     $,
     api,
     options,
@@ -609,7 +622,7 @@ function create() {
       sfx,
       quality,
     } = options();
-    localStorage.knowledgeDefaults = JSON.stringify({
+    localStorage[defaultsKey] = JSON.stringify({
       rate,
       language,
       volume,
@@ -774,7 +787,7 @@ function create() {
   modeField.onchange = () => {
     quote = null;
     let mode = modeField.value;
-    localStorage.plannerMode = mode;
+    localStorage[storageKey("plannerMode")] = mode;
     $("#cost").innerHTML =
       mode === "local"
         ? ""
@@ -1423,7 +1436,7 @@ async function settings() {
     button("replace-key", "Đặt hoặc đổi khóa phiên") +
     button("forget-key", "Xóa khóa phiên") +
     "<small>Thay đổi khóa sẽ tắt quyền API. Nếu có biến môi trường, khóa gốc sẽ được nạp lại khi khởi động máy chủ.</small><p>Lựa chọn lần trước · " +
-    esc(name(localStorage.plannerMode || "local")) +
+    esc(name(localStorage[storageKey("plannerMode")] || "local")) +
     "</p>" +
     button("stop", "Chặn mọi lượt API mới") +
     '</section><section class="panel"><h2>Chẩn đoán</h2><pre id="doctor"></pre></section></div>';
@@ -1475,7 +1488,54 @@ async function settings() {
       ? "Đã cài"
       : "Chưa cài · npm.cmd run voices:install:en") +
     "</p><details><summary>Hướng dẫn nhanh</summary><p>Vào Tạo video, nhập TXT hoặc chọn mẫu Ròng rọc. Kiểm tra ngôn ngữ, khung hình và bấm Tạo video. Chọn Local để dùng giọng đã cài mà không gửi lời kể ra ngoài.</p><p>Trong Hàng loạt, chọn nhiều tệp cùng lúc. Khi mở lại bằng start.bat, các bản đang làm sẽ tiếp tục sau khi kiểm tra. Vào Dự án để thử lại, mở thư mục kết quả hoặc xem trước khi dọn bộ nhớ đệm.</p></details>";
+  if (config.instance) {
+    guide.innerHTML +=
+      '<div class="row"><small>Kho ' +
+      esc(config.workspace.slice(0, 8)) +
+      " · Đóng tab vẫn tiếp tục dựng.</small>" +
+      button("close-studio", "Đóng Mây Studio") +
+      (localStorage.draft || localStorage.knowledgeDefaults
+        ? button("restore-legacy", "Nhập bản nháp và thiết lập 8.0")
+        : "") +
+      '</div><p id="close-status" role="status" hidden></p>';
+  }
   panel.closest(".grid").before(guide);
+  on("restore-legacy", () => {
+    if (
+      !confirm(
+        "Chép bản nháp và thiết lập 8.0 trên trình duyệt này vào kho hiện tại? Các mục cùng tên sẽ bị thay thế.",
+      )
+    )
+      return;
+    for (const key of ["draft", "knowledgeDefaults"])
+      if (localStorage[key]) localStorage[storageKey(key)] = localStorage[key];
+    location.hash = "new";
+  });
+  on("close-studio", async (e) => {
+    if (
+      !confirm(
+        "Đóng máy chủ Mây Studio cho tất cả các tab? Các dự án đã lưu được giữ lại.",
+      )
+    )
+      return;
+    const btn = e.currentTarget,
+      status = $("#close-status");
+    btn.disabled = true;
+    try {
+      await api("studio/shutdown", {});
+      clearTimeout(timer);
+      window.onhashchange = null;
+      preview?.pause();
+      $("header").hidden = true;
+      $("aside").hidden = true;
+      main.innerHTML =
+        '<section class="panel" role="status"><h1>Đã đóng Mây Studio</h1><p>Bạn có thể đóng tab này. Chạy lại start.bat để mở kho dự án.</p></section>';
+    } catch (err) {
+      status.hidden = false;
+      status.textContent = err.message;
+      btn.disabled = false;
+    }
+  });
 }
 async function library() {
   const { items } = await api("library");

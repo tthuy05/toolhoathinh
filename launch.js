@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { diagnose } from "./doctor.js";
-import { version, build } from "./lib/production/desktop.js";
+import { version, build, workspaceId } from "./lib/production/desktop.js";
 const port = Number(process.env.STUDIO_PORT || 4173);
 if (!Number.isInteger(port) || port < 1024 || port > 65535)
   throw Error("STUDIO_PORT 1024–65535");
@@ -14,7 +14,10 @@ async function studio(p) {
     });
     const c = await r.json();
     if (!c.catalog?.style?.includes("viet_v2") || !c.voiceLabels) return "busy";
-    return c.version === version && c.build === build ? "current" : "old";
+    if (c.workspace && c.workspace !== workspaceId()) return "busy";
+    return c.workspace && c.version === version && c.build === build
+      ? "current"
+      : "old";
   } catch (e) {
     return e.cause?.code === "ECONNREFUSED" ? "free" : "busy";
   }

@@ -46,3 +46,7 @@ lib/science/catalog.js nối alias và mẫu V2, V3 với drawings.js. Chỉ cá
 lib/science/layout.js lưu cây biến đổi có phiên bản cho các sơ đồ. Graph tính bốn đỉnh sau camera, kiểm mask và đặt chữ vào khoảng trống bằng số đo font. lessons.js chọn và bố trí các hình theo tỷ lệ. vietStage dùng nhánh lesson khi có, vẫn dùng lời kể và phụ đề chung. graph vào khóa cảnh và timeline ngay cả khi dùng cache.
 
 lib/knowledge/master.js tách bản hình khỏi văn bản đọc. Với language en và visualSource tiếng Việt, script là bản dịch đã có. Đối chiếu đoạn, ưu tiên ranh giới câu và mệnh đề, liên kết một hoặc nhiều đoạn bằng mapping.peers và giữ khoảng ký tự gốc. Có thể truyền alignment là mảng vị trí bắt đầu các cảnh sau cảnh đầu trong chuỗi đích UTF-16. Hệ thống kiểm tra phủ định, số, đơn vị, tên và một số thuật ngữ, cần người biên tập duyệt. Giữ bản chuẩn riêng khi sửa chữa. Mỗi bản dịch giữ cùng mã cảnh, tính lại nhịp và sự kiện theo mẫu WAV, dựng lại bố cục theo khổ. Kiểm tra thực tế bằng tests/compare-variants.js.
+
+## Phiên ứng dụng 8.1
+
+launch.js so phiên bản, dấu vân tay mã và mã thư mục data chuẩn hóa từ desktop.js. Mỗi lần mở server.js tạo mã phiên mới. web/app.js dùng mã kho cho bản nháp, gửi mã phiên khi gọi API. POST /api/studio/shutdown cần cùng origin và đúng phiên. Máy chủ từ chối nếu có yêu cầu ghi khác hoặc tác vụ chưa dừng. Khi chấp nhận, máy chủ chặn yêu cầu mới, đợi kết nối đóng rồi giải phóng quyền điều phối và SQLite.
