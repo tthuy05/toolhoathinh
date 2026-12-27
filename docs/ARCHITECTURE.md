@@ -50,3 +50,7 @@ lib/knowledge/master.js tách bản hình khỏi văn bản đọc. Với langua
 ## Phiên ứng dụng 8.1
 
 launch.js so phiên bản, dấu vân tay mã và mã thư mục data chuẩn hóa từ desktop.js. Mỗi lần mở server.js tạo mã phiên mới. web/app.js dùng mã kho cho bản nháp, gửi mã phiên khi gọi API. POST /api/studio/shutdown cần cùng origin và đúng phiên. Máy chủ từ chối nếu có yêu cầu ghi khác hoặc tác vụ chưa dừng. Khi chấp nhận, máy chủ chặn yêu cầu mới, đợi kết nối đóng rồi giải phóng quyền điều phối và SQLite.
+
+## Xem trước phân cảnh
+
+web/storyboard.js gọi POST /api/storyboard với options, seriesFrom và chỉ số cảnh tính từ 0. jobSettings dùng chung với /api/jobs. preview-worker.js gọi lib/production/storyboard.js để phân cảnh Local, giữ nhân vật, kiểm tra nguồn và dựng tối đa sáu JPEG trong RAM. Dùng lại resolve, layoutShot, captions và bộ vẽ theo phiên bản. timedBeats tạm chia theo số từ. cacheRoot bằng null bỏ qua ghi hình sinh vào diagrams và vectors. Đóng hộp thoại hủy yêu cầu. Nút tạo trong hộp thoại chỉ hiện ở Local và đi qua quy trình tạo hiện có.

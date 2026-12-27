@@ -41,6 +41,10 @@ test("local guard limits writes independently of playback", () => {
   }
   for (let i = 0; i < 50; i++) assert.equal(call("POST", "/api/voice"), 200);
   assert.equal(call("POST", "/api/voice"), 429);
+  for (let i = 0; i < 40; i++)
+    assert.equal(call("POST", "/api/storyboard"), 200);
+  assert.equal(call("POST", "/api/storyboard"), 429);
+  assert.equal(call("POST", "/api/jobs"), 200);
   assert.equal(call("GET", "/file/movie"), 200);
   time += 60000;
   assert.equal(call("POST", "/api/voice"), 200);

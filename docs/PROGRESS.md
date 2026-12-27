@@ -321,3 +321,7 @@ PUSHED · origin/main xác minh đến f782cf3. Đã kiểm 18 phim chính, 6 b�
 ## TESTED · tách kho và đóng máy chủ 8.1
 
 PUSHED đến 50f3c19. start.bat nhận diện đúng thư mục data, tab cũ không ghi được sang phiên khác, bản nháp tách theo kho. Cài đặt có lệnh đóng khi hàng đợi rảnh. 157/157, Chrome và khôi phục khi dựng đạt. Xem [QA](QA_REPORT.md) và phiếu đẩy tại data/v4/git.jsonl.
+
+## TESTED · xem phân cảnh trước khi dựng
+
+PUSHED đến 948d3f3. Thêm xem trước bằng bộ vẽ cục bộ, chọn cảnh và sửa lời, giữ thao tác tạo trực tiếp trên máy tính và màn hình nhỏ. node build.js, 160/160, kiểm Chrome và giải mã MP4 tiếng Việt đạt. Xem [QA](QA_REPORT.md). Bước tiếp theo là xử lý hành động ròng rọc trong lời kể nối tiếp và phủ định.

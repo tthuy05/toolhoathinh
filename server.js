@@ -166,12 +166,9 @@ app.use((req, res, next) => {
   if (closing) return res.status(503).json({ error: "Máy chủ đang đóng." });
   const token = req.get("X-Studio-Session");
   if (token !== undefined && token !== instance)
-    return res
-      .status(409)
-      .json({
-        error:
-          "Phiên Mây Studio đã thay đổi. Tải lại trang trước khi tiếp tục.",
-      });
+    return res.status(409).json({
+      error: "Phiên Mây Studio đã thay đổi. Tải lại trang trước khi tiếp tục.",
+    });
   if (req.method === "POST") {
     writes.add(req);
     res.once("close", () => writes.delete(req));
@@ -187,12 +184,10 @@ app.post("/api/studio/shutdown", (req, res) => {
   )
     return res.sendStatus(403);
   if (writes.size > 1 || [...jobs.values()].some(running))
-    return res
-      .status(409)
-      .json({
-        error:
-          "Máy chủ đang bận. Chờ thao tác hoàn tất hoặc tạm dừng các video trong hàng đợi rồi thử lại.",
-      });
+    return res.status(409).json({
+      error:
+        "Máy chủ đang bận. Chờ thao tác hoàn tất hoặc tạm dừng các video trong hàng đợi rồi thử lại.",
+    });
   closing = true;
   res.set("Connection", "close").json({ closing: true });
   server.close(() => {
@@ -503,20 +498,61 @@ app.get("/api/variants/:group", (req, res) => {
     ),
   );
 });
-app.post("/api/jobs", (req, res) => {
-  let { options, payment, edits, order, recipes } = req.body,
-    o = settings.parse({
-      ...(!options?.style && { preset: "knowledge" }),
-      ...options,
-    });
+function jobSettings({ options, seriesFrom }) {
+  const o = settings.parse({
+    ...(!options?.style && { preset: "knowledge" }),
+    ...options,
+  });
   const parent =
-    o.style === "viet_v2" && req.body.seriesFrom
-      ? jobs.get(req.body.seriesFrom)
-      : null;
-  if (o.style === "viet_v2" && req.body.seriesFrom && !parent?.board.revision)
+    o.style === "viet_v2" && seriesFrom ? jobs.get(seriesFrom) : null;
+  if (o.style === "viet_v2" && seriesFrom && !parent?.board.revision)
     throw Error("Không tìm thấy dự án gốc của loạt phim.");
   if (parent?.o.preset === "knowledge" && o.preset === "knowledge")
     Object.assign(o, { volume: parent.o.volume, rate: parent.o.rate });
+  o.title = o.title.trim() || o.script.trim().slice(0, 42);
+  return { o, parent };
+}
+const previewRequest = z.strictObject({
+  options: z.record(z.string(), z.unknown()),
+  seriesFrom: z.string().uuid().optional(),
+  index: z.number().int().min(0).max(399).default(0),
+});
+let previewing = false;
+app.post("/api/storyboard", async (req, res) => {
+  if (previewing)
+    return res
+      .status(409)
+      .json({ error: "Đang xem trước ở một tab khác. Thử lại sau vài giây." });
+  const request = previewRequest.parse(req.body);
+  const { o, parent } = jobSettings(request);
+  const worker = new Worker(new URL("./preview-worker.js", import.meta.url), {
+    workerData: {
+      o,
+      previous: seriesCast(parent?.board),
+      index: request.index,
+    },
+  });
+  previewing = true;
+  try {
+    const data = await new Promise((resolve, reject) => {
+      worker.once("message", resolve);
+      worker.once("error", reject);
+      worker.once("exit", () => reject(Error("Đã dừng xem trước.")));
+      res.once("close", () => {
+        if (!res.writableFinished) worker.terminate();
+      });
+    });
+    if (data.error) throw Error(data.error);
+    res.json(data);
+  } catch (e) {
+    if (!res.destroyed) throw e;
+  } finally {
+    previewing = false;
+  }
+});
+app.post("/api/jobs", (req, res) => {
+  const { payment, edits, order, recipes } = req.body;
+  const { o, parent } = jobSettings(req.body);
   let previous = seriesCast(parent?.board);
   if (!parent && o.style === "viet_v2" && edits && req.body.roster) {
     previous = roster.parse(req.body.roster);
@@ -527,7 +563,6 @@ app.post("/api/jobs", (req, res) => {
     )
       throw Error("Trùng tên hoặc danh tính trong loạt phim.");
   }
-  o.title = o.title.trim() || o.script.trim().slice(0, 42);
   let j = {
     id: randomUUID(),
     rev: 1,

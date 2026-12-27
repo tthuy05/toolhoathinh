@@ -24,8 +24,11 @@ Từ 8.1, start.bat kiểm tra cả thư mục dữ liệu khi tìm máy chủ �
 1. Chọn **Tạo video**. Dự án mới dùng **Video kiến thức · một giọng nam**. Mở một bản nháp đã lưu có thể khôi phục chế độ khác.
 2. Dán nội dung hoặc bấm **Nhập tệp** để chọn TXT, MD hay DOCX. Có thể chọn **Ròng rọc** để thử. Viết câu tự nhiên, dùng dòng trống để chuyển chương. Không cần gắn thẻ nhân vật.
 3. Giọng mặc định là **Quang Huy**, Piper tiếng Việt `vi-piper-2`, cao độ 50. Bấm **Nghe thử**, chỉnh tốc độ, âm lượng, phụ đề và tỷ lệ dọc nếu muốn. **Lưu mặc định** lưu thiết lập trên trình duyệt. **Nhân bản** giữ giọng, tốc độ, âm lượng và nhận diện nhân vật cùng tên trong loạt phim.
-4. Bấm **Tạo video** một lần. Xem tiến độ, phát phim, tải MP4 hoặc SRT. Tắt phụ đề sẽ bỏ chữ ghi trực tiếp lên hình, vẫn giữ tệp SRT riêng. Mở **Kiểm tra chất lượng** để xem ảnh từng cảnh và cảnh báo. Trình sửa phân cảnh cho phép thay góc máy, hướng nhìn, tâm trạng, ánh sáng và thời gian giữ hình.
-5. Khi muốn dựng lại, chọn **Sửa kịch bản** hoặc **Dựng lại**. Ứng dụng lưu phiên bản, dùng lại các cảnh không đổi. Xóa cache sẽ khiến lần dựng sau cần tính lại.
+4. Muốn kiểm tra hình trước, bấm **Xem phân cảnh**. Dùng phím ← →, chọn ảnh hoặc nhảy thẳng tới số cảnh. **Sửa lời** chọn đoạn văn tương ứng trong kịch bản khi xác định được vị trí. Đọc các lưu ý về cảnh cần hình minh họa. Ảnh tĩnh được vẽ tại máy theo khổ, phụ đề và chế độ hiện tại. Nhịp tạm tính theo số từ, chưa tổng hợp tiếng. Có thể bỏ qua bước này.
+5. Bấm **Tạo video** một lần. Xem tiến độ, phát phim, tải MP4 hoặc SRT. Tắt phụ đề sẽ bỏ chữ ghi trực tiếp lên hình, vẫn giữ tệp SRT riêng. Mở **Kiểm tra chất lượng** để xem ảnh từng cảnh và cảnh báo. Trình sửa phân cảnh cho phép thay góc máy, hướng nhìn, tâm trạng, ánh sáng và thời gian giữ hình.
+6. Khi muốn dựng lại, chọn **Sửa kịch bản** hoặc **Dựng lại**. Ứng dụng lưu phiên bản, dùng lại các cảnh không đổi. Xóa cache sẽ khiến lần dựng sau cần tính lại.
+
+Xem phân cảnh dùng được cho cả hội thoại. Mỗi lần nạp tối đa sáu ảnh, không lưu dự án hay ghi cache ảnh. Nếu chọn Ollama hoặc OpenAI, bản xem trước vẫn dùng quy tắc Local. Đóng cửa sổ xem trước để kiểm tra thiết lập và cấp quyền trước khi dựng bằng dịch vụ đã chọn.
 
 Ứng dụng đọc cả phần lời trong ngoặc kép bằng giọng kể, không đổi lời thoại thành lời gián tiếp. Chữ và dấu trong nguồn được giữ làm phụ đề. Bản phát âm riêng mở rộng một số đơn vị và chữ viết tắt. Các vai minh họa giữ nét mặt, không nhép theo người kể. Chọn **Nâng cao · hội thoại** để dùng nhiều giọng và khẩu hình âm vị như trước.
 

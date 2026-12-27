@@ -1,3 +1,4 @@
+import { mountStoryboard } from "./storyboard.js";
 import { attachPublishing } from "./publish.js";
 import { production } from "./production.js";
 import { mountLexicon } from "./lexicon.js";
@@ -24,13 +25,14 @@ function notify(m) {
   alertTimer = setTimeout(() => ($("aside").hidden = true), 6200);
 }
 window.onunhandledrejection = (e) => notify(e.reason.message);
-async function api(path, data, raw = false) {
+async function api(path, data, raw = false, signal) {
   let r = await fetch(
     "/api/" + path,
     data === undefined
       ? { headers: sessionHeaders() }
       : {
           method: "POST",
+          signal,
           headers: {
             ...sessionHeaders(),
             "X-Studio": "1",
@@ -63,6 +65,9 @@ const C = config.catalog,
   labels = {
     knowledge: "Video kiến thức · một giọng nam",
     actor_action: "Diễn xuất",
+    mechanism: "Cơ chế",
+    forces: "Lực tác dụng",
+    light_path: "Đường truyền ánh sáng",
     detail_zoom: "Cận chi tiết",
     flow_diagram: "Hướng chuyển động",
     object_focus: "Vật thể",
@@ -277,7 +282,10 @@ function create() {
   const seriesFrom = duplicate?.seriesFrom;
   duplicate = null;
   main.innerHTML =
-    "<h1>Tạo video mới</h1>" +
+    '<div class="create-bar"><h1>Tạo video mới</h1><div>' +
+    button("open-board", "Xem phân cảnh") +
+    button("make", "Tạo video", "primary") +
+    "</div></div>" +
     (seriesFrom
       ? "<p>Loạt phim giữ ngoại hình nhân vật cùng tên và giọng đọc của dự án gốc.</p>"
       : "") +
@@ -402,9 +410,7 @@ function create() {
       "local",
       "Phân cảnh",
     ) +
-    '<div id="cost"></div><small><a href="#settings">Quyền API và chẩn đoán →</a></small></div><br>' +
-    button("make", "▶　Tạo video", "primary wide") +
-    "</section></div>";
+    '<div id="cost"></div><small><a href="#settings">Quyền API và chẩn đoán →</a></small></div></section></div>';
   let form = $("#create"),
     prefs = $("#prefs");
   for (let e of prefs.querySelectorAll("input,select"))
@@ -592,6 +598,7 @@ function create() {
   }
   $("[name=preset]").onchange = toggle;
   toggle();
+  mountStoryboard({ $, api, options, seriesFrom, form, script, name });
   mountVariants({
     draftKey,
     $,

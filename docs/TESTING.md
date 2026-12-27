@@ -11,7 +11,7 @@ node asset-doctor.js
 node --test tests/*.test.js
 node tests/desktop-browser.js
 node tests/viet-browser.js
-foreach ($suite in 'browser','knowledge-browser','atlas-browser','framing-browser','source-browser','provider-browser','narration-browser','variants-browser','batch-browser','publish-browser') {
+foreach ($suite in 'browser','storyboard-browser','knowledge-browser','atlas-browser','framing-browser','source-browser','provider-browser','narration-browser','variants-browser','batch-browser','publish-browser') {
   node tests/isolated-browser.js $suite
   if ($LASTEXITCODE) { throw $suite }
 }

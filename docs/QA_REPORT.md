@@ -317,3 +317,9 @@ Kiểm lại Firefox không nằm trong phạm vi. Chrome chạy bản f782cf3 t
 ## Khởi động và tắt máy chủ 8.1
 
 node --test tests/*.test.js đạt 157/157. node tests/desktop-browser.js mở lại đúng kho và từ chối kho khác khi cổng chỉ định bận. Chrome 1320 và 390 px, thử nhập nháp 8.0, hủy xác nhận, từ chối sai phiên và sai nguồn, chặn đóng lúc chạy. Bài thử ban đầu bấm khi tác vụ còn đang tạm dừng nên nhận 409. Đã chờ trạng thái paused thực sự rồi xác minh tiến trình thoát mã 0, SQLite giữ tác vụ và không còn khóa điều phối. node tests/restart.js --knowledge --shot khôi phục sau gián đoạn với một cảnh dùng lại. Nhật ký trong data/v4 gồm suite81.log, desktop81.log và recover81.log.
+
+## Cửa sổ phân cảnh 8.1
+
+node build.js và 160/160 kiểm thử đạt. node tests/isolated-browser.js storyboard-browser chạy Chrome với máy chủ chặn mạng ngoài. 1366×768 và 390×844 đều thấy nút tạo ngay, không tràn ngang. Đã thử VI, EN dọc, hội thoại, kịch bản có tiêu đề Markdown và CRLF, chọn cảnh 8 qua trang thứ hai rồi sửa đúng đoạn gốc. Thử chọn Ollama vẫn chỉ xem Local. Chưa tạo video thì hàng đợi rỗng, không thêm thư mục cache. Bài thử đọc ảnh quá sớm khi CPU bận đã được sửa để đợi JPEG hiển thị.
+
+Một lần bấm tạo tại cửa sổ xem trước, Quang Huy đọc hai cảnh. [Phim ngang](../data/v4/studio-81/vi/film.mp4) 960×540, 24 fps, 145 khung, H.264 và AAC cùng 6,042 s khi làm tròn đến mili giây. FFmpeg giải mã hết, [ảnh lấy từ MP4](../data/v4/studio-81/vi/actual.jpg) cho thấy kiện hàng đi lên khi dây bên phải đi xuống. Phủ nguồn 100%, không gọi ra ngoài. Khi xem trực tiếp lift.en.txt đã phát hiện cảnh nối tiếp bị mất ròng rọc. Theo dõi ở mục tiếp theo.
