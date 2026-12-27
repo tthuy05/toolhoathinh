@@ -325,3 +325,7 @@ PUSHED đến 50f3c19. start.bat nhận diện đúng thư mục data, tab cũ k
 ## TESTED · xem phân cảnh trước khi dựng
 
 PUSHED đến 948d3f3. Thêm xem trước bằng bộ vẽ cục bộ, chọn cảnh và sửa lời, giữ thao tác tạo trực tiếp trên máy tính và màn hình nhỏ. node build.js, 160/160, kiểm Chrome và giải mã MP4 tiếng Việt đạt. Xem [QA](QA_REPORT.md). Bước tiếp theo là xử lý hành động ròng rọc trong lời kể nối tiếp và phủ định.
+
+## TESTED · lệnh kéo, dừng và hạ ròng rọc
+
+PUSHED đến f824b37. Duy trì vị trí tải qua các câu nối tiếp tiếng Anh và tiếng Việt, phân biệt tên cơ cấu với động tác, kiểm tra phủ định và đổi chủ đề. 163/163 kiểm thử, build, 150/150 kịch bản ngắn, Chrome và MP4 dọc tiếng Anh đã kiểm. Hai phim và số đo ở [QA](QA_REPORT.md). Phiếu nhận sau khi đẩy ở data/v4/git.jsonl.

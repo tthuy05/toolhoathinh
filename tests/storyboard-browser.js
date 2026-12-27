@@ -113,10 +113,10 @@ try {
     last,
   );
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.fill(
-    "#script",
-    "Look at the rope running over this fixed pulley. Pull down on the right. The turning wheel guides the rope, lifting the load on the left.",
-  );
+  const english = fs
+    .readFileSync("fixtures/knowledge/lift.en.txt", "utf8")
+    .trim();
+  await page.fill("#script", english);
   await page.check("[name=portrait]");
   await page.evaluate(() => scrollTo(0, 0));
   await inView();
@@ -124,6 +124,11 @@ try {
   const b = await open();
   assert.equal(b.language, "en");
   assert.ok(b.portrait);
+  assert.deepEqual(b.unresolved, []);
+  assert.deepEqual(
+    b.shots.map((s) => s.goal),
+    ["mechanism", "mechanism", "mechanism"],
+  );
   await capture("board81-mobile");
   await page.keyboard.press("Escape");
   await page.uncheck("[name=portrait]");
@@ -172,9 +177,34 @@ try {
   assert.equal(writes.filter((p) => p === "/api/jobs").length, 1);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS storyboard VI/EN, mobile, edit, one local export",
+    "PASS storyboard VI/EN, mobile, edit, local VI export",
     path.join(dir, id, "1"),
     job.history[0].duration,
+  );
+  await page.goto(site + "/#new");
+  await page.fill("#script", english);
+  await page.selectOption("[name=height]", "540");
+  await page.check("[name=portrait]");
+  await open();
+  await page.click("#board-make");
+  await page.waitForURL(/#job/);
+  await page.waitForSelector("video", { timeout: 180000 });
+  const enId = page.url().split("/").at(-1);
+  const en = await (await page.request.get(site + "/api/jobs/" + enId)).json();
+  assert.equal(en.status, "done");
+  assert.deepEqual(en.usage, []);
+  assert.equal(en.o.narrator, "en-piper-bryce");
+  assert.equal(en.history[0].qa.coverage, 100);
+  assert.deepEqual(
+    en.board.shots.map((s) => s.lesson.motion.action),
+    ["rig", "lift", "lift"],
+  );
+  assert.equal(writes.filter((p) => p === "/api/jobs").length, 2);
+  assert.deepEqual(errors, []);
+  console.log(
+    "PASS standalone English portrait export",
+    path.join(dir, enId, "1"),
+    en.history[0].duration,
   );
 } finally {
   await browser.close();

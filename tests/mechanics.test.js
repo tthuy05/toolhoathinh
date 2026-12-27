@@ -67,3 +67,74 @@ test("moon crosses rays in one direction and shadow clears the earth in both lay
       assert.ok(prev * 2 > 102);
     }
 });
+
+function phases(script) {
+  return plan({ preset: "knowledge", script }).shots.map((s) =>
+    s.lesson?.kind === "pulley" ? s.lesson.motion : null,
+  );
+}
+test("standalone English keeps the fixed pulley but does not lift on its name", () => {
+  const shots = read("lift.en");
+  assert.deepEqual(
+    shots.map((s) => s.lesson?.motion?.action),
+    ["rig", "lift", "lift"],
+  );
+  assert.deepEqual(
+    shots.map((s) => s.lesson?.motion?.to),
+    [0, 0.5, 1],
+  );
+  assert.ok(
+    shots.every((s) => s.lesson.kind === "pulley" && s.lesson.locale === "en"),
+  );
+});
+test("negative commands and pauses keep the previous rope position in both languages", () => {
+  for (const script of [
+    "A fixed pulley supports a rope. Do not pull down on the right. The load does not rise. Pull down on the right. Stop pulling. Lower the load.",
+    "Dây vắt qua một ròng rọc cố định. Đừng kéo dây. Vật nặng không đi lên. Kéo đầu dây xuống. Ngừng kéo. Hạ kiện hàng.",
+  ]) {
+    const motion = phases(script);
+    assert.deepEqual(
+      motion.map((m) => m?.action),
+      ["rig", "hold", "hold", "lift", "hold", "lower"],
+    );
+    assert.deepEqual(
+      motion.map((m) => m?.from),
+      [0, 0, 0, 0, 1, 1],
+    );
+    assert.deepEqual(
+      motion.map((m) => m?.to),
+      [0, 0, 0, 1, 1, 0],
+    );
+  }
+});
+test("a change of subject clears the mechanism, and lowering first starts high", () => {
+  for (const text of [
+    "We download the file.",
+    "We work without a pulley.",
+    "We use a movable pulley.",
+    "Pull down the window shade.",
+    "The wheel of a bicycle turns.",
+    "Kéo cánh cửa lại.",
+    "The wheel of the car spins.",
+  ]) {
+    assert.equal(
+      phases("A fixed pulley supports a rope. " + text)[1],
+      null,
+      text,
+    );
+  }
+  assert.deepEqual(
+    phases(
+      "A fixed pulley changes the direction of the pull. Don't pull. The load isn't rising.",
+    ).map((m) => m?.action),
+    ["hold", "hold", "hold"],
+  );
+  const m = phases("A fixed pulley supports a rope. Lower the load.");
+  assert.deepEqual(
+    m.map((s) => [s.from, s.to]),
+    [
+      [1, 1],
+      [1, 0],
+    ],
+  );
+});

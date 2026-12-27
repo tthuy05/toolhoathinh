@@ -34,6 +34,8 @@ Xem phân cảnh dùng được cho cả hội thoại. Mỗi lần nạp tối 
 
 Chế độ local dùng mô hình và hình vẽ trên máy. Ollama và OpenAI là tùy chọn trong phần nâng cao. Mô hình chỉ được chọn trong các gợi ý hợp lệ của từng cảnh. Bộ quy tắc xác định hướng mũi tên. Chế độ kiến thức hỗ trợ đến sáu vai trong khung, phù hợp nhất với chủ đề làng quê, cây trồng, nước, sinh hoạt và đồ vật trong thư viện. Nếu thiếu minh họa, công cụ có thể dùng thẻ trích đoạn hoặc tư thế nghỉ và báo lý do.
 
+Thử kịch bản [ròng rọc tiếng Anh](fixtures/knowledge/lift.en.txt) với khung dọc. Cảnh đầu giới thiệu cơ cấu, hai cảnh sau kéo dây và nâng vật. Với các câu như “Đừng kéo dây” hoặc “Stop pulling”, kiện hàng giữ vị trí. Mẫu minh họa ròng rọc cố định. Khi đổi chủ đề, nên nêu rõ vật mới rồi kiểm tra hình trước khi xuất.
+
 ### Hai ngôn ngữ và nhiều tập
 
 Chọn tiếng Việt hoặc tiếng Anh theo văn bản. Có thể nhập bản tiếng Anh đi kèm để dựng nhiều phiên bản chung cảnh với nhịp đọc riêng. Kiểm tra ghép đoạn và từ điển phát âm trước khi dựng nếu cần. Ứng dụng không tự dịch khi thiếu bản lời.
