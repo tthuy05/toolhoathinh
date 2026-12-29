@@ -1,3 +1,4 @@
+import { mountStory } from "./story.js";
 import { mountStoryboard } from "./storyboard.js";
 import { attachPublishing } from "./publish.js";
 import { production } from "./production.js";
@@ -254,6 +255,7 @@ function options() {
   const raw = $("#create").originalScript;
   if (raw && raw.replace(/\r\n?/g, "\n") === o.script) o.script = raw;
   if (!o.image) delete o.image;
+  if (o.preset === "knowledge") o.story = $("#create").storyOptions?.();
   if (o.preset === "knowledge" && $("#create").lexicon)
     o.pronunciation = $("#create").lexicon.read(
       languageOf(o.script, o.language),
@@ -418,6 +420,7 @@ function create() {
   form.originalScript = o.script;
   const script = $("#script");
   if (o.script) script.value = o.script;
+  mountStory(form, script, o, api);
   const source = document.createElement("details");
   source.id = "source-preview";
   source.innerHTML =
@@ -554,6 +557,7 @@ function create() {
     checks = field("voice").parentElement;
   function toggle() {
     const k = val("preset") === "knowledge";
+    $("#story-tool").hidden = !k;
     $("#styles").hidden = k;
     $("#narration").hidden = !k;
     $("#advanced").open = false;
@@ -1218,7 +1222,7 @@ async function view(id) {
     $("#result").replaceChildren(panel);
     on("saveScript", () =>
       action("edit", {
-        options: { ...j.o, script: panel.querySelector("textarea").value },
+        options: { ...j.o, story: undefined, script: panel.querySelector("textarea").value },
       }),
     );
   });

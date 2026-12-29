@@ -200,6 +200,7 @@ export async function production(deps) {
       .join("") +
     "</select></label>" +
     '<form id="series-options"><label>Tên cấu hình<input name="name" maxlength="100"></label><div class="two">' +
+    '<label><input name="autoStory" type="checkbox"> Viết lời từ tiêu đề và tư liệu</label><label>Thời lượng kể (giây)<input name="storySeconds" type="number" min="90" max="300" value="96"></label><small>Khi bật, chọn một ngôn ngữ mỗi lô. Dùng ô kịch bản làm tư liệu hoặc để trống với chủ đề trong thư viện.</small>' +
     select("languages", "Ngôn ngữ", {
       auto: "Theo kịch bản",
       vi: "Tiếng Việt",
@@ -246,7 +247,7 @@ export async function production(deps) {
     for (const f of form.elements)
       if (f.name) {
         if (f.type === "checkbox") f.checked = p[f.name];
-        else f.value = p[f.name] ?? "";
+        else f.value = p[f.name] ?? (f.name === "storySeconds" ? 96 : "");
       }
   };
   apply();
@@ -265,9 +266,19 @@ export async function production(deps) {
             ? f.checked
             : f.name === "aspects"
               ? f.value.split(",")
-              : ["height", "rate", "englishRate", "volume"].includes(f.name)
+              : [
+                    "height",
+                    "rate",
+                    "englishRate",
+                    "volume",
+                    "storySeconds",
+                  ].includes(f.name)
                 ? +f.value
                 : f.value;
+    if (!preset.autoStory) {
+      delete preset.autoStory;
+      delete preset.storySeconds;
+    }
     return {
       rows,
       preset,

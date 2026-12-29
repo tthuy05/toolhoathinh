@@ -5,6 +5,7 @@ import {
 } from "./lib/production/queue.js";
 import { setupProduction } from "./lib/production/batch.js";
 import express from "express";
+import { catalog as storyCatalog, composeStory } from "./lib/story/engine.js";
 import { setupPublishing } from "./lib/production/publish.js";
 import {
   build,
@@ -498,6 +499,10 @@ app.get("/api/variants/:group", (req, res) => {
     ),
   );
 });
+app.get("/api/story/library", (_req, res) =>
+  res.json(storyCatalog.map(({topic,language})=>({topic,language}))),
+);
+app.post("/api/story", (req, res) => res.json(composeStory(req.body)));
 function jobSettings({ options, seriesFrom }) {
   const o = settings.parse({
     ...(!options?.style && { preset: "knowledge" }),
