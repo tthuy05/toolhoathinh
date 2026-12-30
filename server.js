@@ -339,6 +339,10 @@ app.post("/api/voice", async (req, res) => {
     voice,
     input.pitch,
     input.rate,
+    {
+      prepared: input.preset === "knowledge",
+      narration: input.preset === "knowledge",
+    },
   );
   const audio =
     input.preset === "knowledge" ? previewNarration(sample) : sample.audio;
