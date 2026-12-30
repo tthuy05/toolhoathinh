@@ -1,5 +1,7 @@
 # Mây Studio 8.1 · Hoạt hình 2D
 
+[Viết lời dẫn từ chủ đề, biên tập và kiểm tra phim](docs/STORY.md)
+
 Tạo phim minh họa từ kịch bản tiếng Việt hoặc tiếng Anh trên Windows. Ứng dụng chạy trên máy, dùng CPU và mở trong trình duyệt.
 
 [Video nghiệm thu và kết quả](docs/ACCEPTANCE.md) · [Phạm vi 150 bài thử](docs/ASSET_COVERAGE.md) · [Hàng loạt](docs/PRODUCTION.md)

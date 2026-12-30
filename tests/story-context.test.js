@@ -26,3 +26,27 @@ test("distinguish rays travelling to the observer from light entering a single d
   const b = plan({ preset: "knowledge", story: { topic: catalog[0].topic } });
   assert.ok(b.shots.some((s) => s.lesson.action === "observer"));
 });
+test("show the lunar orbital plane and rainfall at the relevant sentence", () => {
+  const b = (i) =>
+    plan({ preset: "knowledge", story: { topic: catalog[i].topic } });
+  const solar = b(3);
+  assert.ok(
+    solar.shots
+      .filter(
+        (s) => s.text.includes("tilt of") || s.text.includes("dips below"),
+      )
+      .every((s) => s.lesson?.inclination),
+  );
+  assert.ok(solar.shots.some((s) => s.lesson?.motion?.action === "align"));
+  const forest = b(5);
+  assert.ok(
+    forest.shots
+      .filter((s) => s.text.includes("hạt mưa") && s.lesson.action === "bare")
+      .every((s) => s.lesson.rain),
+  );
+  const rainbow = b(0);
+  assert.equal(
+    rainbow.shots.find((s) => s.text.includes("chệch khỏi mắt")).lesson.action,
+    "observer",
+  );
+});

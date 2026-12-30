@@ -1,5 +1,7 @@
 # Kiểm chứng trên Windows
 
+[Kiểm tra bộ kể chuyện và dựng 10 phim bằng giọng cục bộ](STORY.md#kiểm-thử)
+
 ## Bộ kiểm thử 8.0
 
 Chạy trong PowerShell từ thư mục gốc. Các bài tạo phim cần giọng đã cài. Dùng thư mục thử tách biệt và tránh ghi tên bản dựng trùng. Trình kiểm thử trình duyệt dùng Chrome qua Playwright, mở máy chủ riêng và dừng tiến trình nó tạo. Một số phép thử tạo lại ảnh và báo cáo thử gần nhất. Riêng publish-browser kiểm thao tác sao chép thực nên thay đổi clipboard Windows.
