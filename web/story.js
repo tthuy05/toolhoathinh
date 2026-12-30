@@ -16,6 +16,7 @@ export function mountStory(form, script, initial, api) {
  <datalist id="story-library"></datalist>
  <label>Chọn từ thư viện<select id="story-choice"><option value="">Chủ đề riêng</option></select></label>
  <label>Tư liệu để biên tập<textarea id="story-notes" rows="5" maxlength="30000" placeholder="Mỗi dòng một ý có căn cứ. Để trống khi dùng thư viện."></textarea></label>
+ <label><input type="checkbox" id="story-local"> Tìm trong thư mục data/story-sources trên máy, tối đa 100 tệp TXT</label>
  <label>Nguồn đối chiếu<input id="story-source" maxlength="300" placeholder="Tên sách hoặc địa chỉ tài liệu"></label>
  <div class="two"><label>Thời lượng (giây)<input type="number" min="90" max="300" id="story-seconds" value="96"></label>
  <label>Người xem<select id="story-audience"><option value="auto">Tự chọn</option><option value="family">Gia đình</option><option value="kids">Trẻ em</option><option value="adult">Người lớn</option></select></label>
@@ -40,6 +41,7 @@ export function mountStory(form, script, initial, api) {
       ? current.request
       : undefined;
   if (current) {
+    get("local").checked = !!initial.story.local;
     for (const k of [
       "topic",
       "notes",
@@ -115,6 +117,7 @@ export function mountStory(form, script, initial, api) {
         get(k).value.trim(),
       ]),
     );
+    request.local = get("local").checked;
     request.seconds = Number(get("seconds").value);
     request.language = language.value;
     if (

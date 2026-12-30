@@ -63,3 +63,26 @@ test("batch memory changes form and detects recycled source material", () => {
   assert.ok(b.issues.includes("overlap"));
   assert.throws(() => composeStory({ topic, seconds: 45 }));
 });
+test("recycled comparisons and identical wrap-ups are diagnosed for separate subjects", () => {
+  const notes =
+    "Gió làm lá rung trong khu vườn. Chiếc lá giống như một chiếc quạt xếp nhỏ. Khi gió ngừng, chiếc lá cũng dừng. Khu vườn yên tĩnh trở lại.";
+  const a = composeStory({ topic: "Gió trong vườn", notes });
+  const b = composeStory(
+    {
+      topic: "Lá trong vườn",
+      notes: notes
+        .replace(
+          "Gió làm lá rung trong khu vườn.",
+          "Một chiếc lá xanh trên ngọn cây.",
+        )
+        .replace(
+          "Khi gió ngừng, chiếc lá cũng dừng.",
+          "Lá đón ánh sáng từ mặt trời.",
+        ),
+    },
+    [a.signature],
+  );
+  assert.ok(b.repetition.comparisons.length);
+  assert.ok(b.repetition.ending);
+  assert.notEqual(b.lines.at(-1).text, a.lines.at(-1).text);
+});

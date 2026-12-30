@@ -200,7 +200,7 @@ export async function production(deps) {
       .join("") +
     "</select></label>" +
     '<form id="series-options"><label>Tên cấu hình<input name="name" maxlength="100"></label><div class="two">' +
-    '<label><input name="autoStory" type="checkbox"> Viết lời từ tiêu đề và tư liệu</label><label>Thời lượng kể (giây)<input name="storySeconds" type="number" min="90" max="300" value="96"></label><small>Khi bật, chọn một ngôn ngữ mỗi lô. Dùng ô kịch bản làm tư liệu hoặc để trống với chủ đề trong thư viện.</small>' +
+    '<label><input name="autoStory" type="checkbox"> Viết lời từ tiêu đề và tư liệu</label><label><input name="storyLocal" type="checkbox"> Tìm trong data/story-sources</label><label>Thời lượng kể (giây)<input name="storySeconds" type="number" min="90" max="300" value="96"></label><small>Khi bật, chọn một ngôn ngữ mỗi lô. Dùng ô kịch bản làm tư liệu hoặc để trống với chủ đề trong thư viện.</small>' +
     select("languages", "Ngôn ngữ", {
       auto: "Theo kịch bản",
       vi: "Tiếng Việt",
@@ -278,6 +278,7 @@ export async function production(deps) {
     if (!preset.autoStory) {
       delete preset.autoStory;
       delete preset.storySeconds;
+      delete preset.storyLocal;
     }
     return {
       rows,
